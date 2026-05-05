@@ -5858,9 +5858,9 @@ paths:
                 utcExpiresAt: 2026-09-19T14:52:10Z
                 utcRedeemedAt: null
                 utcConfirmedAt: null
-                productId: prod_bcn_airport_transfer
+                productId: faf86a98-7194-4f13-973a-70bccb3ef12c
                 product:
-                  id: prod_bcn_airport_transfer
+                  id: faf86a98-7194-4f13-973a-70bccb3ef12c
                   internalName: Barcelona Airport Transfer
                   reference: BCN-AT-001
                   locale: en
@@ -6011,9 +6011,9 @@ paths:
                 cancellable: true
                 cancellation: null
                 freesale: false
-                availabilityId: 2026-09-20T08:00:00+02:00
+                availabilityId: 263b78e1-f22d-475e-aab4-55df76eb5581
                 availability:
-                  id: 2026-09-20T08:00:00+02:00
+                  id: 263b78e1-f22d-475e-aab4-55df76eb5581
                   localDateTimeStart: 2026-09-20T08:00:00+02:00
                   localDateTimeEnd: 2026-09-20T10:00:00+02:00
                   allDay: false
@@ -6205,7 +6205,7 @@ paths:
                   value:
                     error: INVALID_AVAILABILITY_ID
                     errorMessage: The availabilityId was missing or invalid.
-                    availabilityId: 2022-03-12T00:00:00+00:00
+                    availabilityId: 263b78e1-f22d-475e-aab4-55df76eb5581
                 INVALID_UNIT_ID:
                   value:
                     error: INVALID_UNIT_ID
@@ -8664,9 +8664,9 @@ paths:
                 utcUpdatedAt: 2026-09-19T14:22:10Z
                 utcExpiresAt: 2026-09-19T14:52:10Z
                 utcRedeemedAt: null
-                productId: prod_bcn_airport_transfer
+                productId: faf86a98-7194-4f13-973a-70bccb3ef12c
                 product:
-                  id: prod_bcn_airport_transfer
+                  id: faf86a98-7194-4f13-973a-70bccb3ef12c
                   internalName: Barcelona Airport Transfer
                   reference: BCN-AT-001
                   locale: en
@@ -8817,9 +8817,9 @@ paths:
                 cancellable: true
                 cancellation: null
                 freesale: false
-                availabilityId: 2026-09-20T08:00:00+02:00
+                availabilityId: 263b78e1-f22d-475e-aab4-55df76eb5581
                 availability:
-                  id: 2026-09-20T08:00:00+02:00
+                  id: 263b78e1-f22d-475e-aab4-55df76eb5581
                   localDateTimeStart: 2026-09-20T08:00:00+02:00
                   localDateTimeEnd: 2026-09-20T10:00:00+02:00
                   allDay: false
@@ -11218,9 +11218,9 @@ paths:
                 utcExpiresAt: 2026-09-19T14:52:10Z
                 utcRedeemedAt: null
                 utcConfirmedAt: null
-                productId: prod_bcn_airport_transfer
+                productId: faf86a98-7194-4f13-973a-70bccb3ef12c
                 product:
-                  id: prod_bcn_airport_transfer
+                  id: faf86a98-7194-4f13-973a-70bccb3ef12c
                   internalName: Barcelona Airport Transfer
                   reference: BCN-AT-001
                   locale: en
@@ -11371,9 +11371,9 @@ paths:
                 cancellable: true
                 cancellation: null
                 freesale: false
-                availabilityId: 2026-09-20T08:00:00+02:00
+                availabilityId: 263b78e1-f22d-475e-aab4-55df76eb5581
                 availability:
-                  id: 2026-09-20T08:00:00+02:00
+                  id: 263b78e1-f22d-475e-aab4-55df76eb5581
                   localDateTimeStart: 2026-09-20T08:00:00+02:00
                   localDateTimeEnd: 2026-09-20T10:00:00+02:00
                   allDay: false
@@ -11565,7 +11565,7 @@ paths:
                   value:
                     error: INVALID_AVAILABILITY_ID
                     errorMessage: The availabilityId was missing or invalid.
-                    availabilityId: 2022-03-12T00:00:00+00:00
+                    availabilityId: 263b78e1-f22d-475e-aab4-55df76eb5581
                 INVALID_UNIT_ID:
                   value:
                     error: INVALID_UNIT_ID
@@ -17440,7 +17440,7 @@ paths:
                   value:
                     error: INVALID_AVAILABILITY_ID
                     errorMessage: The availabilityId was missing or invalid
-                    availabilityId: 2022-03-12T00:00:00+00:00
+                    availabilityId: 263b78e1-f22d-475e-aab4-55df76eb5581
                 INVALID_BOOKING_UUID:
                   value:
                     error: INVALID_BOOKING_UUID
@@ -21653,7 +21653,7 @@ components:
       value:
         error: INVALID_AVAILABILITY_ID
         errorMessage: The availabilityId was missing or invalid
-        availabilityId: 2022-03-12T00:00:00+00:00
+        availabilityId: 263b78e1-f22d-475e-aab4-55df76eb5581
     ErrorForbidden:
       value:
         error: FORBIDDEN
@@ -22452,7 +22452,7 @@ components:
               value:
                 error: INVALID_AVAILABILITY_ID
                 errorMessage: The availabilityId was missing or invalid
-                availabilityId: 2022-03-12T00:00:00+00:00
+                availabilityId: 263b78e1-f22d-475e-aab4-55df76eb5581
             UNPROCESSABLE_ENTITY:
               value:
                 error: UNPROCESSABLE_ENTITY
@@ -22564,7 +22564,7 @@ components:
               value:
                 error: INVALID_AVAILABILITY_ID
                 errorMessage: The availabilityId was missing or invalid
-                availabilityId: 2022-03-12T00:00:00+00:00
+                availabilityId: 263b78e1-f22d-475e-aab4-55df76eb5581
             INVALID_BOOKING_UUID:
               value:
                 error: INVALID_BOOKING_UUID
