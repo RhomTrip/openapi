@@ -9028,28 +9028,29 @@ paths:
       tags:
         - Bookings
       operationId: post-bookings-uuid-confirm
+      security:
+        - BearerAuth: []
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: Octo-Capabilities
+          description: A list of the Capabilities (their IDs) initialized with your request.
+          required: true
       responses:
         "200":
-          description: OK
+          description: The request has succeeded.
+          headers:
+            Octo-Capabilities:
+              schema:
+                type: string
+              description: A list of the Capabilities (their IDs) initialized with your
+                request.
+              required: true
           content:
             application/json:
               schema:
                 type: object
-                x-examples:
-                  example-1:
-                    id: 36d2d844-121d-453c-b514-de027caaf27f
-                    uuid: 3698539b-65c4-41e3-95b1-fa108fd024b2
-                    testMode: false
-                    resellerReference: 102-256952-3
-                    supplierReference: 300SK9
-                    status: CONFIRMED
-                    utcCreatedAt: 2021-10-27T23:28:43Z
-                    utcUpdatedAt: 2021-10-27T23:28:45Z
-                    utcExpiresAt: null
-                    utcRedeemedAt: null
-                    utcConfirmedAt: 2021-10-27T23:28:45Z
-                    productId: 5379ce46-0620-42ce-b65c-70d6fc1c9ac2
-                examples: []
                 description: ""
                 title: ""
                 properties:
@@ -9068,15 +9069,13 @@ paths:
                     type: boolean
                     description: "If `TRUE`, booking was created on test mode"
                   resellerReference:
-                    type:
-                      - string
-                      - "null"
+                    type: string
+                    nullable: true
                     description: The reference set by the Reseller. A mandatory field for resellers
                       to be set in the booking confirmation request.
                   supplierReference:
-                    type:
-                      - string
-                      - "null"
+                    type: string
+                    nullable: true
                     description: The Supplier's / booking platform reference.
                   status:
                     type: string
@@ -9107,27 +9106,23 @@ paths:
                     example: 2021-10-27T23:28:43Z
                     description: An ISO8601 date time in UTC when the booking was created.
                   utcUpdatedAt:
-                    type:
-                      - string
-                      - "null"
+                    type: string
+                    nullable: true
                     example: 2021-10-27T23:28:43Z
                     description: An ISO8601 date time in UTC when the booking was updated.
                   utcExpiresAt:
-                    type:
-                      - string
-                      - "null"
+                    type: string
+                    nullable: true
                     description: An ISO8601 date times in UTC for when this booking is due to expire
                       if the status is `ON_HOLD`.
                     example: 2021-10-27T23:58:43Z
                   utcRedeemedAt:
-                    type:
-                      - string
-                      - "null"
+                    type: string
+                    nullable: true
                     description: An ISO8601 date time in UTC at when the booking was redeemed.
                   utcConfirmedAt:
-                    type:
-                      - string
-                      - "null"
+                    type: string
+                    nullable: true
                     example: 2021-10-27T23:28:43Z
                     description: An ISO8601 date time in UTC when the booking was confirmed.
                   productId:
@@ -9143,17 +9138,18 @@ paths:
                         internalName: Edinburgh Hop-On Hop-Off Bus Tour
                         reference: null
                         locale: en
-                        timeZone: Europe/London
+                        timeZone: Europe/Madrid
                         allowFreesale: true
                         instantConfirmation: true
                         instantDelivery: true
                         availabilityRequired: false
                     examples:
                       - id: 6b903d44-dc24-4ca4-ae71-6bde6c4f4854
-                        internalName: Amazon River Tour
+                        internalName: Arrival Private transfer from Barcelona International
+                          Airport  (BCN) to Barcelona city by Sedan
                         reference: AMZN
                         locale: en-GB
-                        timeZone: Europe/London
+                        timeZone: Europe/Madrid
                         allowFreesale: true
                         instantConfirmation: true
                         instantDelivery: true
@@ -9206,11 +9202,11 @@ paths:
                       internalName:
                         type: string
                         description: The name the supplier calls the product.
-                        example: Amazon River Tour
+                        example: Arrival Private transfer from Barcelona International Airport  (BCN) to
+                          Barcelona city by Sedan
                       reference:
-                        type:
-                          - "null"
-                          - string
+                        type: string
+                        nullable: true
                         description: An optional code this supplier might use to identify the product.
                         example: AMZN
                       locale:
@@ -9221,7 +9217,7 @@ paths:
                           language tag.
                       timeZone:
                         type: string
-                        example: Europe/London
+                        example: Europe/Madrid
                         description: The IANA TimeZone name this product is located in.
                       allowFreesale:
                         type: boolean
@@ -9386,9 +9382,8 @@ paths:
                               description: The name the supplier calls the option by.
                               example: Private Morning Tour
                             reference:
-                              type:
-                                - "null"
-                                - string
+                              type: string
+                              nullable: true
                               description: An optional code this supplier might use to identify the product.
                               example: VIP-MORN
                             availabilityLocalStartTimes:
@@ -9460,16 +9455,14 @@ paths:
                                   maxUnits: 10
                               properties:
                                 minUnits:
-                                  type:
-                                    - integer
-                                    - "null"
+                                  type: integer
+                                  nullable: true
                                   example: 0
                                   description: The minimum number of tickets that can be purchased in a single
                                     booking (null = 0).
                                 maxUnits:
-                                  type:
-                                    - integer
-                                    - "null"
+                                  type: integer
+                                  nullable: true
                                   example: 10
                                   description: The maximum number of tickets that can be purchased in a single
                                     booking (null = unlimited).
@@ -9515,9 +9508,8 @@ paths:
                                     description: This should be a name to help with identifying the unit. It should
                                       NOT be shown to the customer.
                                   reference:
-                                    type:
-                                      - "null"
-                                      - string
+                                    type: string
+                                    nullable: true
                                     description: This is an internal reference identifier that the Supplier wishes
                                       to use. It MAY be non-unique.
                                     example: LR1-01-new
@@ -9599,16 +9591,14 @@ paths:
                                         description: This is whether a form of identification will be required at
                                           redemption point (eg. student card)
                                       minQuantity:
-                                        type:
-                                          - integer
-                                          - "null"
+                                        type: integer
+                                        nullable: true
                                         example: 2
                                         description: This is if there is a minimum amount of units to be chosen for
                                           purchase (eg. 2)
                                       maxQuantity:
-                                        type:
-                                          - "null"
-                                          - integer
+                                        type: integer
+                                        nullable: true
                                         example: 7
                                         description: This is if there is a maximum amount of units to be chosen for
                                           purchase (eg. 7)
@@ -9733,9 +9723,8 @@ paths:
                         description: The name the supplier calls the option by.
                         example: Private Morning Tour
                       reference:
-                        type:
-                          - "null"
-                          - string
+                        type: string
+                        nullable: true
                         description: An optional code this supplier might use to identify the product.
                         example: VIP-MORN
                       availabilityLocalStartTimes:
@@ -9806,16 +9795,14 @@ paths:
                             maxUnits: 10
                         properties:
                           minUnits:
-                            type:
-                              - integer
-                              - "null"
+                            type: integer
+                            nullable: true
                             example: 0
                             description: The minimum number of tickets that can be purchased in a single
                               booking (null = 0).
                           maxUnits:
-                            type:
-                              - integer
-                              - "null"
+                            type: integer
+                            nullable: true
                             example: 10
                             description: The maximum number of tickets that can be purchased in a single
                               booking (null = unlimited).
@@ -9861,9 +9848,8 @@ paths:
                               description: This should be a name to help with identifying the unit. It should
                                 NOT be shown to the customer.
                             reference:
-                              type:
-                                - "null"
-                                - string
+                              type: string
+                              nullable: true
                               description: This is an internal reference identifier that the Supplier wishes
                                 to use. It MAY be non-unique.
                               example: LR1-01-new
@@ -9945,16 +9931,14 @@ paths:
                                   description: This is whether a form of identification will be required at
                                     redemption point (eg. student card)
                                 minQuantity:
-                                  type:
-                                    - integer
-                                    - "null"
+                                  type: integer
+                                  nullable: true
                                   example: 2
                                   description: This is if there is a minimum amount of units to be chosen for
                                     purchase (eg. 2)
                                 maxQuantity:
-                                  type:
-                                    - "null"
-                                    - integer
+                                  type: integer
+                                  nullable: true
                                   example: 7
                                   description: This is if there is a maximum amount of units to be chosen for
                                     purchase (eg. 7)
@@ -9985,6 +9969,144 @@ paths:
                             - requiredContactFields
                             - restrictions
                           description: ""
+                      pickupAvailable:
+                        type: boolean
+                        description: Indicates whether a pickup service is available for this option.
+                      pickupRequired:
+                        type: boolean
+                        description: Indicates whether the reseller is required to provide a pickup
+                          address for this option.
+                      pickupLocation:
+                        type: object
+                        nullable: true
+                        description: Represents the pickup location available for this option, or the
+                          location provided by the reseller when
+                          `pickupRequired` is `true`.
+                        properties:
+                          name:
+                            type: string
+                            nullable: true
+                            description: Optional display name for this location.
+                          directions:
+                            type: string
+                            nullable: true
+                            description: Human-readable directions or meeting instructions for this
+                              location.
+                          address:
+                            type: string
+                            nullable: true
+                            description: Full address of the location.
+                          latitude:
+                            type: number
+                            format: float
+                            description: Geographic latitude coordinate.
+                          longitude:
+                            type: number
+                            format: float
+                            description: Geographic longitude coordinate.
+                          googlePlaceId:
+                            type: string
+                            nullable: true
+                            description: Google Places ID for this location.
+                          street:
+                            type: string
+                            nullable: true
+                            description: Street name and number.
+                          postalCode:
+                            type: string
+                            nullable: true
+                            description: Postal or ZIP code.
+                          locality:
+                            type: string
+                            nullable: true
+                            description: City or locality name.
+                          region:
+                            type: string
+                            nullable: true
+                            description: Region, province, or county.
+                          state:
+                            type: string
+                            nullable: true
+                            description: State or territory.
+                          country:
+                            type: string
+                            nullable: true
+                            description: ISO 3166-1 alpha-2 country code.
+                        required:
+                          - name
+                          - address
+                          - latitude
+                          - longitude
+                          - country
+                      dropoffAvailable:
+                        type: boolean
+                        description: Indicates whether a dropoff service is available for this option.
+                      dropoffRequired:
+                        type: boolean
+                        description: Indicates whether the reseller is required to provide a dropoff
+                          address for this option.
+                      dropoffLocation:
+                        type: object
+                        nullable: true
+                        description: Represents the dropoff location available for this option, or the
+                          location provided by the reseller when
+                          `dropoffRequired` is `true`.
+                        properties:
+                          name:
+                            type: string
+                            nullable: true
+                            description: Optional display name for this location.
+                          directions:
+                            type: string
+                            nullable: true
+                            description: Human-readable directions or meeting instructions for this
+                              location.
+                          address:
+                            type: string
+                            nullable: true
+                            description: Full address of the location.
+                          latitude:
+                            type: number
+                            format: float
+                            description: Geographic latitude coordinate.
+                          longitude:
+                            type: number
+                            format: float
+                            description: Geographic longitude coordinate.
+                          googlePlaceId:
+                            type: string
+                            nullable: true
+                            description: Google Places ID for this location.
+                          street:
+                            type: string
+                            nullable: true
+                            description: Street name and number.
+                          postalCode:
+                            type: string
+                            nullable: true
+                            description: Postal or ZIP code.
+                          locality:
+                            type: string
+                            nullable: true
+                            description: City or locality name.
+                          region:
+                            type: string
+                            nullable: true
+                            description: Region, province, or county.
+                          state:
+                            type: string
+                            nullable: true
+                            description: State or territory.
+                          country:
+                            type: string
+                            nullable: true
+                            description: ISO 3166-1 alpha-2 country code.
+                        required:
+                          - name
+                          - address
+                          - latitude
+                          - longitude
+                          - country
                     required:
                       - id
                       - default
@@ -10001,9 +10123,8 @@ paths:
                     type: boolean
                     description: A boolean field indicating whether this booking can be cancelled.
                   cancellation:
-                    type:
-                      - "null"
-                      - object
+                    type: object
+                    nullable: true
                     description: An object with information about why and when the booking was
                       cancelled. This is `NULL` if the booking is not cancelled.
                     required:
@@ -10016,9 +10137,8 @@ paths:
                         description: "Whether the booking was refunded as part of the cancellation.
                           Possible values are `FULL`, `PARTIAL` or `NONE`"
                       reason:
-                        type:
-                          - "null"
-                          - string
+                        type: string
+                        nullable: true
                         description: A text value describing why the cancellation happened.
                       utcCancelledAt:
                         type: string
@@ -10042,6 +10162,10 @@ paths:
                       - localDateTimeEnd
                       - allDay
                       - openingHours
+                      - available
+                      - status
+                      - pickupAvailable
+                      - pickupRequired
                     properties:
                       id:
                         type: string
@@ -10084,6 +10208,221 @@ paths:
                           examples:
                             - from: 08:00
                               to: 16:00
+                      available:
+                        type: boolean
+                        description: Indicates whether the availability slot has capacity for new
+                          bookings.
+                      status:
+                        type: string
+                        title: AvailabilityStatus
+                        enum:
+                          - AVAILABLE
+                          - FREESALE
+                          - LIMITED
+                          - SOLD_OUT
+                          - CLOSED
+                        description: |-
+                          The availability status of this slot. Possible values are:
+                          `AVAILABLE` The slot has capacity.
+                          `FREESALE` The slot is available without capacity constraints.
+                          `LIMITED` The slot has limited remaining capacity.
+                          `SOLD_OUT` The slot has no remaining capacity.
+                          `CLOSED` The slot is not available for booking.
+                        example: AVAILABLE
+                      vacancies:
+                        type: integer
+                        nullable: true
+                        description: The number of remaining vacancies for this availability slot. Null
+                          if not applicable.
+                      capacity:
+                        type: integer
+                        nullable: true
+                        description: The total capacity of this availability slot. Null if not
+                          applicable.
+                      maxUnits:
+                        type: integer
+                        nullable: true
+                        description: The maximum number of units (tickets) that can be booked in a
+                          single reservation for this slot.
+                      utcCutoffAt:
+                        type: string
+                        format: date-time
+                        nullable: true
+                        description: The UTC date-time after which this availability slot can no longer
+                          be booked.
+                        example: "2026-05-04T22:00:00Z"
+                      pickupAvailable:
+                        type: boolean
+                        description: Indicates whether a pickup service is available for this
+                          availability slot.
+                      pickupRequired:
+                        type: boolean
+                        description: Indicates whether the reseller is required to provide a pickup
+                          address for this slot.
+                      pickupLocation:
+                        type: object
+                        nullable: true
+                        description: Represents the pickup location available for this slot, or the
+                          location provided by the reseller when
+                          `pickupRequired` is `true`.
+                        properties:
+                          name:
+                            type: string
+                            nullable: true
+                            description: Optional display name for this location.
+                          directions:
+                            type: string
+                            nullable: true
+                            description: Human-readable directions or meeting instructions for this
+                              location.
+                          address:
+                            type: string
+                            nullable: true
+                            description: Full address of the location.
+                          latitude:
+                            type: number
+                            format: float
+                            description: Geographic latitude coordinate.
+                          longitude:
+                            type: number
+                            format: float
+                            description: Geographic longitude coordinate.
+                          googlePlaceId:
+                            type: string
+                            nullable: true
+                            description: Google Places ID for this location.
+                          street:
+                            type: string
+                            nullable: true
+                            description: Street name and number.
+                          postalCode:
+                            type: string
+                            nullable: true
+                            description: Postal or ZIP code.
+                          locality:
+                            type: string
+                            nullable: true
+                            description: City or locality name.
+                          region:
+                            type: string
+                            nullable: true
+                            description: Region, province, or county.
+                          state:
+                            type: string
+                            nullable: true
+                            description: State or territory.
+                          country:
+                            type: string
+                            nullable: true
+                            description: ISO 3166-1 alpha-2 country code.
+                        required:
+                          - name
+                          - address
+                          - latitude
+                          - longitude
+                          - country
+                      dropoffAvailable:
+                        type: boolean
+                        description: Indicates whether a dropoff service is available for this
+                          availability slot.
+                      dropoffRequired:
+                        type: boolean
+                        description: Indicates whether the reseller is required to provide a dropoff
+                          address for this slot.
+                      dropoffLocation:
+                        type: object
+                        nullable: true
+                        description: Represents the dropoff location available for this slot, or the
+                          location provided by the reseller when
+                          `dropoffRequired` is `true`.
+                        properties:
+                          name:
+                            type: string
+                            nullable: true
+                            description: Optional display name for this location.
+                          directions:
+                            type: string
+                            nullable: true
+                            description: Human-readable directions or meeting instructions for this
+                              location.
+                          address:
+                            type: string
+                            nullable: true
+                            description: Full address of the location.
+                          latitude:
+                            type: number
+                            format: float
+                            description: Geographic latitude coordinate.
+                          longitude:
+                            type: number
+                            format: float
+                            description: Geographic longitude coordinate.
+                          googlePlaceId:
+                            type: string
+                            nullable: true
+                            description: Google Places ID for this location.
+                          street:
+                            type: string
+                            nullable: true
+                            description: Street name and number.
+                          postalCode:
+                            type: string
+                            nullable: true
+                            description: Postal or ZIP code.
+                          locality:
+                            type: string
+                            nullable: true
+                            description: City or locality name.
+                          region:
+                            type: string
+                            nullable: true
+                            description: Region, province, or county.
+                          state:
+                            type: string
+                            nullable: true
+                            description: State or territory.
+                          country:
+                            type: string
+                            nullable: true
+                            description: ISO 3166-1 alpha-2 country code.
+                        required:
+                          - name
+                          - address
+                          - latitude
+                          - longitude
+                          - country
+                      localPickupDateTimeStart:
+                        type: string
+                        format: date-time
+                        nullable: true
+                        example: "2026-09-20T08:00:00+02:00"
+                        description: Start of the pickup time window in the local time zone of the
+                          pickup location. Indicates the earliest time the
+                          customer can be collected.
+                      localPickupDateTimeEnd:
+                        type: string
+                        format: date-time
+                        nullable: true
+                        example: "2026-09-20T09:00:00+02:00"
+                        description: End of the pickup time window in the local time zone of the pickup
+                          location. Indicates the latest time the customer can
+                          be collected.
+                      localDropoffDateTimeStart:
+                        type: string
+                        format: date-time
+                        nullable: true
+                        example: "2026-09-20T10:00:00+02:00"
+                        description: Start of the dropoff time window in the local time zone of the
+                          dropoff location. Indicates the earliest time the
+                          customer will be dropped off.
+                      localDropoffDateTimeEnd:
+                        type: string
+                        format: date-time
+                        nullable: true
+                        example: "2026-09-20T11:00:00+02:00"
+                        description: End of the dropoff time window in the local time zone of the
+                          dropoff location. Indicates the latest time the
+                          customer will be dropped off.
                   contact:
                     type: object
                     x-examples:
@@ -10115,36 +10454,31 @@ paths:
                       information)
                     properties:
                       fullName:
-                        type:
-                          - "null"
-                          - string
+                        type: string
+                        nullable: true
                         example: John Doe
                         description: The full name of the booking holder or the ticket holder. Can also
                           be retrieved as an alias for the concatenation of
                           `firstName` and `lastName`
                       firstName:
-                        type:
-                          - "null"
-                          - string
+                        type: string
+                        nullable: true
                         example: John
                         description: The first name of the booking holder or the ticket holder.
                       lastName:
-                        type:
-                          - "null"
-                          - string
+                        type: string
+                        nullable: true
                         example: Doe
                         description: The last name of the booking holder or the ticket holder.
                       emailAddress:
-                        type:
-                          - "null"
-                          - string
+                        type: string
+                        nullable: true
                         format: email
                         description: The email address of the booking holder or the ticket holder.
                         example: johndoe@email.com
                       phoneNumber:
-                        type:
-                          - "null"
-                          - string
+                        type: string
+                        nullable: true
                         description: The phone number of the booking holder or the ticket holder.
                       locales:
                         type: array
@@ -10154,24 +10488,20 @@ paths:
                           type: string
                           example: en
                       postalCode:
-                        type:
-                          - "null"
-                          - string
+                        type: string
+                        nullable: true
                         description: The PO Box of the booking holder or the ticket holder.
                       country:
-                        type:
-                          - "null"
-                          - string
+                        type: string
+                        nullable: true
                         description: The country of the booking holder or the ticket holder.
                       notes:
-                        type:
-                          - "null"
-                          - string
+                        type: string
+                        nullable: true
                         description: Optional notes for the booking.
                   notes:
-                    type:
-                      - string
-                      - "null"
+                    type: string
+                    nullable: true
                     example: Optional notes for the booking
                   deliveryMethods:
                     type: array
@@ -10228,9 +10558,8 @@ paths:
                             examples:
                               - DIGITAL
                           utcRedeemedAt:
-                            type:
-                              - "null"
-                              - string
+                            type: string
+                            nullable: true
                             description: The ISO8601 date in UTC indicating when the ticket was used at the
                               attraction.
                           deliveryOptions:
@@ -10285,16 +10614,14 @@ paths:
                           example: 3b1bc2ee-3155-4738-9471-f49842a07327
                           description: "The id of the unit, this will be unique to the option."
                         resellerReference:
-                          type:
-                            - string
-                            - "null"
+                          type: string
+                          nullable: true
                           example: 4ec08a62-892c-48c1-a608-dc946531a33b
                           description: A reference the reseller uses to identify the unit within all
                             bookings.
                         supplierReference:
-                          type:
-                            - string
-                            - "null"
+                          type: string
+                          nullable: true
                           example: K9T7R5
                           description: A reference the supplier uses to identify the unit within all
                             bookings.
@@ -10337,9 +10664,8 @@ paths:
                               description: This should be a name to help with identifying the unit. It should
                                 NOT be shown to the customer.
                             reference:
-                              type:
-                                - "null"
-                                - string
+                              type: string
+                              nullable: true
                               description: This is an internal reference identifier that the Supplier wishes
                                 to use. It MAY be non-unique.
                               example: LR1-01-new
@@ -10421,16 +10747,14 @@ paths:
                                   description: This is whether a form of identification will be required at
                                     redemption point (eg. student card)
                                 minQuantity:
-                                  type:
-                                    - integer
-                                    - "null"
+                                  type: integer
+                                  nullable: true
                                   example: 2
                                   description: This is if there is a minimum amount of units to be chosen for
                                     purchase (eg. 2)
                                 maxQuantity:
-                                  type:
-                                    - "null"
-                                    - integer
+                                  type: integer
+                                  nullable: true
                                   example: 7
                                   description: This is if there is a maximum amount of units to be chosen for
                                     purchase (eg. 7)
@@ -10486,9 +10810,8 @@ paths:
                           examples:
                             - CONFIRMED
                         utcRedeemedAt:
-                          type:
-                            - "null"
-                            - string
+                          type: string
+                          nullable: true
                           description: The ISO8601 date in UTC indicating when the ticket was used at the
                             attraction.
                         contact:
@@ -10522,36 +10845,31 @@ paths:
                             supplier requires this information)
                           properties:
                             fullName:
-                              type:
-                                - "null"
-                                - string
+                              type: string
+                              nullable: true
                               example: John Doe
                               description: The full name of the booking holder or the ticket holder. Can also
                                 be retrieved as an alias for the concatenation
                                 of `firstName` and `lastName`
                             firstName:
-                              type:
-                                - "null"
-                                - string
+                              type: string
+                              nullable: true
                               example: John
                               description: The first name of the booking holder or the ticket holder.
                             lastName:
-                              type:
-                                - "null"
-                                - string
+                              type: string
+                              nullable: true
                               example: Doe
                               description: The last name of the booking holder or the ticket holder.
                             emailAddress:
-                              type:
-                                - "null"
-                                - string
+                              type: string
+                              nullable: true
                               format: email
                               description: The email address of the booking holder or the ticket holder.
                               example: johndoe@email.com
                             phoneNumber:
-                              type:
-                                - "null"
-                                - string
+                              type: string
+                              nullable: true
                               description: The phone number of the booking holder or the ticket holder.
                             locales:
                               type: array
@@ -10561,19 +10879,16 @@ paths:
                                 type: string
                                 example: en
                             postalCode:
-                              type:
-                                - "null"
-                                - string
+                              type: string
+                              nullable: true
                               description: The PO Box of the booking holder or the ticket holder.
                             country:
-                              type:
-                                - "null"
-                                - string
+                              type: string
+                              nullable: true
                               description: The country of the booking holder or the ticket holder.
                             notes:
-                              type:
-                                - "null"
-                                - string
+                              type: string
+                              nullable: true
                               description: Optional notes for the booking.
                         ticket:
                           oneOf:
@@ -10612,9 +10927,8 @@ paths:
                                   examples:
                                     - DIGITAL
                                 utcRedeemedAt:
-                                  type:
-                                    - "null"
-                                    - string
+                                  type: string
+                                  nullable: true
                                   description: The ISO8601 date in UTC indicating when the ticket was used at the
                                     attraction.
                                 deliveryOptions:
@@ -10701,6 +11015,172 @@ paths:
                             deliveryOptions:
                               - deliveryFormat: QRCODE
                                 deliveryValue: string
+                  pickupNotes:
+                    type: string
+                    nullable: true
+                    description: Optional notes or special instructions for the pickup provided at
+                      the time of booking.
+                    example: "Flight number: IB3456. Arriving at Terminal 1."
+                  pickupLocation:
+                    type: object
+                    nullable: true
+                    description: Represents the pickup location for this booking, or the location
+                      provided by the reseller when `pickupRequired` is `true`.
+                    properties:
+                      name:
+                        type: string
+                        nullable: true
+                        description: Optional display name for this location.
+                      directions:
+                        type: string
+                        nullable: true
+                        description: Human-readable directions or meeting instructions for this
+                          location.
+                      address:
+                        type: string
+                        nullable: true
+                        description: Full address of the location.
+                      latitude:
+                        type: number
+                        format: float
+                        description: Geographic latitude coordinate.
+                      longitude:
+                        type: number
+                        format: float
+                        description: Geographic longitude coordinate.
+                      googlePlaceId:
+                        type: string
+                        nullable: true
+                        description: Google Places ID for this location.
+                      street:
+                        type: string
+                        nullable: true
+                        description: Street name and number.
+                      postalCode:
+                        type: string
+                        nullable: true
+                        description: Postal or ZIP code.
+                      locality:
+                        type: string
+                        nullable: true
+                        description: City or locality name.
+                      region:
+                        type: string
+                        nullable: true
+                        description: Region, province, or county.
+                      state:
+                        type: string
+                        nullable: true
+                        description: State or territory.
+                      country:
+                        type: string
+                        nullable: true
+                        description: ISO 3166-1 alpha-2 country code.
+                    required:
+                      - name
+                      - address
+                      - latitude
+                      - longitude
+                      - country
+                  localPickupDateTimeStart:
+                    type: string
+                    format: date-time
+                    nullable: true
+                    example: "2026-09-20T08:00:00+02:00"
+                    description: Start of the pickup time window in the local time zone of the
+                      pickup location. Indicates the earliest time the customer
+                      can be collected.
+                  localPickupDateTimeEnd:
+                    type: string
+                    format: date-time
+                    nullable: true
+                    example: "2026-09-20T09:00:00+02:00"
+                    description: End of the pickup time window in the local time zone of the pickup
+                      location. Indicates the latest time the customer can be
+                      collected.
+                  dropoffNotes:
+                    type: string
+                    nullable: true
+                    description: Optional notes or special instructions for the dropoff provided at
+                      the time of booking.
+                    example: "Ring the doorbell at the main entrance. Reference booking #12345."
+                  dropoffLocation:
+                    type: object
+                    nullable: true
+                    description: Represents the dropoff location for this booking, or the location
+                      provided by the reseller when `dropoffRequired` is `true`.
+                    properties:
+                      name:
+                        type: string
+                        nullable: true
+                        description: Optional display name for this location.
+                      directions:
+                        type: string
+                        nullable: true
+                        description: Human-readable directions or meeting instructions for this
+                          location.
+                      address:
+                        type: string
+                        nullable: true
+                        description: Full address of the location.
+                      latitude:
+                        type: number
+                        format: float
+                        description: Geographic latitude coordinate.
+                      longitude:
+                        type: number
+                        format: float
+                        description: Geographic longitude coordinate.
+                      googlePlaceId:
+                        type: string
+                        nullable: true
+                        description: Google Places ID for this location.
+                      street:
+                        type: string
+                        nullable: true
+                        description: Street name and number.
+                      postalCode:
+                        type: string
+                        nullable: true
+                        description: Postal or ZIP code.
+                      locality:
+                        type: string
+                        nullable: true
+                        description: City or locality name.
+                      region:
+                        type: string
+                        nullable: true
+                        description: Region, province, or county.
+                      state:
+                        type: string
+                        nullable: true
+                        description: State or territory.
+                      country:
+                        type: string
+                        nullable: true
+                        description: ISO 3166-1 alpha-2 country code.
+                    required:
+                      - name
+                      - address
+                      - latitude
+                      - longitude
+                      - country
+                  localDropoffDateTimeStart:
+                    type: string
+                    format: date-time
+                    nullable: true
+                    example: "2026-09-20T10:00:00+02:00"
+                    description: Start of the dropoff time window in the local time zone of the
+                      dropoff location. Indicates the earliest time the customer
+                      can be collected.
+                  localDropoffDateTimeEnd:
+                    type: string
+                    format: date-time
+                    nullable: true
+                    example: "2026-09-20T11:00:00+02:00"
+                    description: End of the dropoff time window in the local time zone of the
+                      dropoff location. Indicates the latest time the customer
+                      can be collected.
                 required:
                   - id
                   - uuid
@@ -10726,232 +11206,376 @@ paths:
                   - notes
                   - deliveryMethods
                   - unitItems
-              examples:
-                CONFIRMED:
-                  value:
-                    id: 3ac5450f-8511-4386-9feb-17ce4f9e1f86
-                    uuid: ec0ce0c2-03f0-4c64-bbc5-5e0f7d1e1c0a
-                    testMode: true
-                    resellerReference: null
-                    supplierReference: ALG6RQ
-                    status: CONFIRMED
-                    utcCreatedAt: 2022-05-25T11:03:22Z
-                    utcUpdatedAt: 2022-05-25T11:03:31Z
-                    utcExpiresAt: null
-                    utcRedeemedAt: null
-                    utcConfirmedAt: 2022-05-25T11:03:31Z
-                    productId: "1"
-                    product:
-                      id: "1"
-                      internalName: PPU | OH
-                      reference: null
-                      locale: en
-                      timeZone: Europe/London
-                      allowFreesale: false
-                      instantConfirmation: true
-                      instantDelivery: true
-                      availabilityRequired: true
-                      availabilityType: OPENING_HOURS
-                      deliveryFormats:
-                        - PDF_URL
-                        - QRCODE
-                      deliveryMethods:
-                        - TICKET
-                        - VOUCHER
-                      redemptionMethod: DIGITAL
-                      options:
-                        - id: DEFAULT
-                          default: true
-                          internalName: DEFAULT
-                          reference: null
-                          availabilityLocalStartTimes:
-                            - 00:00
-                          cancellationCutoff: 0 hours
-                          cancellationCutoffAmount: 0
-                          cancellationCutoffUnit: hour
-                          requiredContactFields: []
-                          restrictions:
-                            minUnits: 0
-                            maxUnits: null
-                          units:
-                            - id: adult
-                              internalName: adult
-                              reference: adult
-                              type: ADULT
-                              requiredContactFields: []
-                              restrictions:
-                                minAge: 18
-                                maxAge: 100
-                                idRequired: false
-                                minQuantity: null
-                                maxQuantity: null
-                                paxCount: 1
-                                accompaniedBy: []
-                    optionId: DEFAULT
-                    option:
-                      id: DEFAULT
+              example:
+                id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+                uuid: b2c3d4e5-f6a7-8901-bcde-f12345678901
+                testMode: false
+                resellerReference: RES-BCN-2026-001
+                supplierReference: BCN7891
+                status: CONFIRMED
+                utcCreatedAt: 2026-09-19T14:22:10Z
+                utcUpdatedAt: 2026-09-19T14:22:10Z
+                utcExpiresAt: 2026-09-19T14:52:10Z
+                utcRedeemedAt: null
+                utcConfirmedAt: null
+                productId: prod_bcn_airport_transfer
+                product:
+                  id: prod_bcn_airport_transfer
+                  internalName: Barcelona Airport Transfer
+                  reference: BCN-AT-001
+                  locale: en
+                  timeZone: Europe/Madrid
+                  allowFreesale: false
+                  instantConfirmation: true
+                  instantDelivery: true
+                  availabilityRequired: true
+                  availabilityType: START_TIMES
+                  deliveryFormats:
+                    - QRCODE
+                  deliveryMethods:
+                    - TICKET
+                  redemptionMethod: DIGITAL
+                  options:
+                    - id: DEFAULT
                       default: true
-                      internalName: DEFAULT
-                      reference: null
+                      internalName: Private Transfer
+                      reference: BCN-AT-PRIV
                       availabilityLocalStartTimes:
-                        - 00:00
-                      cancellationCutoff: 0 hours
-                      cancellationCutoffAmount: 0
+                        - "08:00"
+                        - "10:00"
+                        - "12:00"
+                      cancellationCutoff: 2 hours
+                      cancellationCutoffAmount: 2
                       cancellationCutoffUnit: hour
-                      requiredContactFields: []
+                      requiredContactFields:
+                        - firstName
+                        - lastName
+                        - phoneNumber
                       restrictions:
-                        minUnits: 0
-                        maxUnits: null
+                        minUnits: 1
+                        maxUnits: 8
                       units:
-                        - id: adult
-                          internalName: adult
-                          reference: adult
+                        - id: adult_697e3ce8-1860-4cbf-80ad-95857df1f640
+                          internalName: Passenger(s)
+                          reference: PASS-001
                           type: ADULT
-                          requiredContactFields: []
+                          requiredContactFields:
+                            - firstName
                           restrictions:
-                            minAge: 18
-                            maxAge: 100
+                            minAge: 0
+                            maxAge: 99
                             idRequired: false
-                            minQuantity: null
-                            maxQuantity: null
+                            minQuantity: 1
+                            maxQuantity: 8
                             paxCount: 1
                             accompaniedBy: []
-                    cancellable: true
-                    cancellation: null
-                    freesale: false
-                    availabilityId: 2022-04-30T00:00:00+01:00
-                    availability:
-                      id: 2022-04-30T00:00:00+01:00
-                      localDateTimeStart: 2022-04-30T00:00:00+01:00
-                      localDateTimeEnd: 2022-05-01T00:00:00+01:00
-                      allDay: true
-                      openingHours:
-                        - from: 09:00
-                          to: 17:00
+                      pickupAvailable: true
+                      pickupRequired: true
+                      pickupLocation:
+                        name: Barcelona El Prat Airport (T1)
+                        directions: Exit through the arrivals hall and look for the driver holding your
+                          name sign.
+                        address: Carrer de la Natura, s/n, 08820 El Prat de Llobregat, Barcelona
+                        latitude: 41.2971
+                        longitude: 2.0785
+                        googlePlaceId: ChIJmc0hoBCpphIRQFKbGQkHiQM
+                        street: Carrer de la Natura, s/n
+                        postalCode: "08820"
+                        locality: El Prat de Llobregat
+                        region: Catalonia
+                        state: null
+                        country: ES
+                      dropoffAvailable: true
+                      dropoffRequired: false
+                      dropoffLocation:
+                        name: Hotel Alexandra Barcelona
+                        directions: Main entrance on Carrer de Mallorca. Inform the front desk upon
+                          arrival.
+                        address: Carrer de Mallorca, 251, 08008 Barcelona
+                        latitude: 41.3941
+                        longitude: 2.1614
+                        googlePlaceId: ChIJYWmcoRqipBIRqnEJsL4BBQQ
+                        street: Carrer de Mallorca, 251
+                        postalCode: "08008"
+                        locality: Barcelona
+                        region: Catalonia
+                        state: null
+                        country: ES
+                optionId: DEFAULT
+                option:
+                  id: DEFAULT
+                  default: true
+                  internalName: Private Transfer
+                  reference: BCN-AT-PRIV
+                  availabilityLocalStartTimes:
+                    - "08:00"
+                    - "10:00"
+                    - "12:00"
+                  cancellationCutoff: 2 hours
+                  cancellationCutoffAmount: 2
+                  cancellationCutoffUnit: hour
+                  requiredContactFields:
+                    - firstName
+                    - lastName
+                    - phoneNumber
+                  restrictions:
+                    minUnits: 1
+                    maxUnits: 8
+                  units:
+                    - id: adult_697e3ce8-1860-4cbf-80ad-95857df1f640
+                      internalName: Passenger(s)
+                      reference: PASS-001
+                      type: ADULT
+                      requiredContactFields:
+                        - firstName
+                      restrictions:
+                        minAge: 0
+                        maxAge: 99
+                        idRequired: false
+                        minQuantity: 1
+                        maxQuantity: 8
+                        paxCount: 1
+                        accompaniedBy: []
+                  pickupAvailable: true
+                  pickupRequired: true
+                  pickupLocation:
+                    name: Barcelona El Prat Airport (T1)
+                    directions: Exit through the arrivals hall and look for the driver holding your
+                      name sign.
+                    address: Carrer de la Natura, s/n, 08820 El Prat de Llobregat, Barcelona
+                    latitude: 41.2971
+                    longitude: 2.0785
+                    googlePlaceId: ChIJmc0hoBCpphIRQFKbGQkHiQM
+                    street: Carrer de la Natura, s/n
+                    postalCode: "08820"
+                    locality: El Prat de Llobregat
+                    region: Catalonia
+                    state: null
+                    country: ES
+                  dropoffAvailable: true
+                  dropoffRequired: false
+                  dropoffLocation:
+                    name: Hotel Alexandra Barcelona
+                    directions: Main entrance on Carrer de Mallorca. Inform the front desk upon
+                      arrival.
+                    address: Carrer de Mallorca, 251, 08008 Barcelona
+                    latitude: 41.3941
+                    longitude: 2.1614
+                    googlePlaceId: ChIJYWmcoRqipBIRqnEJsL4BBQQ
+                    street: Carrer de Mallorca, 251
+                    postalCode: "08008"
+                    locality: Barcelona
+                    region: Catalonia
+                    state: null
+                    country: ES
+                cancellable: true
+                cancellation: null
+                freesale: false
+                availabilityId: 2026-09-20T08:00:00+02:00
+                availability:
+                  id: 2026-09-20T08:00:00+02:00
+                  localDateTimeStart: 2026-09-20T08:00:00+02:00
+                  localDateTimeEnd: 2026-09-20T10:00:00+02:00
+                  allDay: false
+                  openingHours: []
+                  available: true
+                  status: AVAILABLE
+                  vacancies: 6
+                  capacity: 8
+                  maxUnits: 8
+                  utcCutoffAt: "2026-09-20T04:00:00Z"
+                  pickupAvailable: true
+                  pickupRequired: true
+                  pickupLocation:
+                    name: Barcelona El Prat Airport (T1)
+                    directions: Exit through the arrivals hall and look for the driver holding your
+                      name sign.
+                    address: Carrer de la Natura, s/n, 08820 El Prat de Llobregat, Barcelona
+                    latitude: 41.2971
+                    longitude: 2.0785
+                    googlePlaceId: ChIJmc0hoBCpphIRQFKbGQkHiQM
+                    street: Carrer de la Natura, s/n
+                    postalCode: "08820"
+                    locality: El Prat de Llobregat
+                    region: Catalonia
+                    state: null
+                    country: ES
+                  dropoffAvailable: true
+                  dropoffRequired: false
+                  dropoffLocation:
+                    name: Hotel Alexandra Barcelona
+                    directions: Main entrance on Carrer de Mallorca. Inform the front desk upon
+                      arrival.
+                    address: Carrer de Mallorca, 251, 08008 Barcelona
+                    latitude: 41.3941
+                    longitude: 2.1614
+                    googlePlaceId: ChIJYWmcoRqipBIRqnEJsL4BBQQ
+                    street: Carrer de Mallorca, 251
+                    postalCode: "08008"
+                    locality: Barcelona
+                    region: Catalonia
+                    state: null
+                    country: ES
+                  localPickupDateTimeStart: "2026-09-20T08:00:00+02:00"
+                  localPickupDateTimeEnd: "2026-09-20T09:00:00+02:00"
+                  localDropoffDateTimeStart: "2026-09-20T10:00:00+02:00"
+                  localDropoffDateTimeEnd: "2026-09-20T11:00:00+02:00"
+                contact:
+                  fullName: John Doe
+                  firstName: John
+                  lastName: Doe
+                  emailAddress: johndoe@email.com
+                  phoneNumber: "+34600123456"
+                  locales:
+                    - en
+                  country: GB
+                  notes: null
+                notes: null
+                deliveryMethods:
+                  - TICKET
+                voucher: null
+                unitItems:
+                  - uuid: c3d4e5f6-a7b8-9012-cdef-123456789012
+                    resellerReference: RES-BCN-2026-001-PAX1
+                    supplierReference: BCN7891-01
+                    unit:
+                      id: adult_697e3ce8-1860-4cbf-80ad-95857df1f640
+                      internalName: Passenger(s)
+                      reference: PASS-001
+                      type: ADULT
+                      requiredContactFields:
+                        - firstName
+                      restrictions:
+                        minAge: 0
+                        maxAge: 99
+                        idRequired: false
+                        minQuantity: 1
+                        maxQuantity: 8
+                        paxCount: 1
+                        accompaniedBy: []
+                    unitId: adult_697e3ce8-1860-4cbf-80ad-95857df1f640
+                    status: ON_HOLD
+                    utcRedeemedAt: null
                     contact:
                       fullName: John Doe
                       firstName: John
                       lastName: Doe
-                      emailAddress: johndoe@email.com
+                      emailAddress: null
                       phoneNumber: null
                       locales: []
                       country: null
                       notes: null
-                    notes: null
-                    deliveryMethods:
-                      - TICKET
-                      - VOUCHER
-                    voucher:
+                    ticket:
                       redemptionMethod: DIGITAL
                       utcRedeemedAt: null
-                      deliveryOptions:
-                        - deliveryFormat: PDF_URL
-                          deliveryValue: https://api.octomock.com/octo/pdf?booking=ec0ce0c2-03f0-4c64-bbc5-5e0f7d1e1c0a
-                        - deliveryFormat: QRCODE
-                          deliveryValue: ALG6RQ
-                    unitItems:
-                      - uuid: 25ec5429-d563-45f9-ba5b-85b03edbf65e
-                        resellerReference: null
-                        supplierReference: EO6Q0P
-                        unit:
-                          id: adult
-                          internalName: adult
-                          reference: adult
-                          type: ADULT
-                          requiredContactFields: []
-                          restrictions:
-                            minAge: 18
-                            maxAge: 100
-                            idRequired: false
-                            minQuantity: null
-                            maxQuantity: null
-                            paxCount: 1
-                            accompaniedBy: []
-                        unitId: adult
-                        status: ON_HOLD
-                        utcRedeemedAt: null
-                        contact:
-                          fullName: null
-                          firstName: null
-                          lastName: null
-                          emailAddress: null
-                          phoneNumber: null
-                          locales: []
-                          country: null
-                          notes: null
-                        ticket:
-                          redemptionMethod: DIGITAL
-                          utcRedeemedAt: null
-                          deliveryOptions:
-                            - deliveryFormat: PDF_URL
-                              deliveryValue: https://api.octomock.com/octo/pdf?booking=ec0ce0c2-03f0-4c64-bbc5-5e0f7d1e1c0a&ticket=25ec5429-d563-45f9-ba5b-85b03edbf65e
-                            - deliveryFormat: QRCODE
-                              deliveryValue: EO6Q0P
+                      deliveryOptions: []
+                pickupNotes: "Flight IB3456 arriving at Terminal 1. Look for driver at arrivals
+                  exit."
+                pickupLocation:
+                  name: Barcelona El Prat Airport (T1)
+                  directions: Exit through the arrivals hall and look for the driver holding your
+                    name sign.
+                  address: Carrer de la Natura, s/n, 08820 El Prat de Llobregat, Barcelona
+                  latitude: 41.2971
+                  longitude: 2.0785
+                  googlePlaceId: ChIJmc0hoBCpphIRQFKbGQkHiQM
+                  street: Carrer de la Natura, s/n
+                  postalCode: "08820"
+                  locality: El Prat de Llobregat
+                  region: Catalonia
+                  state: null
+                  country: ES
+                localPickupDateTimeStart: "2026-09-20T08:00:00+02:00"
+                localPickupDateTimeEnd: "2026-09-20T09:00:00+02:00"
+                dropoffNotes: "Main entrance on Carrer de Mallorca. Reference booking #BCN7891."
+                dropoffLocation:
+                  name: Hotel Alexandra Barcelona
+                  directions: Main entrance on Carrer de Mallorca. Inform the front desk upon
+                    arrival.
+                  address: Carrer de Mallorca, 251, 08008 Barcelona
+                  latitude: 41.3941
+                  longitude: 2.1614
+                  googlePlaceId: ChIJYWmcoRqipBIRqnEJsL4BBQQ
+                  street: Carrer de Mallorca, 251
+                  postalCode: "08008"
+                  locality: Barcelona
+                  region: Catalonia
+                  state: null
+                  country: ES
+                localDropoffDateTimeStart: "2026-09-20T10:00:00+02:00"
+                localDropoffDateTimeEnd: "2026-09-20T11:00:00+02:00"
         "400":
-          description: Example response
+          description: The server could not understand the request due to invalid syntax.
           content:
             application/json:
               schema:
                 type: object
+                additionalProperties: false
                 properties:
                   error:
                     type: string
+                    enum:
+                      - UNAUTHORIZED
+                      - FORBIDDEN
+                      - INTERNAL_SERVER_ERROR
+                      - INVALID_PRODUCT_ID
+                      - INVALID_OPTION_ID
+                      - INVALID_AVAILABILITY_ID
+                      - INVALID_UNIT_ID
+                      - UNPROCESSABLE_ENTITY
+                    example: INVALID_PRODUCT_ID
                   errorMessage:
                     type: string
+                    example: The productId was missing or invalid.
                   productId:
                     type: string
                   optionId:
                     type: string
-                  unitId:
+                  availabilityId:
                     type: string
-                  uuid:
+                  unitId:
                     type: string
                 required:
                   - error
                   - errorMessage
               examples:
+                UNAUTHORIZED:
+                  value:
+                    error: UNAUTHORIZED
+                    errorMessage: Missing or invalid authentication token.
+                FORBIDDEN:
+                  value:
+                    error: FORBIDDEN
+                    errorMessage: You do not have access to this resource.
+                INTERNAL_SERVER_ERROR:
+                  value:
+                    error: INTERNAL_SERVER_ERROR
+                    errorMessage: An unexpected error occurred on the server.
                 INVALID_PRODUCT_ID:
                   value:
                     error: INVALID_PRODUCT_ID
-                    errorMessage: The productId was missing or invalid
+                    errorMessage: The productId was missing or invalid.
                     productId: cc2a6d56-6efe-426f-99c9-6eb10e341565
                 INVALID_OPTION_ID:
                   value:
                     error: INVALID_OPTION_ID
-                    errorMessage: The optionId was missing or invalid
+                    errorMessage: The optionId was missing or invalid.
                     optionId: 681fea0f-196e-45da-bec7-467bfacb1d87
-                INVALID_UNIT_ID:
-                  value:
-                    error: INVALID_UNIT_ID
-                    errorMessage: The unitId was missing or invalid
-                    unitId: senior
                 INVALID_AVAILABILITY_ID:
                   value:
                     error: INVALID_AVAILABILITY_ID
-                    errorMessage: The availabilityId was missing or invalid
+                    errorMessage: The availabilityId was missing or invalid.
                     availabilityId: 2022-03-12T00:00:00+00:00
-                INVALID_BOOKING_UUID:
+                INVALID_UNIT_ID:
                   value:
-                    error: INVALID_BOOKING_UUID
-                    errorMessage: "The uuid was already used, missing or invalid"
-                    uuid: bbbb6227-54fc-4c32-9ed7-dc3eb99966ea
+                    error: INVALID_UNIT_ID
+                    errorMessage: The unitId was missing or invalid.
+                    unitId: senior
                 UNPROCESSABLE_ENTITY:
                   value:
                     error: UNPROCESSABLE_ENTITY
-                    errorMessage: The request body is technically correct but cannot be processed
-                      for other reasons. e.g. you tried to cancel a booking
-                      after the cancellation cutoff had elapsed
-      security:
-        - Auth: []
+                    errorMessage: "Validation failed: Minimum tickets is 2."
       description: This endpoint confirms the booking so it's ready to be used.
-      parameters:
-        - schema:
-            type: string
-            enum:
-              - application/json
-          in: header
-          name: Content-Type
-          description: Required field on all POST requests
       requestBody:
         content:
           application/json:
