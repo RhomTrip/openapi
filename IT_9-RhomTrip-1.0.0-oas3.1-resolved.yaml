@@ -13634,6 +13634,8 @@ paths:
       tags:
         - Bookings
       operationId: get-bookings-:uuid
+      security:
+        - BearerAuth: []
       description: Fetch the status of an existing booking.
       responses:
         "200":
