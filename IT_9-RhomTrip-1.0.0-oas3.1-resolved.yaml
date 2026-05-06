@@ -16286,54 +16286,6 @@ paths:
                       make this reservation.
                   product:
                     type: object
-                    examples:
-                      - id: 6b903d44-dc24-4ca4-ae71-6bde6c4f4854
-                        internalName: Arrival Private transfer from Barcelona International
-                          Airport  (BCN) to Barcelona city by Sedan
-                        reference: AMZN
-                        locale: en-GB
-                        timeZone: Europe/Madrid
-                        allowFreesale: true
-                        instantConfirmation: true
-                        instantDelivery: true
-                        availabilityRequired: true
-                        availabilityType: START_TIME
-                        deliveryFormats:
-                          - QRCODE
-                        deliveryMethods:
-                          - VOUCHER
-                        redemptionMethod: DIGITAL
-                        options:
-                          - id: DEFAULT
-                            default: true
-                            internalName: Private Morning Tour
-                            reference: VIP-MORN
-                            availabilityLocalStartTimes:
-                              - 09:00
-                            cancellationCutoff: 1 hour
-                            cancellationCutoffAmount: 1
-                            cancellationCutoffUnit: hour
-                            requiredContactFields:
-                              - firstName
-                            restrictions:
-                              minUnits: "null"
-                              maxUnits: 10
-                            units:
-                              - id: adult_697e3ce8-1860-4cbf-80ad-95857df1f640
-                                internalName: Adult(s)
-                                reference: LR1-01-new
-                                type: YOUTH
-                                requiredContactFields:
-                                  - firstName
-                                restrictions:
-                                  minAge: 3
-                                  maxAge: 17
-                                  idRequired: true
-                                  minQuantity: 2
-                                  maxQuantity: 7
-                                  paxCount: 1
-                                  accompaniedBy:
-                                    - adult_697e3ce8-1860-4cbf-80ad-95857df1f640
                     description: A bookable product listed by a supplier.
                     properties:
                       id:
@@ -16740,6 +16692,144 @@ paths:
                                   - requiredContactFields
                                   - restrictions
                                 description: ""
+                            pickupAvailable:
+                              type: boolean
+                              description: Indicates whether a pickup service is available for this option.
+                            pickupRequired:
+                              type: boolean
+                              description: Indicates whether the reseller is required to provide a pickup
+                                address for this option.
+                            pickupLocation:
+                              type: object
+                              nullable: true
+                              description: Represents the pickup location available for this option, or the
+                                location provided by the reseller when
+                                `pickupRequired` is `true`.
+                              properties:
+                                name:
+                                  type: string
+                                  nullable: true
+                                  description: Optional display name for this location.
+                                directions:
+                                  type: string
+                                  nullable: true
+                                  description: Human-readable directions or meeting instructions for this
+                                    location.
+                                address:
+                                  type: string
+                                  nullable: true
+                                  description: Full address of the location.
+                                latitude:
+                                  type: number
+                                  format: float
+                                  description: Geographic latitude coordinate.
+                                longitude:
+                                  type: number
+                                  format: float
+                                  description: Geographic longitude coordinate.
+                                googlePlaceId:
+                                  type: string
+                                  nullable: true
+                                  description: Google Places ID for this location.
+                                street:
+                                  type: string
+                                  nullable: true
+                                  description: Street name and number.
+                                postalCode:
+                                  type: string
+                                  nullable: true
+                                  description: Postal or ZIP code.
+                                locality:
+                                  type: string
+                                  nullable: true
+                                  description: City or locality name.
+                                region:
+                                  type: string
+                                  nullable: true
+                                  description: Region, province, or county.
+                                state:
+                                  type: string
+                                  nullable: true
+                                  description: State or territory.
+                                country:
+                                  type: string
+                                  nullable: true
+                                  description: ISO 3166-1 alpha-2 country code.
+                              required:
+                                - name
+                                - address
+                                - latitude
+                                - longitude
+                                - country
+                            dropoffAvailable:
+                              type: boolean
+                              description: Indicates whether a dropoff service is available for this option.
+                            dropoffRequired:
+                              type: boolean
+                              description: Indicates whether the reseller is required to provide a dropoff
+                                address for this option.
+                            dropoffLocation:
+                              type: object
+                              nullable: true
+                              description: Represents the dropoff location available for this option, or the
+                                location provided by the reseller when
+                                `dropoffRequired` is `true`.
+                              properties:
+                                name:
+                                  type: string
+                                  nullable: true
+                                  description: Optional display name for this location.
+                                directions:
+                                  type: string
+                                  nullable: true
+                                  description: Human-readable directions or meeting instructions for this
+                                    location.
+                                address:
+                                  type: string
+                                  nullable: true
+                                  description: Full address of the location.
+                                latitude:
+                                  type: number
+                                  format: float
+                                  description: Geographic latitude coordinate.
+                                longitude:
+                                  type: number
+                                  format: float
+                                  description: Geographic longitude coordinate.
+                                googlePlaceId:
+                                  type: string
+                                  nullable: true
+                                  description: Google Places ID for this location.
+                                street:
+                                  type: string
+                                  nullable: true
+                                  description: Street name and number.
+                                postalCode:
+                                  type: string
+                                  nullable: true
+                                  description: Postal or ZIP code.
+                                locality:
+                                  type: string
+                                  nullable: true
+                                  description: City or locality name.
+                                region:
+                                  type: string
+                                  nullable: true
+                                  description: Region, province, or county.
+                                state:
+                                  type: string
+                                  nullable: true
+                                  description: State or territory.
+                                country:
+                                  type: string
+                                  nullable: true
+                                  description: ISO 3166-1 alpha-2 country code.
+                              required:
+                                - name
+                                - address
+                                - latitude
+                                - longitude
+                                - country
                           required:
                             - id
                             - default
@@ -16773,37 +16863,6 @@ paths:
                       system to make this reservation.
                   option:
                     type: object
-                    examples:
-                      - id: DEFAULT
-                        default: true
-                        internalName: Private Morning Tour
-                        reference: VIP-MORN
-                        availabilityLocalStartTimes:
-                          - 09:00
-                        cancellationCutoff: 1 hour
-                        cancellationCutoffAmount: 1
-                        cancellationCutoffUnit: hour
-                        requiredContactFields:
-                          - firstName
-                        restrictions:
-                          minUnits: "null"
-                          maxUnits: 10
-                        units:
-                          - id: adult_697e3ce8-1860-4cbf-80ad-95857df1f640
-                            internalName: Adult(s)
-                            reference: LR1-01-new
-                            type: YOUTH
-                            requiredContactFields:
-                              - firstName
-                            restrictions:
-                              minAge: 3
-                              maxAge: 17
-                              idRequired: true
-                              minQuantity: 2
-                              maxQuantity: 7
-                              paxCount: 1
-                              accompaniedBy:
-                                - adult_697e3ce8-1860-4cbf-80ad-95857df1f640
                     description: "Product options are subdivisions of the original product that will
                       affect price and / or duration. Within the OCTo spec,
                       every product must contain an option."
@@ -18218,303 +18277,362 @@ paths:
                   - deliveryMethods
                   - unitItems
               example:
-                id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
-                uuid: b2c3d4e5-f6a7-8901-bcde-f12345678901
+                id: d6c0080a-1617-4b9e-92d5-845e4993265d
+                uuid: d6c0080a-1617-4b9e-92d5-845e4993265d
                 testMode: false
-                resellerReference: RES-BCN-2026-001
-                supplierReference: BCN7891
+                resellerReference: VOUCHER-0123
+                supplierReference: null
                 status: CONFIRMED
-                utcCreatedAt: 2026-09-19T14:22:10Z
-                utcUpdatedAt: 2026-09-19T14:22:10Z
-                utcExpiresAt: 2026-09-19T14:52:10Z
+                utcCreatedAt: "2026-05-05T12:30:48.915Z"
+                utcUpdatedAt: "2026-05-06T13:58:14.855Z"
+                utcExpiresAt: "2026-05-05T13:00:48.915Z"
                 utcRedeemedAt: null
-                utcConfirmedAt: null
+                utcConfirmedAt: "2026-05-06T13:58:14.855Z"
+
                 productId: faf86a98-7194-4f13-973a-70bccb3ef12c
                 product:
                   id: faf86a98-7194-4f13-973a-70bccb3ef12c
-                  internalName: Barcelona Airport Transfer
-                  reference: BCN-AT-001
+                  internalName: Arrival Private Transfer
+                  reference: A46-TR-00014
                   locale: en
                   timeZone: Europe/Madrid
                   allowFreesale: false
                   instantConfirmation: true
                   instantDelivery: true
                   availabilityRequired: true
-                  availabilityType: START_TIMES
+                  availabilityType: START_TIME
                   deliveryFormats:
-                    - QRCODE
+                    - PDF_URL
                   deliveryMethods:
-                    - TICKET
+                    - VOUCHER
                   redemptionMethod: DIGITAL
+
                   options:
                     - id: DEFAULT
                       default: true
-                      internalName: Private Transfer
-                      reference: BCN-AT-PRIV
+                      internalName: Mercedes Benz E Class
+                      reference: null
                       availabilityLocalStartTimes:
-                        - "08:00"
-                        - "10:00"
-                        - "12:00"
-                      cancellationCutoff: 2 hours
-                      cancellationCutoffAmount: 2
+                        - "20:00"
+                        - "20:15"
+                        - "20:30"
+                        - "20:45"
+                        - "21:00"
+                        - "21:15"
+                        - "21:30"
+                        - "21:45"
+                        - "22:00"
+                        - "22:15"
+                        - "22:30"
+                        - "22:45"
+                        - "23:00"
+                        - "23:15"
+                        - "23:30"
+                        - "23:45"
+
+                      cancellationCutoff: 48 hours
+                      cancellationCutoffAmount: 48
                       cancellationCutoffUnit: hour
+
                       requiredContactFields:
+                        - fullName
                         - firstName
                         - lastName
-                        - phoneNumber
+
                       restrictions:
                         minUnits: 1
-                        maxUnits: 8
+                        maxUnits: 3
+
                       units:
-                        - id: adult_697e3ce8-1860-4cbf-80ad-95857df1f640
-                          internalName: Passenger(s)
-                          reference: PASS-001
+                        - id: unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
+                          internalName: Adult(s)
+                          reference: null
                           type: ADULT
-                          requiredContactFields:
-                            - firstName
+                          requiredContactFields: []
                           restrictions:
-                            minAge: 0
+                            minAge: 18
                             maxAge: 99
                             idRequired: false
                             minQuantity: 1
-                            maxQuantity: 8
+                            maxQuantity: 3
                             paxCount: 1
                             accompaniedBy: []
+
+                        - id: unit_503cf88a-fd30-401a-a4ca-784fbd6dbd08
+                          internalName: Child(ren)
+                          reference: null
+                          type: CHILD
+                          requiredContactFields: []
+                          restrictions:
+                            minAge: 0
+                            maxAge: 17
+                            idRequired: false
+                            minQuantity: 0
+                            maxQuantity: 3
+                            paxCount: 1
+                            accompaniedBy:
+                              - unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
+
                       pickupAvailable: true
-                      pickupRequired: true
+                      pickupRequired: false
                       pickupLocation:
-                        name: Barcelona El Prat Airport (T1)
-                        directions: Exit through the arrivals hall and look for the driver holding your
-                          name sign.
-                        address: Carrer de la Natura, s/n, 08820 El Prat de Llobregat, Barcelona
+                        name: null
+                        directions: null
+                        address: Barcelona International Airport | BCN, Barcelona, ES
                         latitude: 41.2971
-                        longitude: 2.0785
-                        googlePlaceId: ChIJmc0hoBCpphIRQFKbGQkHiQM
-                        street: Carrer de la Natura, s/n
-                        postalCode: "08820"
-                        locality: El Prat de Llobregat
-                        region: Catalonia
+                        longitude: 2.07846
+                        googlePlaceId: null
+                        street: null
+                        postalCode: null
+                        locality: null
+                        region: null
                         state: null
                         country: ES
-                      dropoffAvailable: true
-                      dropoffRequired: false
-                      dropoffLocation:
-                        name: Hotel Alexandra Barcelona
-                        directions: Main entrance on Carrer de Mallorca. Inform the front desk upon
-                          arrival.
-                        address: Carrer de Mallorca, 251, 08008 Barcelona
-                        latitude: 41.3941
-                        longitude: 2.1614
-                        googlePlaceId: ChIJYWmcoRqipBIRqnEJsL4BBQQ
-                        street: Carrer de Mallorca, 251
-                        postalCode: "08008"
-                        locality: Barcelona
-                        region: Catalonia
-                        state: null
-                        country: ES
+
+                      dropoffAvailable: false
+                      dropoffRequired: true
+                      dropoffLocation: null
+
                 optionId: DEFAULT
+
                 option:
                   id: DEFAULT
                   default: true
-                  internalName: Private Transfer
-                  reference: BCN-AT-PRIV
+                  internalName: Mercedes Benz E Class
+                  reference: null
                   availabilityLocalStartTimes:
-                    - "08:00"
-                    - "10:00"
-                    - "12:00"
-                  cancellationCutoff: 2 hours
-                  cancellationCutoffAmount: 2
+                    - "20:00"
+                    - "20:15"
+                    - "20:30"
+                    - "20:45"
+                    - "21:00"
+                    - "21:15"
+                    - "21:30"
+                    - "21:45"
+                    - "22:00"
+                    - "22:15"
+                    - "22:30"
+                    - "22:45"
+                    - "23:00"
+                    - "23:15"
+                    - "23:30"
+                    - "23:45"
+
+                  cancellationCutoff: 48 hours
+                  cancellationCutoffAmount: 48
                   cancellationCutoffUnit: hour
+
                   requiredContactFields:
+                    - fullName
                     - firstName
                     - lastName
-                    - phoneNumber
+
                   restrictions:
                     minUnits: 1
-                    maxUnits: 8
+                    maxUnits: 3
+
                   units:
-                    - id: adult_697e3ce8-1860-4cbf-80ad-95857df1f640
-                      internalName: Passenger(s)
-                      reference: PASS-001
+                    - id: unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
+                      internalName: Adult(s)
+                      reference: null
                       type: ADULT
-                      requiredContactFields:
-                        - firstName
+                      requiredContactFields: []
                       restrictions:
-                        minAge: 0
+                        minAge: 18
                         maxAge: 99
                         idRequired: false
                         minQuantity: 1
-                        maxQuantity: 8
+                        maxQuantity: 3
                         paxCount: 1
                         accompaniedBy: []
+
+                    - id: unit_503cf88a-fd30-401a-a4ca-784fbd6dbd08
+                      internalName: Child(ren)
+                      reference: null
+                      type: CHILD
+                      requiredContactFields: []
+                      restrictions:
+                        minAge: 0
+                        maxAge: 17
+                        idRequired: false
+                        minQuantity: 0
+                        maxQuantity: 3
+                        paxCount: 1
+                        accompaniedBy:
+                          - unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
+
                   pickupAvailable: true
-                  pickupRequired: true
+                  pickupRequired: false
                   pickupLocation:
-                    name: Barcelona El Prat Airport (T1)
-                    directions: Exit through the arrivals hall and look for the driver holding your
-                      name sign.
-                    address: Carrer de la Natura, s/n, 08820 El Prat de Llobregat, Barcelona
+                    name: null
+                    directions: null
+                    address: Barcelona International Airport | BCN, Barcelona, ES
                     latitude: 41.2971
-                    longitude: 2.0785
-                    googlePlaceId: ChIJmc0hoBCpphIRQFKbGQkHiQM
-                    street: Carrer de la Natura, s/n
-                    postalCode: "08820"
-                    locality: El Prat de Llobregat
-                    region: Catalonia
+                    longitude: 2.07846
+                    googlePlaceId: null
+                    street: null
+                    postalCode: null
+                    locality: null
+                    region: null
                     state: null
                     country: ES
-                  dropoffAvailable: true
-                  dropoffRequired: false
-                  dropoffLocation:
-                    name: Hotel Alexandra Barcelona
-                    directions: Main entrance on Carrer de Mallorca. Inform the front desk upon
-                      arrival.
-                    address: Carrer de Mallorca, 251, 08008 Barcelona
-                    latitude: 41.3941
-                    longitude: 2.1614
-                    googlePlaceId: ChIJYWmcoRqipBIRqnEJsL4BBQQ
-                    street: Carrer de Mallorca, 251
-                    postalCode: "08008"
-                    locality: Barcelona
-                    region: Catalonia
-                    state: null
-                    country: ES
+
+                  dropoffAvailable: false
+                  dropoffRequired: true
+                  dropoffLocation: null
+
                 cancellable: true
                 cancellation: null
                 freesale: false
+
                 availabilityId: 263b78e1-f22d-475e-aab4-55df76eb5581
                 availability:
                   id: 263b78e1-f22d-475e-aab4-55df76eb5581
-                  localDateTimeStart: 2026-09-20T08:00:00+02:00
-                  localDateTimeEnd: 2026-09-20T10:00:00+02:00
+                  localDateTimeStart: "2026-05-05T00:00:00.000+02:00"
+                  localDateTimeEnd: "2026-05-05T00:24:49+02:00"
                   allDay: false
                   openingHours: []
                   available: true
                   status: AVAILABLE
-                  vacancies: 6
-                  capacity: 8
-                  maxUnits: 8
-                  utcCutoffAt: "2026-09-20T04:00:00Z"
+                  vacancies: null
+                  capacity: null
+                  maxUnits: null
+                  utcCutoffAt: "2026-05-04T07:00:00.000Z"
+
                   pickupAvailable: true
-                  pickupRequired: true
+                  pickupRequired: false
                   pickupLocation:
-                    name: Barcelona El Prat Airport (T1)
-                    directions: Exit through the arrivals hall and look for the driver holding your
-                      name sign.
-                    address: Carrer de la Natura, s/n, 08820 El Prat de Llobregat, Barcelona
+                    name: null
+                    directions: null
+                    address: Barcelona International Airport | BCN, Barcelona, ES
                     latitude: 41.2971
-                    longitude: 2.0785
-                    googlePlaceId: ChIJmc0hoBCpphIRQFKbGQkHiQM
-                    street: Carrer de la Natura, s/n
-                    postalCode: "08820"
-                    locality: El Prat de Llobregat
-                    region: Catalonia
+                    longitude: 2.07846
+                    googlePlaceId: null
+                    street: null
+                    postalCode: null
+                    locality: null
+                    region: null
                     state: null
                     country: ES
-                  dropoffAvailable: true
-                  dropoffRequired: false
+
+                  dropoffAvailable: false
+                  dropoffRequired: true
                   dropoffLocation:
-                    name: Hotel Alexandra Barcelona
-                    directions: Main entrance on Carrer de Mallorca. Inform the front desk upon
-                      arrival.
-                    address: Carrer de Mallorca, 251, 08008 Barcelona
-                    latitude: 41.3941
-                    longitude: 2.1614
-                    googlePlaceId: ChIJYWmcoRqipBIRqnEJsL4BBQQ
-                    street: Carrer de Mallorca, 251
-                    postalCode: "08008"
-                    locality: Barcelona
-                    region: Catalonia
+                    name: Alexandra Barcelona Hotel, Curio Collection by Hilton
+                    directions: null
+                    address: Carrer de Mallorca, 251, Eixample, 08008 Barcelona, Spain
+                    latitude: 41.3944257
+                    longitude: 2.1555245
+                    googlePlaceId: null
+                    street: null
+                    postalCode: null
+                    locality: null
+                    region: null
                     state: null
                     country: ES
-                  localPickupDateTimeStart: "2026-09-20T08:00:00+02:00"
-                  localPickupDateTimeEnd: "2026-09-20T09:00:00+02:00"
-                  localDropoffDateTimeStart: "2026-09-20T10:00:00+02:00"
-                  localDropoffDateTimeEnd: "2026-09-20T11:00:00+02:00"
+
+                  localPickupDateTimeStart: "2026-05-05T00:00:00.000+02:00"
+                  localPickupDateTimeEnd: "2026-05-05T00:49:48+02:00"
+                  localDropoffDateTimeStart: "2026-05-05T00:24:49+02:00"
+                  localDropoffDateTimeEnd: "2026-05-05T00:35:01+02:00"
+
                 contact:
                   fullName: John Doe
                   firstName: John
                   lastName: Doe
                   emailAddress: johndoe@email.com
-                  phoneNumber: "+34600123456"
+                  phoneNumber: "+447840739436"
                   locales:
                     - en
+                    - en-GB
+                    - en-US
                   country: GB
                   notes: null
-                notes: null
+
+                notes: Lorem ipsum
+
                 deliveryMethods:
-                  - TICKET
-                voucher: null
+                  - VOUCHER
+
+                voucher:
+                  redemptionMethod: DIGITAL
+                  utcRedeemedAt: null
+                  deliveryOptions:
+                    - deliveryFormat: PDF_URL
+                      deliveryValue: http://localhost:3000/download/d6c0080a-1617-4b9e-92d5-845e4993265d.pdf
+
                 unitItems:
-                  - uuid: c3d4e5f6-a7b8-9012-cdef-123456789012
-                    resellerReference: RES-BCN-2026-001-PAX1
-                    supplierReference: BCN7891-01
-                    unit:
-                      id: adult_697e3ce8-1860-4cbf-80ad-95857df1f640
-                      internalName: Passenger(s)
-                      reference: PASS-001
-                      type: ADULT
-                      requiredContactFields:
-                        - firstName
-                      restrictions:
-                        minAge: 0
-                        maxAge: 99
-                        idRequired: false
-                        minQuantity: 1
-                        maxQuantity: 8
-                        paxCount: 1
-                        accompaniedBy: []
-                    unitId: adult_697e3ce8-1860-4cbf-80ad-95857df1f640
-                    status: ON_HOLD
+                  - uuid: null
+                    resellerReference: null
+                    supplierReference: null
+                    unitId: unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
+                    status: CONFIRMED
                     utcRedeemedAt: null
                     contact:
-                      fullName: John Doe
-                      firstName: John
-                      lastName: Doe
+                      fullName: null
+                      firstName: null
+                      lastName: null
                       emailAddress: null
                       phoneNumber: null
                       locales: []
                       country: null
                       notes: null
-                    ticket:
-                      redemptionMethod: DIGITAL
-                      utcRedeemedAt: null
-                      deliveryOptions: []
-                pickupNotes: "Flight IB3456 arriving at Terminal 1. Look for driver at arrivals
-                  exit."
+                    ticket: null
+
+                  - uuid: null
+                    resellerReference: null
+                    supplierReference: null
+                    unitId: unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
+                    status: CONFIRMED
+                    utcRedeemedAt: null
+                    contact:
+                      fullName: null
+                      firstName: null
+                      lastName: null
+                      emailAddress: null
+                      phoneNumber: null
+                      locales: []
+                      country: null
+                      notes: null
+                    ticket: null
+
+                pickupNotes: null
+
                 pickupLocation:
-                  name: Barcelona El Prat Airport (T1)
-                  directions: Exit through the arrivals hall and look for the driver holding your
-                    name sign.
-                  address: Carrer de la Natura, s/n, 08820 El Prat de Llobregat, Barcelona
+                  name: null
+                  directions: null
+                  address: Barcelona International Airport | BCN, Barcelona, ES
                   latitude: 41.2971
-                  longitude: 2.0785
-                  googlePlaceId: ChIJmc0hoBCpphIRQFKbGQkHiQM
-                  street: Carrer de la Natura, s/n
-                  postalCode: "08820"
-                  locality: El Prat de Llobregat
-                  region: Catalonia
+                  longitude: 2.07846
+                  googlePlaceId: null
+                  street: null
+                  postalCode: null
+                  locality: null
+                  region: null
                   state: null
                   country: ES
-                localPickupDateTimeStart: "2026-09-20T08:00:00+02:00"
-                localPickupDateTimeEnd: "2026-09-20T09:00:00+02:00"
-                dropoffNotes: "Main entrance on Carrer de Mallorca. Reference booking #BCN7891."
+
+                localPickupDateTimeStart: "2026-05-04T22:00:00.000Z"
+                localPickupDateTimeEnd: "2026-05-04T22:49:48.000Z"
+
+                dropoffNotes: null
+
                 dropoffLocation:
-                  name: Hotel Alexandra Barcelona
-                  directions: Main entrance on Carrer de Mallorca. Inform the front desk upon
-                    arrival.
-                  address: Carrer de Mallorca, 251, 08008 Barcelona
-                  latitude: 41.3941
-                  longitude: 2.1614
-                  googlePlaceId: ChIJYWmcoRqipBIRqnEJsL4BBQQ
-                  street: Carrer de Mallorca, 251
-                  postalCode: "08008"
-                  locality: Barcelona
-                  region: Catalonia
+                  name: Alexandra Barcelona Hotel, Curio Collection by Hilton
+                  directions: null
+                  address: Carrer de Mallorca, 251, Eixample, 08008 Barcelona, Spain
+                  latitude: 41.3944257
+                  longitude: 2.1555245
+                  googlePlaceId: null
+                  street: null
+                  postalCode: null
+                  locality: null
+                  region: null
                   state: null
                   country: ES
-                localDropoffDateTimeStart: "2026-09-20T10:00:00+02:00"
-                localDropoffDateTimeEnd: "2026-09-20T11:00:00+02:00"
+
+                localDropoffDateTimeStart: "2026-05-04T22:24:49.000Z"
+                localDropoffDateTimeEnd: "2026-05-04T22:35:01.000Z"
         "400":
           description: The server could not understand the request due to invalid syntax.
           content:
