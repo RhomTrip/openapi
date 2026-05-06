@@ -21254,7 +21254,7 @@ paths:
             examples:
               example-1:
                 value:
-                  expirationMinutes: 0
+                  expirationMinutes: 15
         description: ""
 components:
   schemas:
