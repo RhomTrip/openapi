@@ -5743,6 +5743,48 @@ paths:
                   type: string
                   description: Optional notes for the booking.
                   example: Optional notes
+                contact:
+                  type: object
+                  description: Contact details for the main guest who will attend the
+                    tour/attraction.
+                  properties:
+                    fullName:
+                      type: string
+                      description: The full name of the booking holder. Can also be retrieved as an
+                        alias for the concatenation of firstName and lastName.
+                      example: John Doe
+                    firstName:
+                      type: string
+                      description: The first name of the booking holder.
+                      example: John
+                    lastName:
+                      type: string
+                      description: The last name of the booking holder.
+                      example: Doe
+                    emailAddress:
+                      type: string
+                      description: The email address of the booking holder.
+                      format: email
+                      example: johndoe@email.com
+                    phoneNumber:
+                      type: string
+                      description: The phone number of the booking holder.
+                    locales:
+                      type: array
+                      description: "An array of locale values, equivalent to `navigator.languages` in
+                        a browsers environment."
+                      items:
+                        type: string
+                        example: "[\"en\"]"
+                    postalCode:
+                      type: string
+                      description: The PO Box of the booking holder.
+                    country:
+                      type: string
+                      description: The country of the booking holder.
+                    notes:
+                      type: string
+                      description: Optional notes for the booking holder.
                 unitItems:
                   type: array
                   description: An list of unit items that will be included in the booking.
@@ -11023,10 +11065,7 @@ paths:
                 contact:
                   type: object
                   description: Contact details for the main guest who will attend the
-                    tour/attraction. Contact schema can be applied to both the
-                    booking object (the main reservation) or the unit object
-                    (individual ticket holders - if the supplier requires this
-                    information).
+                    tour/attraction.
                   properties:
                     fullName:
                       type: string
@@ -11065,76 +11104,6 @@ paths:
                     notes:
                       type: string
                       description: Optional notes for the booking holder.
-                unitItems:
-                  type: array
-                  description: "An array of unit items that will be included in the booking. This
-                    allows you to provide contact details or a reseller
-                    reference for each unit item. Be careful to make sure you
-                    include ALL unit items that you also had in the original
-                    booking reservation request, if you provide more or less
-                    than in the booking reservation call this will change the
-                    number of unit items being purchased also."
-                  items:
-                    type: object
-                    properties:
-                      uuid:
-                        type: string
-                        description: "A unique UUID to identify the unit, same as the booking uuid
-                          except per unit."
-                      unitId:
-                        type: string
-                        description: The unit item unit ID.
-                      resellerReference:
-                        type: string
-                        description: A reference the reseller uses to identify the unit within all
-                          bookings.
-                      contact:
-                        type: object
-                        description: Contact details for the main guest who will attend the
-                          tour/attraction. Contact schema can be applied to both
-                          the booking object (the main reservation) or the unit
-                          object (individual ticket holders - if the supplier
-                          requires this information).
-                        properties:
-                          fullName:
-                            type: string
-                            description: The full name of the ticket holder. Can also be retrieved as an
-                              alias for the concatenation of firstName and
-                              lastName.
-                            example: John Doe
-                          firstName:
-                            type: string
-                            description: The first name of the ticket holder.
-                            example: John
-                          lastName:
-                            type: string
-                            description: The last name of the ticket holder.
-                            example: Doe
-                          emailAddress:
-                            type: string
-                            description: The email address of the ticket holder.
-                            example: johndoe@gmail.com
-                          phoneNumber:
-                            type: string
-                            description: The phone number of the ticket holder.
-                          locales:
-                            type: array
-                            description: "An array of locale values, equivalent to `navigator.languages` in
-                              a browsers environment."
-                            items:
-                              type: string
-                              example: "[\"en\"]"
-                          postalCode:
-                            type: string
-                            description: The PO Box of the ticket holder.
-                          country:
-                            type: string
-                            description: The country of the ticket holder.
-                          notes:
-                            type: string
-                            description: Optional notes for the ticket holder.
-                    required:
-                      - unitId
               required:
                 - contact
             examples:
@@ -18799,6 +18768,8 @@ paths:
                       - unitId
                 contact:
                   type: object
+                  description: Contact details for the main guest who will attend the
+                    tour/attraction.
                   properties:
                     fullName:
                       type: string
@@ -18837,7 +18808,176 @@ paths:
                     notes:
                       type: string
                       description: Optional notes for the booking holder.
-            examples: {}
+                pickupLocation:
+                  type: object
+                  description: "The pickup location for this booking. Must be provided when
+                    `option[x].pickupRequired` is `true`. Specifies where the
+                    customer will be collected to begin the service."
+                  properties:
+                    name:
+                      type: string
+                      nullable: true
+                      description: Optional display name for this location.
+                      example: Barcelona International Airport
+                    directions:
+                      type: string
+                      nullable: true
+                      description: Human-readable directions or meeting instructions for this
+                        location.
+                    address:
+                      type: string
+                      nullable: true
+                      description: Full address of the location.
+                      example: "Barcelona International Airport | BCN, Barcelona, ES"
+                    latitude:
+                      type: number
+                      format: float
+                      description: Geographic latitude coordinate.
+                      example: 41.2971
+                    longitude:
+                      type: number
+                      format: float
+                      description: Geographic longitude coordinate.
+                      example: 2.07846
+                    googlePlaceId:
+                      type: string
+                      nullable: true
+                      description: Google Places ID for this location.
+                    street:
+                      type: string
+                      nullable: true
+                      description: Street name and number.
+                    postalCode:
+                      type: string
+                      nullable: true
+                      description: Postal or ZIP code.
+                    locality:
+                      type: string
+                      nullable: true
+                      description: City or locality name.
+                    region:
+                      type: string
+                      nullable: true
+                      description: Region, province, or county.
+                    state:
+                      type: string
+                      nullable: true
+                      description: State or territory.
+                    country:
+                      type: string
+                      nullable: true
+                      description: ISO 3166-1 alpha-2 country code.
+                      example: ES
+                  required:
+                    - name
+                    - address
+                    - latitude
+                    - longitude
+                    - country
+                pickupNotes:
+                  type: string
+                  nullable: true
+                  description: Optional notes or special instructions for the pickup. Use this
+                    field to provide additional context such as flight details,
+                    terminal information, or specific meeting point
+                    instructions.
+                  example: "Flight number: IB3456. Arriving at Terminal 1."
+                dropoffLocation:
+                  type: object
+                  description: "The dropoff location for this booking. Must be provided when
+                    `option[x].dropoffRequired` is `true`. Specifies the
+                    destination where the customer will be dropped off at the
+                    end of the service."
+                  properties:
+                    name:
+                      type: string
+                      nullable: true
+                      description: Optional display name for this location.
+                      example: Barcelona International Airport
+                    directions:
+                      type: string
+                      nullable: true
+                      description: Human-readable directions or meeting instructions for this
+                        location.
+                    address:
+                      type: string
+                      nullable: true
+                      description: Full address of the location.
+                      example: "Barcelona International Airport | BCN, Barcelona, ES"
+                    latitude:
+                      type: number
+                      format: float
+                      description: Geographic latitude coordinate.
+                      example: 41.2971
+                    longitude:
+                      type: number
+                      format: float
+                      description: Geographic longitude coordinate.
+                      example: 2.07846
+                    googlePlaceId:
+                      type: string
+                      nullable: true
+                      description: Google Places ID for this location.
+                    street:
+                      type: string
+                      nullable: true
+                      description: Street name and number.
+                    postalCode:
+                      type: string
+                      nullable: true
+                      description: Postal or ZIP code.
+                    locality:
+                      type: string
+                      nullable: true
+                      description: City or locality name.
+                    region:
+                      type: string
+                      nullable: true
+                      description: Region, province, or county.
+                    state:
+                      type: string
+                      nullable: true
+                      description: State or territory.
+                    country:
+                      type: string
+                      nullable: true
+                      description: ISO 3166-1 alpha-2 country code.
+                      example: ES
+                  required:
+                    - name
+                    - address
+                    - latitude
+                    - longitude
+                    - country
+                dropoffNotes:
+                  type: string
+                  nullable: true
+                  description: Optional notes or special instructions for the dropoff. Use this
+                    field to provide additional context such as access
+                    instructions, preferred entrance, or any other relevant
+                    delivery details.
+                  example: "Ring the doorbell at the main entrance. Reference booking #12345."
+            example:
+              productId: faf86a98-7194-4f13-973a-70bccb3ef12c
+              availabilityId: 263b78e1-f22d-475e-aab4-55df76eb5581
+              optionId: DEFAULT
+              notes: Optional notes for the booking
+              unitItems:
+                - unitId: unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
+                - unitId: unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
+              dropoffLocation:
+                name: "Alexandra Barcelona Hotel, Curio Collection by Hilton"
+                directions: null
+                address: "Carrer de Mallorca, 251, Eixample, 08008 Barcelona, Spain"
+                latitude: 41.3944257
+                longitude: 2.1555245
+                googlePlaceId: null
+                street: null
+                postalCode: null
+                locality: null
+                region: null
+                state: null
+                country: ES
       description: "Updates a booking before and after it has been confirmed as long
         as it hasn''t been redeemed or within the cancellation cutoff window. To
         know if the booking can be updated check the booking''s `cancellable`
