@@ -30,23 +30,28 @@ paths:
           description: A list of the Capabilities (their IDs) initialized with your request.
           required: true
         - schema:
-            type: string
-            example: destination_san_francisco
+            type: array
+            items:
+              type: string
+            example:
+              - f3a61624-33a5-409f-8ad8-338b22eaad85
           in: query
-          name: destinationId
-          description: "Filter products by destination ID. Use `DEFAULT` to skip
-            destination filtering. Example: `destination_san_francisco`"
+          name: destinationIds
+          description: "Filter products by destination ID. Accepts one or more destination
+            UUIDs and returns only products available for the specified
+            destinations."
+          example: f3a61624-33a5-409f-8ad8-338b22eaad85
           required: false
         - schema:
             type: array
             items:
               type: string
             example:
-              - product_ids-example
+              - 06a98040-1a16-4649-8f59-055df7df4871
           in: query
-          name: productIds[]
-          description: "Restrict response to specific product IDs. Example:
-            `[\"product_ids-example\"]`"
+          name: productIds
+          description: "Restrict response to specific product IDs."
+          example: 06a98040-1a16-4649-8f59-055df7df4871
           required: false
       responses:
         "200":
