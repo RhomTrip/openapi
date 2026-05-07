@@ -898,7 +898,7 @@ paths:
             application/json:
               schema:
                 type: object
-                description: A bookable product listed by a supplier.
+                description: A product offered through RhomTrip and available for booking.
                 properties:
                   id:
                     type: string
