@@ -242,14 +242,13 @@ paths:
                           dropoffAvailable: false
                           dropoffRequired: true
                           dropoffLocation: null
-                  description: A bookable product listed by a supplier.
+                  description: A product offered through RhomTrip and available for booking.
                   properties:
                     id:
                       type: string
                       example: 6b903d44-dc24-4ca4-ae71-6bde6c4f4854
-                      description: The id used for checking for availability and creating bookings for
-                        the product. This MUST be unique within the scope of the
-                        Supplier.
+                      description: The unique identifier used to check availability and create
+                        bookings for the product.
                     internalName:
                       type: string
                       description: The name the supplier calls the product.
@@ -258,7 +257,7 @@ paths:
                     reference:
                       type: string
                       nullable: true
-                      description: An optional code this supplier might use to identify the product.
+                      description: An optional internal code used by RhomTrip to identify the product.
                       example: AMZN
                     locale:
                       type: string
@@ -423,7 +422,7 @@ paths:
                           reference:
                             type: string
                             nullable: true
-                            description: An optional code this supplier might use to identify the product.
+                            description: An optional internal code used by RhomTrip to identify the product.
                             example: VIP-MORN
                           availabilityLocalStartTimes:
                             type: array
@@ -904,9 +903,8 @@ paths:
                   id:
                     type: string
                     example: 6b903d44-dc24-4ca4-ae71-6bde6c4f4854
-                    description: The id used for checking for availability and creating bookings for
-                      the product. This MUST be unique within the scope of the
-                      Supplier.
+                    description: The unique identifier used to check availability and create
+                      bookings for the product.
                   internalName:
                     type: string
                     description: The name the supplier calls the product.
@@ -915,7 +913,7 @@ paths:
                   reference:
                     type: string
                     nullable: true
-                    description: An optional code this supplier might use to identify the product.
+                    description: An optional internal code used by RhomTrip to identify the product.
                     example: AMZN
                   locale:
                     type: string
@@ -1080,7 +1078,7 @@ paths:
                         reference:
                           type: string
                           nullable: true
-                          description: An optional code this supplier might use to identify the product.
+                          description: An optional internal code used by RhomTrip to identify the product.
                           example: VIP-MORN
                         availabilityLocalStartTimes:
                           type: array
@@ -3322,9 +3320,8 @@ paths:
                       id:
                         type: string
                         example: 6b903d44-dc24-4ca4-ae71-6bde6c4f4854
-                        description: The id used for checking for availability and creating bookings for
-                          the product. This MUST be unique within the scope of
-                          the Supplier.
+                        description: The unique identifier used to check availability and create
+                          bookings for the product.
                       internalName:
                         type: string
                         description: The name the supplier calls the product.
@@ -3333,7 +3330,7 @@ paths:
                       reference:
                         type: string
                         nullable: true
-                        description: An optional code this supplier might use to identify the product.
+                        description: An optional internal code used by RhomTrip to identify the product.
                         example: AMZN
                       locale:
                         type: string
@@ -3498,7 +3495,7 @@ paths:
                             reference:
                               type: string
                               nullable: true
-                              description: An optional code this supplier might use to identify the product.
+                              description: An optional internal code used by RhomTrip to identify the product.
                               example: VIP-MORN
                             availabilityLocalStartTimes:
                               type: array
@@ -3914,7 +3911,7 @@ paths:
                       reference:
                         type: string
                         nullable: true
-                        description: An optional code this supplier might use to identify the product.
+                        description: An optional internal code used by RhomTrip to identify the product.
                         example: VIP-MORN
                       availabilityLocalStartTimes:
                         type: array
@@ -6133,9 +6130,8 @@ paths:
                         id:
                           type: string
                           example: 6b903d44-dc24-4ca4-ae71-6bde6c4f4854
-                          description: The id used for checking for availability and creating bookings for
-                            the product. This MUST be unique within the scope of
-                            the Supplier.
+                          description: The unique identifier used to check availability and create
+                            bookings for the product.
                         internalName:
                           type: string
                           description: The name the supplier calls the product.
@@ -6144,7 +6140,7 @@ paths:
                         reference:
                           type: string
                           nullable: true
-                          description: An optional code this supplier might use to identify the product.
+                          description: An optional internal code used by RhomTrip to identify the product.
                           example: AMZN
                         locale:
                           type: string
@@ -6310,7 +6306,7 @@ paths:
                               reference:
                                 type: string
                                 nullable: true
-                                description: An optional code this supplier might use to identify the product.
+                                description: An optional internal code used by RhomTrip to identify the product.
                                 example: VIP-MORN
                               availabilityLocalStartTimes:
                                 type: array
@@ -6727,7 +6723,7 @@ paths:
                         reference:
                           type: string
                           nullable: true
-                          description: An optional code this supplier might use to identify the product.
+                          description: An optional internal code used by RhomTrip to identify the product.
                           example: VIP-MORN
                         availabilityLocalStartTimes:
                           type: array
@@ -8639,9 +8635,8 @@ paths:
                       id:
                         type: string
                         example: 6b903d44-dc24-4ca4-ae71-6bde6c4f4854
-                        description: The id used for checking for availability and creating bookings for
-                          the product. This MUST be unique within the scope of
-                          the Supplier.
+                        description: The unique identifier used to check availability and create
+                          bookings for the product.
                       internalName:
                         type: string
                         description: The name the supplier calls the product.
@@ -8650,7 +8645,7 @@ paths:
                       reference:
                         type: string
                         nullable: true
-                        description: An optional code this supplier might use to identify the product.
+                        description: An optional internal code used by RhomTrip to identify the product.
                         example: AMZN
                       locale:
                         type: string
@@ -8815,7 +8810,7 @@ paths:
                             reference:
                               type: string
                               nullable: true
-                              description: An optional code this supplier might use to identify the product.
+                              description: An optional internal code used by RhomTrip to identify the product.
                               example: VIP-MORN
                             availabilityLocalStartTimes:
                               type: array
@@ -9231,7 +9226,7 @@ paths:
                       reference:
                         type: string
                         nullable: true
-                        description: An optional code this supplier might use to identify the product.
+                        description: An optional internal code used by RhomTrip to identify the product.
                         example: VIP-MORN
                       availabilityLocalStartTimes:
                         type: array
@@ -11241,9 +11236,8 @@ paths:
                       id:
                         type: string
                         example: 6b903d44-dc24-4ca4-ae71-6bde6c4f4854
-                        description: The id used for checking for availability and creating bookings for
-                          the product. This MUST be unique within the scope of
-                          the Supplier.
+                        description: The unique identifier used to check availability and create
+                          bookings for the product.
                       internalName:
                         type: string
                         description: The name the supplier calls the product.
@@ -11252,7 +11246,7 @@ paths:
                       reference:
                         type: string
                         nullable: true
-                        description: An optional code this supplier might use to identify the product.
+                        description: An optional internal code used by RhomTrip to identify the product.
                         example: AMZN
                       locale:
                         type: string
@@ -11417,7 +11411,7 @@ paths:
                             reference:
                               type: string
                               nullable: true
-                              description: An optional code this supplier might use to identify the product.
+                              description: An optional internal code used by RhomTrip to identify the product.
                               example: VIP-MORN
                             availabilityLocalStartTimes:
                               type: array
@@ -11833,7 +11827,7 @@ paths:
                       reference:
                         type: string
                         nullable: true
-                        description: An optional code this supplier might use to identify the product.
+                        description: An optional internal code used by RhomTrip to identify the product.
                         example: VIP-MORN
                       availabilityLocalStartTimes:
                         type: array
@@ -13742,9 +13736,8 @@ paths:
                       id:
                         type: string
                         example: 6b903d44-dc24-4ca4-ae71-6bde6c4f4854
-                        description: The id used for checking for availability and creating bookings for
-                          the product. This MUST be unique within the scope of
-                          the Supplier.
+                        description: The unique identifier used to check availability and create
+                          bookings for the product.
                       internalName:
                         type: string
                         description: The name the supplier calls the product.
@@ -13753,7 +13746,7 @@ paths:
                       reference:
                         type: string
                         nullable: true
-                        description: An optional code this supplier might use to identify the product.
+                        description: An optional internal code used by RhomTrip to identify the product.
                         example: AMZN
                       locale:
                         type: string
@@ -13918,7 +13911,7 @@ paths:
                             reference:
                               type: string
                               nullable: true
-                              description: An optional code this supplier might use to identify the product.
+                              description: An optional internal code used by RhomTrip to identify the product.
                               example: VIP-MORN
                             availabilityLocalStartTimes:
                               type: array
@@ -14334,7 +14327,7 @@ paths:
                       reference:
                         type: string
                         nullable: true
-                        description: An optional code this supplier might use to identify the product.
+                        description: An optional internal code used by RhomTrip to identify the product.
                         example: VIP-MORN
                       availabilityLocalStartTimes:
                         type: array
@@ -16267,9 +16260,8 @@ paths:
                       id:
                         type: string
                         example: 6b903d44-dc24-4ca4-ae71-6bde6c4f4854
-                        description: The id used for checking for availability and creating bookings for
-                          the product. This MUST be unique within the scope of
-                          the Supplier.
+                        description: The unique identifier used to check availability and create
+                          bookings for the product.
                       internalName:
                         type: string
                         description: The name the supplier calls the product.
@@ -16278,7 +16270,7 @@ paths:
                       reference:
                         type: string
                         nullable: true
-                        description: An optional code this supplier might use to identify the product.
+                        description: An optional internal code used by RhomTrip to identify the product.
                         example: AMZN
                       locale:
                         type: string
@@ -16443,7 +16435,7 @@ paths:
                             reference:
                               type: string
                               nullable: true
-                              description: An optional code this supplier might use to identify the product.
+                              description: An optional internal code used by RhomTrip to identify the product.
                               example: VIP-MORN
                             availabilityLocalStartTimes:
                               type: array
@@ -16859,7 +16851,7 @@ paths:
                       reference:
                         type: string
                         nullable: true
-                        description: An optional code this supplier might use to identify the product.
+                        description: An optional internal code used by RhomTrip to identify the product.
                         example: VIP-MORN
                       availabilityLocalStartTimes:
                         type: array
@@ -19112,9 +19104,8 @@ paths:
                       id:
                         type: string
                         example: 6b903d44-dc24-4ca4-ae71-6bde6c4f4854
-                        description: The id used for checking for availability and creating bookings for
-                          the product. This MUST be unique within the scope of
-                          the Supplier.
+                        description: The unique identifier used to check availability and create
+                          bookings for the product.
                       internalName:
                         type: string
                         description: The name the supplier calls the product.
@@ -19123,7 +19114,7 @@ paths:
                       reference:
                         type: string
                         nullable: true
-                        description: An optional code this supplier might use to identify the product.
+                        description: An optional internal code used by RhomTrip to identify the product.
                         example: AMZN
                       locale:
                         type: string
@@ -19288,7 +19279,7 @@ paths:
                             reference:
                               type: string
                               nullable: true
-                              description: An optional code this supplier might use to identify the product.
+                              description: An optional internal code used by RhomTrip to identify the product.
                               example: VIP-MORN
                             availabilityLocalStartTimes:
                               type: array
@@ -19704,7 +19695,7 @@ paths:
                       reference:
                         type: string
                         nullable: true
-                        description: An optional code this supplier might use to identify the product.
+                        description: An optional internal code used by RhomTrip to identify the product.
                         example: VIP-MORN
                       availabilityLocalStartTimes:
                         type: array
@@ -21583,8 +21574,8 @@ components:
         id:
           type: string
           example: 6b903d44-dc24-4ca4-ae71-6bde6c4f4854
-          description: The id used for checking for availability and creating bookings for
-            the product. This MUST be unique within the scope of the Supplier.
+          description: The unique identifier used to check availability and create
+            bookings for the product.
         internalName:
           type: string
           description: The name the supplier calls the product.
@@ -21593,7 +21584,7 @@ components:
         reference:
           type: string
           nullable: true
-          description: An optional code this supplier might use to identify the product.
+          description: An optional internal code used by RhomTrip to identify the product.
           example: AMZN
         locale:
           type: string
@@ -21755,7 +21746,7 @@ components:
               reference:
                 type: string
                 nullable: true
-                description: An optional code this supplier might use to identify the product.
+                description: An optional internal code used by RhomTrip to identify the product.
                 example: VIP-MORN
               availabilityLocalStartTimes:
                 type: array
@@ -22313,7 +22304,7 @@ components:
         reference:
           type: string
           nullable: true
-          description: An optional code this supplier might use to identify the product.
+          description: An optional internal code used by RhomTrip to identify the product.
           example: VIP-MORN
         availabilityLocalStartTimes:
           type: array
@@ -23753,9 +23744,8 @@ components:
             id:
               type: string
               example: 6b903d44-dc24-4ca4-ae71-6bde6c4f4854
-              description: The id used for checking for availability and creating bookings for
-                the product. This MUST be unique within the scope of the
-                Supplier.
+              description: The unique identifier used to check availability and create
+                bookings for the product.
             internalName:
               type: string
               description: The name the supplier calls the product.
@@ -23764,7 +23754,7 @@ components:
             reference:
               type: string
               nullable: true
-              description: An optional code this supplier might use to identify the product.
+              description: An optional internal code used by RhomTrip to identify the product.
               example: AMZN
             locale:
               type: string
@@ -23927,7 +23917,7 @@ components:
                   reference:
                     type: string
                     nullable: true
-                    description: An optional code this supplier might use to identify the product.
+                    description: An optional internal code used by RhomTrip to identify the product.
                     example: VIP-MORN
                   availabilityLocalStartTimes:
                     type: array
@@ -24235,7 +24225,7 @@ components:
             reference:
               type: string
               nullable: true
-              description: An optional code this supplier might use to identify the product.
+              description: An optional internal code used by RhomTrip to identify the product.
               example: VIP-MORN
             availabilityLocalStartTimes:
               type: array
