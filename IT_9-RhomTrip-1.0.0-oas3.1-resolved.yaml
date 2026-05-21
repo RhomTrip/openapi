@@ -3383,9 +3383,6 @@ paths:
                     description:
                       A UUID you can set when generating the booking to use as an
                       idempotency key.
-                  testMode:
-                    type: boolean
-                    description: "If `TRUE`, booking was created on test mode"
                   resellerReference:
                     type: string
                     nullable: true
@@ -5531,7 +5528,6 @@ paths:
                 required:
                   - id
                   - uuid
-                  - testMode
                   - resellerReference
                   - supplierReference
                   - status
@@ -5556,7 +5552,6 @@ paths:
               example:
                 id: d6c0080a-1617-4b9e-92d5-845e4993265d
                 uuid: d6c0080a-1617-4b9e-92d5-845e4993265d
-                testMode: false
                 resellerReference: null
                 supplierReference: null
                 status: ON_HOLD
@@ -6353,9 +6348,6 @@ paths:
                       description:
                         A UUID you can set when generating the booking to use as an
                         idempotency key.
-                    testMode:
-                      type: boolean
-                      description: "If `TRUE`, booking was created on test mode"
                     resellerReference:
                       type: string
                       nullable: true
@@ -8507,7 +8499,6 @@ paths:
                   required:
                     - id
                     - uuid
-                    - testMode
                     - resellerReference
                     - supplierReference
                     - status
@@ -8533,7 +8524,6 @@ paths:
                   example:
                     id: d6c0080a-1617-4b9e-92d5-845e4993265d
                     uuid: d6c0080a-1617-4b9e-92d5-845e4993265d
-                    testMode: false
                     resellerReference: VOUCHER-0123
                     supplierReference: null
                     status: CONFIRMED
@@ -8977,9 +8967,6 @@ paths:
                     description:
                       A UUID you can set when generating the booking to use as an
                       idempotency key.
-                  testMode:
-                    type: boolean
-                    description: "If `TRUE`, booking was created on test mode"
                   resellerReference:
                     type: string
                     nullable: true
@@ -11125,7 +11112,6 @@ paths:
                 required:
                   - id
                   - uuid
-                  - testMode
                   - resellerReference
                   - supplierReference
                   - status
@@ -11150,7 +11136,6 @@ paths:
               example:
                 id: d6c0080a-1617-4b9e-92d5-845e4993265d
                 uuid: d6c0080a-1617-4b9e-92d5-845e4993265d
-                testMode: false
                 resellerReference: VOUCHER-0123
                 supplierReference: null
                 status: CONFIRMED
@@ -11699,9 +11684,6 @@ paths:
                     description:
                       A UUID you can set when generating the booking to use as an
                       idempotency key.
-                  testMode:
-                    type: boolean
-                    description: "If `TRUE`, booking was created on test mode"
                   resellerReference:
                     type: string
                     nullable: true
@@ -13847,7 +13829,6 @@ paths:
                 required:
                   - id
                   - uuid
-                  - testMode
                   - resellerReference
                   - supplierReference
                   - status
@@ -13872,7 +13853,6 @@ paths:
               example:
                 id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
                 uuid: b2c3d4e5-f6a7-8901-bcde-f12345678901
-                testMode: false
                 resellerReference: RES-BCN-2026-001
                 supplierReference: BCN7891
                 status: CANCELLED
@@ -14325,9 +14305,6 @@ paths:
                     description:
                       A UUID you can set when generating the booking to use as an
                       idempotency key.
-                  testMode:
-                    type: boolean
-                    description: "If `TRUE`, booking was created on test mode"
                   resellerReference:
                     type: string
                     nullable: true
@@ -16473,7 +16450,6 @@ paths:
                 required:
                   - id
                   - uuid
-                  - testMode
                   - resellerReference
                   - supplierReference
                   - status
@@ -16498,7 +16474,6 @@ paths:
               example:
                 id: d6c0080a-1617-4b9e-92d5-845e4993265d
                 uuid: d6c0080a-1617-4b9e-92d5-845e4993265d
-                testMode: false
                 resellerReference: VOUCHER-0123
                 supplierReference: null
                 status: CONFIRMED
@@ -16966,9 +16941,6 @@ paths:
                     description:
                       A UUID you can set when generating the booking to use as an
                       idempotency key.
-                  testMode:
-                    type: boolean
-                    description: "If `TRUE`, booking was created on test mode"
                   resellerReference:
                     type: string
                     nullable: true
@@ -19114,7 +19086,6 @@ paths:
                 required:
                   - id
                   - uuid
-                  - testMode
                   - resellerReference
                   - supplierReference
                   - status
@@ -19139,7 +19110,6 @@ paths:
               example:
                 id: d6c0080a-1617-4b9e-92d5-845e4993265d
                 uuid: d6c0080a-1617-4b9e-92d5-845e4993265d
-                testMode: false
                 resellerReference: VOUCHER-0123
                 supplierReference: null
                 status: CONFIRMED
@@ -19943,9 +19913,6 @@ paths:
                     description:
                       A UUID you can set when generating the booking to use as an
                       idempotency key.
-                  testMode:
-                    type: boolean
-                    description: "If `TRUE`, booking was created on test mode"
                   resellerReference:
                     type: string
                     nullable: true
@@ -22091,7 +22058,6 @@ paths:
                 required:
                   - id
                   - uuid
-                  - testMode
                   - resellerReference
                   - supplierReference
                   - status
@@ -22116,7 +22082,6 @@ paths:
               example:
                 id: d6c0080a-1617-4b9e-92d5-845e4993265d
                 uuid: d6c0080a-1617-4b9e-92d5-845e4993265d
-                testMode: false
                 resellerReference: null
                 supplierReference: null
                 status: ON_HOLD
@@ -24748,9 +24713,6 @@ components:
           description:
             A UUID you can set when generating the booking to use as an
             idempotency key.
-        testMode:
-          type: boolean
-          description: "If `TRUE`, booking was created on test mode"
         resellerReference:
           type: string
           nullable: true
@@ -26268,7 +26230,6 @@ components:
       required:
         - id
         - uuid
-        - testMode
         - resellerReference
         - supplierReference
         - status
