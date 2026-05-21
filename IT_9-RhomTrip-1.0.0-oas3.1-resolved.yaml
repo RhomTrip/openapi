@@ -6028,6 +6028,38 @@ paths:
           in: query
           name: optionId
           description: The option id to filter by
+        - schema:
+            type: string
+            example: CONFIRMED
+          in: query
+          name: status
+          description: Optional status filter.
+          required: false
+        - schema:
+            type: array
+            items:
+              type: string
+            example:
+              - CONFIRMED
+              - ON_HOLD
+          in: query
+          name: statuses
+          description: Optional multi-status filter.
+          required: false
+        - schema:
+            type: integer
+            example: 2
+          in: query
+          name: page
+          description: Optional page number.
+          required: false
+        - schema:
+            type: integer
+            example: 50
+          in: query
+          name: perPage
+          description: Optional page size.
+          required: false
       description: |-
         This endpoint will fetch the bookings you have made for the given filters.
 
