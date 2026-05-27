@@ -247,6 +247,23 @@ paths:
                                 paxCount: 1
                                 accompaniedBy:
                                   - unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
+                          serviceArea:
+                            type: polygon
+                            reference: ES-BCN-A4602
+                            title: Barcelona City to Sitges City
+                            coordinates:
+                              - latitude: 41.42662094459539
+                                longitude: 2.2359739700541814
+                              - latitude: 41.433828435567996
+                                longitude: 2.224300996421369
+                              - latitude: 41.44206458827797
+                                longitude: 2.21228470003465
+                              - latitude: 41.45982023591013
+                                longitude: 2.1930586258159
+                              - latitude: 41.451586336933715
+                                longitude: 2.1745191971049627
+                              - latitude: 41.432026637841986
+                                longitude: 2.134007112144025
                           pickupAvailable: true
                           pickupRequired: false
                           pickupLocation:
@@ -697,6 +714,55 @@ paths:
                                 - requiredContactFields
                                 - restrictions
                               description: ""
+                          serviceArea:
+                            type: object
+                            nullable: true
+                            description: >-
+                              Defines the geographic polygon that validates both pickupLocation and
+                              dropoffLocation. If present, both pickup and dropoff coordinates must
+                              fall within the defined boundary. null if no area restriction applies.
+                            properties:
+                              type:
+                                type: string
+                                enum:
+                                  - polygon
+                                description: The geometry type of the service area. Always "polygon" for ground transportation zones.
+                                example: polygon
+                              title:
+                                type: string
+                                nullable: true
+                                description: Human-readable name of the service area (e.g. city or zone name). null if not defined.
+                                example: Barcelona City Zone
+                              reference:
+                                type: string
+                                nullable: true
+                                description: Supplier-assigned code that uniquely identifies the area (e.g. "BCN-ZONE-1"). null if not assigned.
+                                example: BCN-ZONE-1
+                              coordinates:
+                                type: array
+                                description: >-
+                                  Ordered list of geographic points defining the polygon boundary
+                                  within which both pickupLocation and dropoffLocation must fall.
+                                  Each point contains latitude and longitude in decimal degrees (WGS84).
+                                items:
+                                  type: object
+                                  properties:
+                                    latitude:
+                                      type: number
+                                      format: float
+                                      description: Geographic latitude in decimal degrees (WGS84).
+                                      example: 41.2971
+                                    longitude:
+                                      type: number
+                                      format: float
+                                      description: Geographic longitude in decimal degrees (WGS84).
+                                      example: 2.07846
+                                  required:
+                                    - latitude
+                                    - longitude
+                            required:
+                              - type
+                              - coordinates
                           pickupAvailable:
                             type: boolean
                             description: Whether pickup service is available for this option.
@@ -863,6 +929,7 @@ paths:
                           - requiredContactFields
                           - restrictions
                           - units
+                          - serviceArea
                           - pickupAvailable
                           - pickupRequired
                           - pickupLocation
@@ -1386,6 +1453,55 @@ paths:
                               - requiredContactFields
                               - restrictions
                             description: ""
+                        serviceArea:
+                          type: object
+                          nullable: true
+                          description: >-
+                            Defines the geographic polygon that validates both pickupLocation and
+                            dropoffLocation. If present, both pickup and dropoff coordinates must
+                            fall within the defined boundary. null if no area restriction applies.
+                          properties:
+                            type:
+                              type: string
+                              enum:
+                                - polygon
+                              description: The geometry type of the service area. Always "polygon" for ground transportation zones.
+                              example: polygon
+                            title:
+                              type: string
+                              nullable: true
+                              description: Human-readable name of the service area (e.g. city or zone name). null if not defined.
+                              example: Barcelona City Zone
+                            reference:
+                              type: string
+                              nullable: true
+                              description: Supplier-assigned code that uniquely identifies the area (e.g. "BCN-ZONE-1"). null if not assigned.
+                              example: BCN-ZONE-1
+                            coordinates:
+                              type: array
+                              description: >-
+                                Ordered list of geographic points defining the polygon boundary
+                                within which both pickupLocation and dropoffLocation must fall.
+                                Each point contains latitude and longitude in decimal degrees (WGS84).
+                              items:
+                                type: object
+                                properties:
+                                  latitude:
+                                    type: number
+                                    format: float
+                                    description: Geographic latitude in decimal degrees (WGS84).
+                                    example: 41.2971
+                                  longitude:
+                                    type: number
+                                    format: float
+                                    description: Geographic longitude in decimal degrees (WGS84).
+                                    example: 2.07846
+                                required:
+                                  - latitude
+                                  - longitude
+                          required:
+                            - type
+                            - coordinates
                         pickupAvailable:
                           type: boolean
                           description: Whether pickup service is available for this option.
@@ -1551,6 +1667,7 @@ paths:
                         - requiredContactFields
                         - restrictions
                         - units
+                        - serviceArea
                         - pickupAvailable
                         - pickupRequired
                         - pickupLocation
@@ -1727,6 +1844,23 @@ paths:
                           paxCount: 1
                           accompaniedBy:
                             - unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
+                    serviceArea:
+                      type: polygon
+                      reference: ES-BCN-A4602
+                      title: Barcelona City to Sitges City
+                      coordinates:
+                        - latitude: 41.42662094459539
+                          longitude: 2.2359739700541814
+                        - latitude: 41.433828435567996
+                          longitude: 2.224300996421369
+                        - latitude: 41.44206458827797
+                          longitude: 2.21228470003465
+                        - latitude: 41.45982023591013
+                          longitude: 2.1930586258159
+                        - latitude: 41.451586336933715
+                          longitude: 2.1745191971049627
+                        - latitude: 41.432026637841986
+                          longitude: 2.134007112144025
                     pickupAvailable: true
                     pickupRequired: false
                     pickupLocation:
@@ -3882,6 +4016,55 @@ paths:
                                   - requiredContactFields
                                   - restrictions
                                 description: ""
+                            serviceArea:
+                              type: object
+                              nullable: true
+                              description: >-
+                                Defines the geographic polygon that validates both pickupLocation and
+                                dropoffLocation. If present, both pickup and dropoff coordinates must
+                                fall within the defined boundary. null if no area restriction applies.
+                              properties:
+                                type:
+                                  type: string
+                                  enum:
+                                    - polygon
+                                  description: The geometry type of the service area. Always "polygon" for ground transportation zones.
+                                  example: polygon
+                                title:
+                                  type: string
+                                  nullable: true
+                                  description: Human-readable name of the service area (e.g. city or zone name). null if not defined.
+                                  example: Barcelona City Zone
+                                reference:
+                                  type: string
+                                  nullable: true
+                                  description: Supplier-assigned code that uniquely identifies the area (e.g. "BCN-ZONE-1"). null if not assigned.
+                                  example: BCN-ZONE-1
+                                coordinates:
+                                  type: array
+                                  description: >-
+                                    Ordered list of geographic points defining the polygon boundary
+                                    within which both pickupLocation and dropoffLocation must fall.
+                                    Each point contains latitude and longitude in decimal degrees (WGS84).
+                                  items:
+                                    type: object
+                                    properties:
+                                      latitude:
+                                        type: number
+                                        format: float
+                                        description: Geographic latitude in decimal degrees (WGS84).
+                                        example: 41.2971
+                                      longitude:
+                                        type: number
+                                        format: float
+                                        description: Geographic longitude in decimal degrees (WGS84).
+                                        example: 2.07846
+                                    required:
+                                      - latitude
+                                      - longitude
+                              required:
+                                - type
+                                - coordinates
                             pickupAvailable:
                               type: boolean
                               description: Indicates whether a pickup service is available for this option.
@@ -4323,6 +4506,55 @@ paths:
                             - requiredContactFields
                             - restrictions
                           description: ""
+                      serviceArea:
+                        type: object
+                        nullable: true
+                        description: >-
+                          Defines the geographic polygon that validates both pickupLocation and
+                          dropoffLocation. If present, both pickup and dropoff coordinates must
+                          fall within the defined boundary. null if no area restriction applies.
+                        properties:
+                          type:
+                            type: string
+                            enum:
+                              - polygon
+                            description: The geometry type of the service area. Always "polygon" for ground transportation zones.
+                            example: polygon
+                          title:
+                            type: string
+                            nullable: true
+                            description: Human-readable name of the service area (e.g. city or zone name). null if not defined.
+                            example: Barcelona City Zone
+                          reference:
+                            type: string
+                            nullable: true
+                            description: Supplier-assigned code that uniquely identifies the area (e.g. "BCN-ZONE-1"). null if not assigned.
+                            example: BCN-ZONE-1
+                          coordinates:
+                            type: array
+                            description: >-
+                              Ordered list of geographic points defining the polygon boundary
+                              within which both pickupLocation and dropoffLocation must fall.
+                              Each point contains latitude and longitude in decimal degrees (WGS84).
+                            items:
+                              type: object
+                              properties:
+                                latitude:
+                                  type: number
+                                  format: float
+                                  description: Geographic latitude in decimal degrees (WGS84).
+                                  example: 41.2971
+                                longitude:
+                                  type: number
+                                  format: float
+                                  description: Geographic longitude in decimal degrees (WGS84).
+                                  example: 2.07846
+                              required:
+                                - latitude
+                                - longitude
+                        required:
+                          - type
+                          - coordinates
                       pickupAvailable:
                         type: boolean
                         description: Indicates whether a pickup service is available for this option.
@@ -4528,6 +4760,7 @@ paths:
                       - openingHours
                       - available
                       - status
+                      - serviceArea
                       - pickupAvailable
                       - pickupRequired
                     properties:
@@ -5645,6 +5878,23 @@ paths:
                             accompaniedBy:
                               - unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
 
+                      serviceArea:
+                        type: polygon
+                        reference: ES-BCN-A4602
+                        title: Barcelona City to Sitges City
+                        coordinates:
+                          - latitude: 41.42662094459539
+                            longitude: 2.2359739700541814
+                          - latitude: 41.433828435567996
+                            longitude: 2.224300996421369
+                          - latitude: 41.44206458827797
+                            longitude: 2.21228470003465
+                          - latitude: 41.45982023591013
+                            longitude: 2.1930586258159
+                          - latitude: 41.451586336933715
+                            longitude: 2.1745191971049627
+                          - latitude: 41.432026637841986
+                            longitude: 2.134007112144025
                       pickupAvailable: true
                       pickupRequired: false
                       pickupLocation:
@@ -5718,6 +5968,23 @@ paths:
                         paxCount: 1
                         accompaniedBy: []
 
+                  serviceArea:
+                    type: polygon
+                    reference: ES-BCN-A4602
+                    title: Barcelona City to Sitges City
+                    coordinates:
+                      - latitude: 41.42662094459539
+                        longitude: 2.2359739700541814
+                      - latitude: 41.433828435567996
+                        longitude: 2.224300996421369
+                      - latitude: 41.44206458827797
+                        longitude: 2.21228470003465
+                      - latitude: 41.45982023591013
+                        longitude: 2.1930586258159
+                      - latitude: 41.451586336933715
+                        longitude: 2.1745191971049627
+                      - latitude: 41.432026637841986
+                        longitude: 2.134007112144025
                   pickupAvailable: true
                   pickupRequired: false
                   pickupLocation:
@@ -6849,6 +7116,55 @@ paths:
                                     - requiredContactFields
                                     - restrictions
                                   description: ""
+                              serviceArea:
+                                type: object
+                                nullable: true
+                                description: >-
+                                  Defines the geographic polygon that validates both pickupLocation and
+                                  dropoffLocation. If present, both pickup and dropoff coordinates must
+                                  fall within the defined boundary. null if no area restriction applies.
+                                properties:
+                                  type:
+                                    type: string
+                                    enum:
+                                      - polygon
+                                    description: The geometry type of the service area. Always "polygon" for ground transportation zones.
+                                    example: polygon
+                                  title:
+                                    type: string
+                                    nullable: true
+                                    description: Human-readable name of the service area (e.g. city or zone name). null if not defined.
+                                    example: Barcelona City Zone
+                                  reference:
+                                    type: string
+                                    nullable: true
+                                    description: Supplier-assigned code that uniquely identifies the area (e.g. "BCN-ZONE-1"). null if not assigned.
+                                    example: BCN-ZONE-1
+                                  coordinates:
+                                    type: array
+                                    description: >-
+                                      Ordered list of geographic points defining the polygon boundary
+                                      within which both pickupLocation and dropoffLocation must fall.
+                                      Each point contains latitude and longitude in decimal degrees (WGS84).
+                                    items:
+                                      type: object
+                                      properties:
+                                        latitude:
+                                          type: number
+                                          format: float
+                                          description: Geographic latitude in decimal degrees (WGS84).
+                                          example: 41.2971
+                                        longitude:
+                                          type: number
+                                          format: float
+                                          description: Geographic longitude in decimal degrees (WGS84).
+                                          example: 2.07846
+                                      required:
+                                        - latitude
+                                        - longitude
+                                required:
+                                  - type
+                                  - coordinates
                               pickupAvailable:
                                 type: boolean
                                 description: Indicates whether a pickup service is available for this option.
@@ -7291,6 +7607,55 @@ paths:
                               - requiredContactFields
                               - restrictions
                             description: ""
+                        serviceArea:
+                          type: object
+                          nullable: true
+                          description: >-
+                            Defines the geographic polygon that validates both pickupLocation and
+                            dropoffLocation. If present, both pickup and dropoff coordinates must
+                            fall within the defined boundary. null if no area restriction applies.
+                          properties:
+                            type:
+                              type: string
+                              enum:
+                                - polygon
+                              description: The geometry type of the service area. Always "polygon" for ground transportation zones.
+                              example: polygon
+                            title:
+                              type: string
+                              nullable: true
+                              description: Human-readable name of the service area (e.g. city or zone name). null if not defined.
+                              example: Barcelona City Zone
+                            reference:
+                              type: string
+                              nullable: true
+                              description: Supplier-assigned code that uniquely identifies the area (e.g. "BCN-ZONE-1"). null if not assigned.
+                              example: BCN-ZONE-1
+                            coordinates:
+                              type: array
+                              description: >-
+                                Ordered list of geographic points defining the polygon boundary
+                                within which both pickupLocation and dropoffLocation must fall.
+                                Each point contains latitude and longitude in decimal degrees (WGS84).
+                              items:
+                                type: object
+                                properties:
+                                  latitude:
+                                    type: number
+                                    format: float
+                                    description: Geographic latitude in decimal degrees (WGS84).
+                                    example: 41.2971
+                                  longitude:
+                                    type: number
+                                    format: float
+                                    description: Geographic longitude in decimal degrees (WGS84).
+                                    example: 2.07846
+                                required:
+                                  - latitude
+                                  - longitude
+                          required:
+                            - type
+                            - coordinates
                         pickupAvailable:
                           type: boolean
                           description: Indicates whether a pickup service is available for this option.
@@ -7497,6 +7862,7 @@ paths:
                         - openingHours
                         - available
                         - status
+                        - serviceArea
                         - pickupAvailable
                         - pickupRequired
                       properties:
@@ -8617,6 +8983,23 @@ paths:
                                 accompaniedBy:
                                   - unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
 
+                          serviceArea:
+                            type: polygon
+                            reference: ES-BCN-A4602
+                            title: Barcelona City to Sitges City
+                            coordinates:
+                              - latitude: 41.42662094459539
+                                longitude: 2.2359739700541814
+                              - latitude: 41.433828435567996
+                                longitude: 2.224300996421369
+                              - latitude: 41.44206458827797
+                                longitude: 2.21228470003465
+                              - latitude: 41.45982023591013
+                                longitude: 2.1930586258159
+                              - latitude: 41.451586336933715
+                                longitude: 2.1745191971049627
+                              - latitude: 41.432026637841986
+                                longitude: 2.134007112144025
                           pickupAvailable: true
                           pickupRequired: false
                           pickupLocation:
@@ -8705,6 +9088,23 @@ paths:
                             accompaniedBy:
                               - unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
 
+                      serviceArea:
+                        type: polygon
+                        reference: ES-BCN-A4602
+                        title: Barcelona City to Sitges City
+                        coordinates:
+                          - latitude: 41.42662094459539
+                            longitude: 2.2359739700541814
+                          - latitude: 41.433828435567996
+                            longitude: 2.224300996421369
+                          - latitude: 41.44206458827797
+                            longitude: 2.21228470003465
+                          - latitude: 41.45982023591013
+                            longitude: 2.1930586258159
+                          - latitude: 41.451586336933715
+                            longitude: 2.1745191971049627
+                          - latitude: 41.432026637841986
+                            longitude: 2.134007112144025
                       pickupAvailable: true
                       pickupRequired: false
                       pickupLocation:
@@ -9466,6 +9866,55 @@ paths:
                                   - requiredContactFields
                                   - restrictions
                                 description: ""
+                            serviceArea:
+                              type: object
+                              nullable: true
+                              description: >-
+                                Defines the geographic polygon that validates both pickupLocation and
+                                dropoffLocation. If present, both pickup and dropoff coordinates must
+                                fall within the defined boundary. null if no area restriction applies.
+                              properties:
+                                type:
+                                  type: string
+                                  enum:
+                                    - polygon
+                                  description: The geometry type of the service area. Always "polygon" for ground transportation zones.
+                                  example: polygon
+                                title:
+                                  type: string
+                                  nullable: true
+                                  description: Human-readable name of the service area (e.g. city or zone name). null if not defined.
+                                  example: Barcelona City Zone
+                                reference:
+                                  type: string
+                                  nullable: true
+                                  description: Supplier-assigned code that uniquely identifies the area (e.g. "BCN-ZONE-1"). null if not assigned.
+                                  example: BCN-ZONE-1
+                                coordinates:
+                                  type: array
+                                  description: >-
+                                    Ordered list of geographic points defining the polygon boundary
+                                    within which both pickupLocation and dropoffLocation must fall.
+                                    Each point contains latitude and longitude in decimal degrees (WGS84).
+                                  items:
+                                    type: object
+                                    properties:
+                                      latitude:
+                                        type: number
+                                        format: float
+                                        description: Geographic latitude in decimal degrees (WGS84).
+                                        example: 41.2971
+                                      longitude:
+                                        type: number
+                                        format: float
+                                        description: Geographic longitude in decimal degrees (WGS84).
+                                        example: 2.07846
+                                    required:
+                                      - latitude
+                                      - longitude
+                              required:
+                                - type
+                                - coordinates
                             pickupAvailable:
                               type: boolean
                               description: Indicates whether a pickup service is available for this option.
@@ -9907,6 +10356,55 @@ paths:
                             - requiredContactFields
                             - restrictions
                           description: ""
+                      serviceArea:
+                        type: object
+                        nullable: true
+                        description: >-
+                          Defines the geographic polygon that validates both pickupLocation and
+                          dropoffLocation. If present, both pickup and dropoff coordinates must
+                          fall within the defined boundary. null if no area restriction applies.
+                        properties:
+                          type:
+                            type: string
+                            enum:
+                              - polygon
+                            description: The geometry type of the service area. Always "polygon" for ground transportation zones.
+                            example: polygon
+                          title:
+                            type: string
+                            nullable: true
+                            description: Human-readable name of the service area (e.g. city or zone name). null if not defined.
+                            example: Barcelona City Zone
+                          reference:
+                            type: string
+                            nullable: true
+                            description: Supplier-assigned code that uniquely identifies the area (e.g. "BCN-ZONE-1"). null if not assigned.
+                            example: BCN-ZONE-1
+                          coordinates:
+                            type: array
+                            description: >-
+                              Ordered list of geographic points defining the polygon boundary
+                              within which both pickupLocation and dropoffLocation must fall.
+                              Each point contains latitude and longitude in decimal degrees (WGS84).
+                            items:
+                              type: object
+                              properties:
+                                latitude:
+                                  type: number
+                                  format: float
+                                  description: Geographic latitude in decimal degrees (WGS84).
+                                  example: 41.2971
+                                longitude:
+                                  type: number
+                                  format: float
+                                  description: Geographic longitude in decimal degrees (WGS84).
+                                  example: 2.07846
+                              required:
+                                - latitude
+                                - longitude
+                        required:
+                          - type
+                          - coordinates
                       pickupAvailable:
                         type: boolean
                         description: Indicates whether a pickup service is available for this option.
@@ -10112,6 +10610,7 @@ paths:
                       - openingHours
                       - available
                       - status
+                      - serviceArea
                       - pickupAvailable
                       - pickupRequired
                     properties:
@@ -11229,6 +11728,23 @@ paths:
                             accompaniedBy:
                               - unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
 
+                      serviceArea:
+                        type: polygon
+                        reference: ES-BCN-A4602
+                        title: Barcelona City to Sitges City
+                        coordinates:
+                          - latitude: 41.42662094459539
+                            longitude: 2.2359739700541814
+                          - latitude: 41.433828435567996
+                            longitude: 2.224300996421369
+                          - latitude: 41.44206458827797
+                            longitude: 2.21228470003465
+                          - latitude: 41.45982023591013
+                            longitude: 2.1930586258159
+                          - latitude: 41.451586336933715
+                            longitude: 2.1745191971049627
+                          - latitude: 41.432026637841986
+                            longitude: 2.134007112144025
                       pickupAvailable: true
                       pickupRequired: false
                       pickupLocation:
@@ -11317,6 +11833,23 @@ paths:
                         accompaniedBy:
                           - unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
 
+                  serviceArea:
+                    type: polygon
+                    reference: ES-BCN-A4602
+                    title: Barcelona City to Sitges City
+                    coordinates:
+                      - latitude: 41.42662094459539
+                        longitude: 2.2359739700541814
+                      - latitude: 41.433828435567996
+                        longitude: 2.224300996421369
+                      - latitude: 41.44206458827797
+                        longitude: 2.21228470003465
+                      - latitude: 41.45982023591013
+                        longitude: 2.1930586258159
+                      - latitude: 41.451586336933715
+                        longitude: 2.1745191971049627
+                      - latitude: 41.432026637841986
+                        longitude: 2.134007112144025
                   pickupAvailable: true
                   pickupRequired: false
                   pickupLocation:
@@ -12183,6 +12716,55 @@ paths:
                                   - requiredContactFields
                                   - restrictions
                                 description: ""
+                            serviceArea:
+                              type: object
+                              nullable: true
+                              description: >-
+                                Defines the geographic polygon that validates both pickupLocation and
+                                dropoffLocation. If present, both pickup and dropoff coordinates must
+                                fall within the defined boundary. null if no area restriction applies.
+                              properties:
+                                type:
+                                  type: string
+                                  enum:
+                                    - polygon
+                                  description: The geometry type of the service area. Always "polygon" for ground transportation zones.
+                                  example: polygon
+                                title:
+                                  type: string
+                                  nullable: true
+                                  description: Human-readable name of the service area (e.g. city or zone name). null if not defined.
+                                  example: Barcelona City Zone
+                                reference:
+                                  type: string
+                                  nullable: true
+                                  description: Supplier-assigned code that uniquely identifies the area (e.g. "BCN-ZONE-1"). null if not assigned.
+                                  example: BCN-ZONE-1
+                                coordinates:
+                                  type: array
+                                  description: >-
+                                    Ordered list of geographic points defining the polygon boundary
+                                    within which both pickupLocation and dropoffLocation must fall.
+                                    Each point contains latitude and longitude in decimal degrees (WGS84).
+                                  items:
+                                    type: object
+                                    properties:
+                                      latitude:
+                                        type: number
+                                        format: float
+                                        description: Geographic latitude in decimal degrees (WGS84).
+                                        example: 41.2971
+                                      longitude:
+                                        type: number
+                                        format: float
+                                        description: Geographic longitude in decimal degrees (WGS84).
+                                        example: 2.07846
+                                    required:
+                                      - latitude
+                                      - longitude
+                              required:
+                                - type
+                                - coordinates
                             pickupAvailable:
                               type: boolean
                               description: Indicates whether a pickup service is available for this option.
@@ -12624,6 +13206,55 @@ paths:
                             - requiredContactFields
                             - restrictions
                           description: ""
+                      serviceArea:
+                        type: object
+                        nullable: true
+                        description: >-
+                          Defines the geographic polygon that validates both pickupLocation and
+                          dropoffLocation. If present, both pickup and dropoff coordinates must
+                          fall within the defined boundary. null if no area restriction applies.
+                        properties:
+                          type:
+                            type: string
+                            enum:
+                              - polygon
+                            description: The geometry type of the service area. Always "polygon" for ground transportation zones.
+                            example: polygon
+                          title:
+                            type: string
+                            nullable: true
+                            description: Human-readable name of the service area (e.g. city or zone name). null if not defined.
+                            example: Barcelona City Zone
+                          reference:
+                            type: string
+                            nullable: true
+                            description: Supplier-assigned code that uniquely identifies the area (e.g. "BCN-ZONE-1"). null if not assigned.
+                            example: BCN-ZONE-1
+                          coordinates:
+                            type: array
+                            description: >-
+                              Ordered list of geographic points defining the polygon boundary
+                              within which both pickupLocation and dropoffLocation must fall.
+                              Each point contains latitude and longitude in decimal degrees (WGS84).
+                            items:
+                              type: object
+                              properties:
+                                latitude:
+                                  type: number
+                                  format: float
+                                  description: Geographic latitude in decimal degrees (WGS84).
+                                  example: 41.2971
+                                longitude:
+                                  type: number
+                                  format: float
+                                  description: Geographic longitude in decimal degrees (WGS84).
+                                  example: 2.07846
+                              required:
+                                - latitude
+                                - longitude
+                        required:
+                          - type
+                          - coordinates
                       pickupAvailable:
                         type: boolean
                         description: Indicates whether a pickup service is available for this option.
@@ -12829,6 +13460,7 @@ paths:
                       - openingHours
                       - available
                       - status
+                      - serviceArea
                       - pickupAvailable
                       - pickupRequired
                     properties:
@@ -13912,6 +14544,23 @@ paths:
                             maxQuantity: 8
                             paxCount: 1
                             accompaniedBy: []
+                      serviceArea:
+                        type: polygon
+                        reference: ES-BCN-A4602
+                        title: Barcelona City to Sitges City
+                        coordinates:
+                          - latitude: 41.42662094459539
+                            longitude: 2.2359739700541814
+                          - latitude: 41.433828435567996
+                            longitude: 2.224300996421369
+                          - latitude: 41.44206458827797
+                            longitude: 2.21228470003465
+                          - latitude: 41.45982023591013
+                            longitude: 2.1930586258159
+                          - latitude: 41.451586336933715
+                            longitude: 2.1745191971049627
+                          - latitude: 41.432026637841986
+                            longitude: 2.134007112144025
                       pickupAvailable: true
                       pickupRequired: true
                       pickupLocation:
@@ -13981,6 +14630,23 @@ paths:
                         maxQuantity: 8
                         paxCount: 1
                         accompaniedBy: []
+                  serviceArea:
+                    type: polygon
+                    reference: ES-BCN-A4602
+                    title: Barcelona City to Sitges City
+                    coordinates:
+                      - latitude: 41.42662094459539
+                        longitude: 2.2359739700541814
+                      - latitude: 41.433828435567996
+                        longitude: 2.224300996421369
+                      - latitude: 41.44206458827797
+                        longitude: 2.21228470003465
+                      - latitude: 41.45982023591013
+                        longitude: 2.1930586258159
+                      - latitude: 41.451586336933715
+                        longitude: 2.1745191971049627
+                      - latitude: 41.432026637841986
+                        longitude: 2.134007112144025
                   pickupAvailable: true
                   pickupRequired: true
                   pickupLocation:
@@ -14804,6 +15470,55 @@ paths:
                                   - requiredContactFields
                                   - restrictions
                                 description: ""
+                            serviceArea:
+                              type: object
+                              nullable: true
+                              description: >-
+                                Defines the geographic polygon that validates both pickupLocation and
+                                dropoffLocation. If present, both pickup and dropoff coordinates must
+                                fall within the defined boundary. null if no area restriction applies.
+                              properties:
+                                type:
+                                  type: string
+                                  enum:
+                                    - polygon
+                                  description: The geometry type of the service area. Always "polygon" for ground transportation zones.
+                                  example: polygon
+                                title:
+                                  type: string
+                                  nullable: true
+                                  description: Human-readable name of the service area (e.g. city or zone name). null if not defined.
+                                  example: Barcelona City Zone
+                                reference:
+                                  type: string
+                                  nullable: true
+                                  description: Supplier-assigned code that uniquely identifies the area (e.g. "BCN-ZONE-1"). null if not assigned.
+                                  example: BCN-ZONE-1
+                                coordinates:
+                                  type: array
+                                  description: >-
+                                    Ordered list of geographic points defining the polygon boundary
+                                    within which both pickupLocation and dropoffLocation must fall.
+                                    Each point contains latitude and longitude in decimal degrees (WGS84).
+                                  items:
+                                    type: object
+                                    properties:
+                                      latitude:
+                                        type: number
+                                        format: float
+                                        description: Geographic latitude in decimal degrees (WGS84).
+                                        example: 41.2971
+                                      longitude:
+                                        type: number
+                                        format: float
+                                        description: Geographic longitude in decimal degrees (WGS84).
+                                        example: 2.07846
+                                    required:
+                                      - latitude
+                                      - longitude
+                              required:
+                                - type
+                                - coordinates
                             pickupAvailable:
                               type: boolean
                               description: Indicates whether a pickup service is available for this option.
@@ -15245,6 +15960,55 @@ paths:
                             - requiredContactFields
                             - restrictions
                           description: ""
+                      serviceArea:
+                        type: object
+                        nullable: true
+                        description: >-
+                          Defines the geographic polygon that validates both pickupLocation and
+                          dropoffLocation. If present, both pickup and dropoff coordinates must
+                          fall within the defined boundary. null if no area restriction applies.
+                        properties:
+                          type:
+                            type: string
+                            enum:
+                              - polygon
+                            description: The geometry type of the service area. Always "polygon" for ground transportation zones.
+                            example: polygon
+                          title:
+                            type: string
+                            nullable: true
+                            description: Human-readable name of the service area (e.g. city or zone name). null if not defined.
+                            example: Barcelona City Zone
+                          reference:
+                            type: string
+                            nullable: true
+                            description: Supplier-assigned code that uniquely identifies the area (e.g. "BCN-ZONE-1"). null if not assigned.
+                            example: BCN-ZONE-1
+                          coordinates:
+                            type: array
+                            description: >-
+                              Ordered list of geographic points defining the polygon boundary
+                              within which both pickupLocation and dropoffLocation must fall.
+                              Each point contains latitude and longitude in decimal degrees (WGS84).
+                            items:
+                              type: object
+                              properties:
+                                latitude:
+                                  type: number
+                                  format: float
+                                  description: Geographic latitude in decimal degrees (WGS84).
+                                  example: 41.2971
+                                longitude:
+                                  type: number
+                                  format: float
+                                  description: Geographic longitude in decimal degrees (WGS84).
+                                  example: 2.07846
+                              required:
+                                - latitude
+                                - longitude
+                        required:
+                          - type
+                          - coordinates
                       pickupAvailable:
                         type: boolean
                         description: Indicates whether a pickup service is available for this option.
@@ -15450,6 +16214,7 @@ paths:
                       - openingHours
                       - available
                       - status
+                      - serviceArea
                       - pickupAvailable
                       - pickupRequired
                     properties:
@@ -16567,6 +17332,23 @@ paths:
                             accompaniedBy:
                               - unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
 
+                      serviceArea:
+                        type: polygon
+                        reference: ES-BCN-A4602
+                        title: Barcelona City to Sitges City
+                        coordinates:
+                          - latitude: 41.42662094459539
+                            longitude: 2.2359739700541814
+                          - latitude: 41.433828435567996
+                            longitude: 2.224300996421369
+                          - latitude: 41.44206458827797
+                            longitude: 2.21228470003465
+                          - latitude: 41.45982023591013
+                            longitude: 2.1930586258159
+                          - latitude: 41.451586336933715
+                            longitude: 2.1745191971049627
+                          - latitude: 41.432026637841986
+                            longitude: 2.134007112144025
                       pickupAvailable: true
                       pickupRequired: false
                       pickupLocation:
@@ -16655,6 +17437,23 @@ paths:
                         accompaniedBy:
                           - unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
 
+                  serviceArea:
+                    type: polygon
+                    reference: ES-BCN-A4602
+                    title: Barcelona City to Sitges City
+                    coordinates:
+                      - latitude: 41.42662094459539
+                        longitude: 2.2359739700541814
+                      - latitude: 41.433828435567996
+                        longitude: 2.224300996421369
+                      - latitude: 41.44206458827797
+                        longitude: 2.21228470003465
+                      - latitude: 41.45982023591013
+                        longitude: 2.1930586258159
+                      - latitude: 41.451586336933715
+                        longitude: 2.1745191971049627
+                      - latitude: 41.432026637841986
+                        longitude: 2.134007112144025
                   pickupAvailable: true
                   pickupRequired: false
                   pickupLocation:
@@ -17440,6 +18239,55 @@ paths:
                                   - requiredContactFields
                                   - restrictions
                                 description: ""
+                            serviceArea:
+                              type: object
+                              nullable: true
+                              description: >-
+                                Defines the geographic polygon that validates both pickupLocation and
+                                dropoffLocation. If present, both pickup and dropoff coordinates must
+                                fall within the defined boundary. null if no area restriction applies.
+                              properties:
+                                type:
+                                  type: string
+                                  enum:
+                                    - polygon
+                                  description: The geometry type of the service area. Always "polygon" for ground transportation zones.
+                                  example: polygon
+                                title:
+                                  type: string
+                                  nullable: true
+                                  description: Human-readable name of the service area (e.g. city or zone name). null if not defined.
+                                  example: Barcelona City Zone
+                                reference:
+                                  type: string
+                                  nullable: true
+                                  description: Supplier-assigned code that uniquely identifies the area (e.g. "BCN-ZONE-1"). null if not assigned.
+                                  example: BCN-ZONE-1
+                                coordinates:
+                                  type: array
+                                  description: >-
+                                    Ordered list of geographic points defining the polygon boundary
+                                    within which both pickupLocation and dropoffLocation must fall.
+                                    Each point contains latitude and longitude in decimal degrees (WGS84).
+                                  items:
+                                    type: object
+                                    properties:
+                                      latitude:
+                                        type: number
+                                        format: float
+                                        description: Geographic latitude in decimal degrees (WGS84).
+                                        example: 41.2971
+                                      longitude:
+                                        type: number
+                                        format: float
+                                        description: Geographic longitude in decimal degrees (WGS84).
+                                        example: 2.07846
+                                    required:
+                                      - latitude
+                                      - longitude
+                              required:
+                                - type
+                                - coordinates
                             pickupAvailable:
                               type: boolean
                               description: Indicates whether a pickup service is available for this option.
@@ -17881,6 +18729,55 @@ paths:
                             - requiredContactFields
                             - restrictions
                           description: ""
+                      serviceArea:
+                        type: object
+                        nullable: true
+                        description: >-
+                          Defines the geographic polygon that validates both pickupLocation and
+                          dropoffLocation. If present, both pickup and dropoff coordinates must
+                          fall within the defined boundary. null if no area restriction applies.
+                        properties:
+                          type:
+                            type: string
+                            enum:
+                              - polygon
+                            description: The geometry type of the service area. Always "polygon" for ground transportation zones.
+                            example: polygon
+                          title:
+                            type: string
+                            nullable: true
+                            description: Human-readable name of the service area (e.g. city or zone name). null if not defined.
+                            example: Barcelona City Zone
+                          reference:
+                            type: string
+                            nullable: true
+                            description: Supplier-assigned code that uniquely identifies the area (e.g. "BCN-ZONE-1"). null if not assigned.
+                            example: BCN-ZONE-1
+                          coordinates:
+                            type: array
+                            description: >-
+                              Ordered list of geographic points defining the polygon boundary
+                              within which both pickupLocation and dropoffLocation must fall.
+                              Each point contains latitude and longitude in decimal degrees (WGS84).
+                            items:
+                              type: object
+                              properties:
+                                latitude:
+                                  type: number
+                                  format: float
+                                  description: Geographic latitude in decimal degrees (WGS84).
+                                  example: 41.2971
+                                longitude:
+                                  type: number
+                                  format: float
+                                  description: Geographic longitude in decimal degrees (WGS84).
+                                  example: 2.07846
+                              required:
+                                - latitude
+                                - longitude
+                        required:
+                          - type
+                          - coordinates
                       pickupAvailable:
                         type: boolean
                         description: Indicates whether a pickup service is available for this option.
@@ -18086,6 +18983,7 @@ paths:
                       - openingHours
                       - available
                       - status
+                      - serviceArea
                       - pickupAvailable
                       - pickupRequired
                     properties:
@@ -19203,6 +20101,23 @@ paths:
                             accompaniedBy:
                               - unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
 
+                      serviceArea:
+                        type: polygon
+                        reference: ES-BCN-A4602
+                        title: Barcelona City to Sitges City
+                        coordinates:
+                          - latitude: 41.42662094459539
+                            longitude: 2.2359739700541814
+                          - latitude: 41.433828435567996
+                            longitude: 2.224300996421369
+                          - latitude: 41.44206458827797
+                            longitude: 2.21228470003465
+                          - latitude: 41.45982023591013
+                            longitude: 2.1930586258159
+                          - latitude: 41.451586336933715
+                            longitude: 2.1745191971049627
+                          - latitude: 41.432026637841986
+                            longitude: 2.134007112144025
                       pickupAvailable: true
                       pickupRequired: false
                       pickupLocation:
@@ -19291,6 +20206,23 @@ paths:
                         accompaniedBy:
                           - unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
 
+                  serviceArea:
+                    type: polygon
+                    reference: ES-BCN-A4602
+                    title: Barcelona City to Sitges City
+                    coordinates:
+                      - latitude: 41.42662094459539
+                        longitude: 2.2359739700541814
+                      - latitude: 41.433828435567996
+                        longitude: 2.224300996421369
+                      - latitude: 41.44206458827797
+                        longitude: 2.21228470003465
+                      - latitude: 41.45982023591013
+                        longitude: 2.1930586258159
+                      - latitude: 41.451586336933715
+                        longitude: 2.1745191971049627
+                      - latitude: 41.432026637841986
+                        longitude: 2.134007112144025
                   pickupAvailable: true
                   pickupRequired: false
                   pickupLocation:
@@ -20412,6 +21344,55 @@ paths:
                                   - requiredContactFields
                                   - restrictions
                                 description: ""
+                            serviceArea:
+                              type: object
+                              nullable: true
+                              description: >-
+                                Defines the geographic polygon that validates both pickupLocation and
+                                dropoffLocation. If present, both pickup and dropoff coordinates must
+                                fall within the defined boundary. null if no area restriction applies.
+                              properties:
+                                type:
+                                  type: string
+                                  enum:
+                                    - polygon
+                                  description: The geometry type of the service area. Always "polygon" for ground transportation zones.
+                                  example: polygon
+                                title:
+                                  type: string
+                                  nullable: true
+                                  description: Human-readable name of the service area (e.g. city or zone name). null if not defined.
+                                  example: Barcelona City Zone
+                                reference:
+                                  type: string
+                                  nullable: true
+                                  description: Supplier-assigned code that uniquely identifies the area (e.g. "BCN-ZONE-1"). null if not assigned.
+                                  example: BCN-ZONE-1
+                                coordinates:
+                                  type: array
+                                  description: >-
+                                    Ordered list of geographic points defining the polygon boundary
+                                    within which both pickupLocation and dropoffLocation must fall.
+                                    Each point contains latitude and longitude in decimal degrees (WGS84).
+                                  items:
+                                    type: object
+                                    properties:
+                                      latitude:
+                                        type: number
+                                        format: float
+                                        description: Geographic latitude in decimal degrees (WGS84).
+                                        example: 41.2971
+                                      longitude:
+                                        type: number
+                                        format: float
+                                        description: Geographic longitude in decimal degrees (WGS84).
+                                        example: 2.07846
+                                    required:
+                                      - latitude
+                                      - longitude
+                              required:
+                                - type
+                                - coordinates
                             pickupAvailable:
                               type: boolean
                               description: Indicates whether a pickup service is available for this option.
@@ -20853,6 +21834,55 @@ paths:
                             - requiredContactFields
                             - restrictions
                           description: ""
+                      serviceArea:
+                        type: object
+                        nullable: true
+                        description: >-
+                          Defines the geographic polygon that validates both pickupLocation and
+                          dropoffLocation. If present, both pickup and dropoff coordinates must
+                          fall within the defined boundary. null if no area restriction applies.
+                        properties:
+                          type:
+                            type: string
+                            enum:
+                              - polygon
+                            description: The geometry type of the service area. Always "polygon" for ground transportation zones.
+                            example: polygon
+                          title:
+                            type: string
+                            nullable: true
+                            description: Human-readable name of the service area (e.g. city or zone name). null if not defined.
+                            example: Barcelona City Zone
+                          reference:
+                            type: string
+                            nullable: true
+                            description: Supplier-assigned code that uniquely identifies the area (e.g. "BCN-ZONE-1"). null if not assigned.
+                            example: BCN-ZONE-1
+                          coordinates:
+                            type: array
+                            description: >-
+                              Ordered list of geographic points defining the polygon boundary
+                              within which both pickupLocation and dropoffLocation must fall.
+                              Each point contains latitude and longitude in decimal degrees (WGS84).
+                            items:
+                              type: object
+                              properties:
+                                latitude:
+                                  type: number
+                                  format: float
+                                  description: Geographic latitude in decimal degrees (WGS84).
+                                  example: 41.2971
+                                longitude:
+                                  type: number
+                                  format: float
+                                  description: Geographic longitude in decimal degrees (WGS84).
+                                  example: 2.07846
+                              required:
+                                - latitude
+                                - longitude
+                        required:
+                          - type
+                          - coordinates
                       pickupAvailable:
                         type: boolean
                         description: Indicates whether a pickup service is available for this option.
@@ -21058,6 +22088,7 @@ paths:
                       - openingHours
                       - available
                       - status
+                      - serviceArea
                       - pickupAvailable
                       - pickupRequired
                     properties:
@@ -22175,6 +23206,23 @@ paths:
                             accompaniedBy:
                               - unit_4f8eaa20-5393-4a2a-bb6c-d0010f5e4e17
 
+                      serviceArea:
+                        type: polygon
+                        reference: ES-BCN-A4602
+                        title: Barcelona City to Sitges City
+                        coordinates:
+                          - latitude: 41.42662094459539
+                            longitude: 2.2359739700541814
+                          - latitude: 41.433828435567996
+                            longitude: 2.224300996421369
+                          - latitude: 41.44206458827797
+                            longitude: 2.21228470003465
+                          - latitude: 41.45982023591013
+                            longitude: 2.1930586258159
+                          - latitude: 41.451586336933715
+                            longitude: 2.1745191971049627
+                          - latitude: 41.432026637841986
+                            longitude: 2.134007112144025
                       pickupAvailable: true
                       pickupRequired: false
                       pickupLocation:
@@ -22248,6 +23296,23 @@ paths:
                         paxCount: 1
                         accompaniedBy: []
 
+                  serviceArea:
+                    type: polygon
+                    reference: ES-BCN-A4602
+                    title: Barcelona City to Sitges City
+                    coordinates:
+                      - latitude: 41.42662094459539
+                        longitude: 2.2359739700541814
+                      - latitude: 41.433828435567996
+                        longitude: 2.224300996421369
+                      - latitude: 41.44206458827797
+                        longitude: 2.21228470003465
+                      - latitude: 41.45982023591013
+                        longitude: 2.1930586258159
+                      - latitude: 41.451586336933715
+                        longitude: 2.1745191971049627
+                      - latitude: 41.432026637841986
+                        longitude: 2.134007112144025
                   pickupAvailable: true
                   pickupRequired: false
                   pickupLocation:
