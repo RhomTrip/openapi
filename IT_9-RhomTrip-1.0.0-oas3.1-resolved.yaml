@@ -23581,6 +23581,55 @@ components:
               - requiredContactFields
               - restrictions
             description: ""
+        serviceArea:
+          type: object
+          nullable: true
+          description: >-
+            Defines the geographic polygon that validates both pickupLocation and
+            dropoffLocation. If present, both pickup and dropoff coordinates must
+            fall within the defined boundary. null if no area restriction applies.
+          properties:
+            type:
+              type: string
+              enum:
+                - polygon
+              description: The geometry type of the service area. Always "polygon" for ground transportation zones.
+              example: polygon
+            title:
+              type: string
+              nullable: true
+              description: Human-readable name of the service area (e.g. city or zone name). null if not defined.
+              example: Barcelona City Zone
+            reference:
+              type: string
+              nullable: true
+              description: Supplier-assigned code that uniquely identifies the area (e.g. "BCN-ZONE-1"). null if not assigned.
+              example: BCN-ZONE-1
+            coordinates:
+              type: array
+              description: >-
+                Ordered list of geographic points defining the polygon boundary
+                within which both pickupLocation and dropoffLocation must fall.
+                Each point contains latitude and longitude in decimal degrees (WGS84).
+              items:
+                type: object
+                properties:
+                  latitude:
+                    type: number
+                    format: float
+                    description: Geographic latitude in decimal degrees (WGS84).
+                    example: 41.2971
+                  longitude:
+                    type: number
+                    format: float
+                    description: Geographic longitude in decimal degrees (WGS84).
+                    example: 2.07846
+                required:
+                  - latitude
+                  - longitude
+          required:
+            - type
+            - coordinates
         pickupAvailable:
           type: boolean
           description: Whether pickup service is available for this option.
@@ -23745,6 +23794,7 @@ components:
         - requiredContactFields
         - restrictions
         - units
+        - serviceArea
         - pickupAvailable
         - pickupRequired
         - pickupLocation
