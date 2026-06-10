@@ -96,6 +96,7 @@ paths:
                       internalName:
                         "Arrival Private transfer from Barcelona International
                         Airport  (BCN) to Barcelona city by Sedan"
+                      serviceType: FLIGHT
                       allowFreesale: false
                       instantConfirmation: true
                       instantDelivery: true
@@ -312,6 +313,29 @@ paths:
                       type: string
                       example: Europe/Madrid
                       description: The IANA TimeZone name this product is located in.
+                    serviceType:
+                      type: string
+                      title: ServiceType
+                      enum:
+                        - FLIGHT
+                        - RAIL
+                        - CRUISE
+                        - JOURNEY
+                        - EVENTS
+                        - ATTRACTIONS
+                        - TOURS
+                      description: |-
+                        Classifies the type of ground transportation service by its connection point or travel context. Possible values are:
+                        `FLIGHT` Transfer to or from an airport. A vehicle picks up or drops off passengers at the airport.
+                        `RAIL` Transfer to or from a train station.
+                        `CRUISE` Transfer to or from a cruise port or terminal.
+                        `JOURNEY` Point-to-point ground transportation with no specific transport hub (chauffeur service, city transfer).
+                        `EVENTS` Service associated with an event venue.
+                        `ATTRACTIONS` Service to or from an attraction or venue.
+                        `TOURS` Guided tour or excursion service.
+                      example: FLIGHT
+                      examples:
+                        - FLIGHT
                     allowFreesale:
                       type: boolean
                       description:
@@ -1051,6 +1075,29 @@ paths:
                     type: string
                     example: Europe/Madrid
                     description: The IANA TimeZone name this product is located in.
+                  serviceType:
+                    type: string
+                    title: ServiceType
+                    enum:
+                      - FLIGHT
+                      - RAIL
+                      - CRUISE
+                      - JOURNEY
+                      - EVENTS
+                      - ATTRACTIONS
+                      - TOURS
+                    description: |-
+                      Classifies the type of ground transportation service by its connection point or travel context. Possible values are:
+                      `FLIGHT` Transfer to or from an airport. A vehicle picks up or drops off passengers at the airport.
+                      `RAIL` Transfer to or from a train station.
+                      `CRUISE` Transfer to or from a cruise port or terminal.
+                      `JOURNEY` Point-to-point ground transportation with no specific transport hub (chauffeur service, city transfer).
+                      `EVENTS` Service associated with an event venue.
+                      `ATTRACTIONS` Service to or from an attraction or venue.
+                      `TOURS` Guided tour or excursion service.
+                    example: FLIGHT
+                    examples:
+                      - FLIGHT
                   allowFreesale:
                     type: boolean
                     description:
@@ -1693,6 +1740,7 @@ paths:
                 internalName:
                   "Arrival Private transfer from Barcelona International
                   Airport  (BCN) to Barcelona city by Sedan"
+                serviceType: FLIGHT
                 allowFreesale: false
                 instantConfirmation: true
                 instantDelivery: true
@@ -3614,6 +3662,29 @@ paths:
                         type: string
                         example: Europe/Madrid
                         description: The IANA TimeZone name this product is located in.
+                      serviceType:
+                        type: string
+                        title: ServiceType
+                        enum:
+                          - FLIGHT
+                          - RAIL
+                          - CRUISE
+                          - JOURNEY
+                          - EVENTS
+                          - ATTRACTIONS
+                          - TOURS
+                        description: |-
+                          Classifies the type of ground transportation service by its connection point or travel context. Possible values are:
+                          `FLIGHT` Transfer to or from an airport. A vehicle picks up or drops off passengers at the airport.
+                          `RAIL` Transfer to or from a train station.
+                          `CRUISE` Transfer to or from a cruise port or terminal.
+                          `JOURNEY` Point-to-point ground transportation with no specific transport hub (chauffeur service, city transfer).
+                          `EVENTS` Service associated with an event venue.
+                          `ATTRACTIONS` Service to or from an attraction or venue.
+                          `TOURS` Guided tour or excursion service.
+                        example: FLIGHT
+                        examples:
+                          - FLIGHT
                       allowFreesale:
                         type: boolean
                         description:
@@ -5801,6 +5872,7 @@ paths:
                   reference: A46-TR-00014
                   locale: en
                   timeZone: Europe/Madrid
+                  serviceType: FLIGHT
                   allowFreesale: false
                   instantConfirmation: true
                   instantDelivery: true
@@ -6712,6 +6784,29 @@ paths:
                           type: string
                           example: Europe/Madrid
                           description: The IANA TimeZone name this product is located in.
+                        serviceType:
+                          type: string
+                          title: ServiceType
+                          enum:
+                            - FLIGHT
+                            - RAIL
+                            - CRUISE
+                            - JOURNEY
+                            - EVENTS
+                            - ATTRACTIONS
+                            - TOURS
+                          description: |-
+                            Classifies the type of ground transportation service by its connection point or travel context. Possible values are:
+                            `FLIGHT` Transfer to or from an airport. A vehicle picks up or drops off passengers at the airport.
+                            `RAIL` Transfer to or from a train station.
+                            `CRUISE` Transfer to or from a cruise port or terminal.
+                            `JOURNEY` Point-to-point ground transportation with no specific transport hub (chauffeur service, city transfer).
+                            `EVENTS` Service associated with an event venue.
+                            `ATTRACTIONS` Service to or from an attraction or venue.
+                            `TOURS` Guided tour or excursion service.
+                          example: FLIGHT
+                          examples:
+                            - FLIGHT
                         allowFreesale:
                           type: boolean
                           description:
@@ -8906,6 +9001,7 @@ paths:
                       reference: A46-TR-00014
                       locale: en
                       timeZone: Europe/Madrid
+                      serviceType: FLIGHT
                       allowFreesale: false
                       instantConfirmation: true
                       instantDelivery: true
@@ -9464,6 +9560,29 @@ paths:
                         type: string
                         example: Europe/Madrid
                         description: The IANA TimeZone name this product is located in.
+                      serviceType:
+                        type: string
+                        title: ServiceType
+                        enum:
+                          - FLIGHT
+                          - RAIL
+                          - CRUISE
+                          - JOURNEY
+                          - EVENTS
+                          - ATTRACTIONS
+                          - TOURS
+                        description: |-
+                          Classifies the type of ground transportation service by its connection point or travel context. Possible values are:
+                          `FLIGHT` Transfer to or from an airport. A vehicle picks up or drops off passengers at the airport.
+                          `RAIL` Transfer to or from a train station.
+                          `CRUISE` Transfer to or from a cruise port or terminal.
+                          `JOURNEY` Point-to-point ground transportation with no specific transport hub (chauffeur service, city transfer).
+                          `EVENTS` Service associated with an event venue.
+                          `ATTRACTIONS` Service to or from an attraction or venue.
+                          `TOURS` Guided tour or excursion service.
+                        example: FLIGHT
+                        examples:
+                          - FLIGHT
                       allowFreesale:
                         type: boolean
                         description:
@@ -11651,6 +11770,7 @@ paths:
                   reference: A46-TR-00014
                   locale: en
                   timeZone: Europe/Madrid
+                  serviceType: FLIGHT
                   allowFreesale: false
                   instantConfirmation: true
                   instantDelivery: true
@@ -12314,6 +12434,29 @@ paths:
                         type: string
                         example: Europe/Madrid
                         description: The IANA TimeZone name this product is located in.
+                      serviceType:
+                        type: string
+                        title: ServiceType
+                        enum:
+                          - FLIGHT
+                          - RAIL
+                          - CRUISE
+                          - JOURNEY
+                          - EVENTS
+                          - ATTRACTIONS
+                          - TOURS
+                        description: |-
+                          Classifies the type of ground transportation service by its connection point or travel context. Possible values are:
+                          `FLIGHT` Transfer to or from an airport. A vehicle picks up or drops off passengers at the airport.
+                          `RAIL` Transfer to or from a train station.
+                          `CRUISE` Transfer to or from a cruise port or terminal.
+                          `JOURNEY` Point-to-point ground transportation with no specific transport hub (chauffeur service, city transfer).
+                          `EVENTS` Service associated with an event venue.
+                          `ATTRACTIONS` Service to or from an attraction or venue.
+                          `TOURS` Guided tour or excursion service.
+                        example: FLIGHT
+                        examples:
+                          - FLIGHT
                       allowFreesale:
                         type: boolean
                         description:
@@ -14500,6 +14643,7 @@ paths:
                   reference: BCN-AT-001
                   locale: en
                   timeZone: Europe/Madrid
+                  serviceType: FLIGHT
                   allowFreesale: false
                   instantConfirmation: true
                   instantDelivery: true
@@ -15068,6 +15212,29 @@ paths:
                         type: string
                         example: Europe/Madrid
                         description: The IANA TimeZone name this product is located in.
+                      serviceType:
+                        type: string
+                        title: ServiceType
+                        enum:
+                          - FLIGHT
+                          - RAIL
+                          - CRUISE
+                          - JOURNEY
+                          - EVENTS
+                          - ATTRACTIONS
+                          - TOURS
+                        description: |-
+                          Classifies the type of ground transportation service by its connection point or travel context. Possible values are:
+                          `FLIGHT` Transfer to or from an airport. A vehicle picks up or drops off passengers at the airport.
+                          `RAIL` Transfer to or from a train station.
+                          `CRUISE` Transfer to or from a cruise port or terminal.
+                          `JOURNEY` Point-to-point ground transportation with no specific transport hub (chauffeur service, city transfer).
+                          `EVENTS` Service associated with an event venue.
+                          `ATTRACTIONS` Service to or from an attraction or venue.
+                          `TOURS` Guided tour or excursion service.
+                        example: FLIGHT
+                        examples:
+                          - FLIGHT
                       allowFreesale:
                         type: boolean
                         description:
@@ -17255,6 +17422,7 @@ paths:
                   reference: A46-TR-00014
                   locale: en
                   timeZone: Europe/Madrid
+                  serviceType: FLIGHT
                   allowFreesale: false
                   instantConfirmation: true
                   instantDelivery: true
@@ -17837,6 +18005,29 @@ paths:
                         type: string
                         example: Europe/Madrid
                         description: The IANA TimeZone name this product is located in.
+                      serviceType:
+                        type: string
+                        title: ServiceType
+                        enum:
+                          - FLIGHT
+                          - RAIL
+                          - CRUISE
+                          - JOURNEY
+                          - EVENTS
+                          - ATTRACTIONS
+                          - TOURS
+                        description: |-
+                          Classifies the type of ground transportation service by its connection point or travel context. Possible values are:
+                          `FLIGHT` Transfer to or from an airport. A vehicle picks up or drops off passengers at the airport.
+                          `RAIL` Transfer to or from a train station.
+                          `CRUISE` Transfer to or from a cruise port or terminal.
+                          `JOURNEY` Point-to-point ground transportation with no specific transport hub (chauffeur service, city transfer).
+                          `EVENTS` Service associated with an event venue.
+                          `ATTRACTIONS` Service to or from an attraction or venue.
+                          `TOURS` Guided tour or excursion service.
+                        example: FLIGHT
+                        examples:
+                          - FLIGHT
                       allowFreesale:
                         type: boolean
                         description:
@@ -20024,6 +20215,7 @@ paths:
                   reference: A46-TR-00014
                   locale: en
                   timeZone: Europe/Madrid
+                  serviceType: FLIGHT
                   allowFreesale: false
                   instantConfirmation: true
                   instantDelivery: true
@@ -20942,6 +21134,29 @@ paths:
                         type: string
                         example: Europe/Madrid
                         description: The IANA TimeZone name this product is located in.
+                      serviceType:
+                        type: string
+                        title: ServiceType
+                        enum:
+                          - FLIGHT
+                          - RAIL
+                          - CRUISE
+                          - JOURNEY
+                          - EVENTS
+                          - ATTRACTIONS
+                          - TOURS
+                        description: |-
+                          Classifies the type of ground transportation service by its connection point or travel context. Possible values are:
+                          `FLIGHT` Transfer to or from an airport. A vehicle picks up or drops off passengers at the airport.
+                          `RAIL` Transfer to or from a train station.
+                          `CRUISE` Transfer to or from a cruise port or terminal.
+                          `JOURNEY` Point-to-point ground transportation with no specific transport hub (chauffeur service, city transfer).
+                          `EVENTS` Service associated with an event venue.
+                          `ATTRACTIONS` Service to or from an attraction or venue.
+                          `TOURS` Guided tour or excursion service.
+                        example: FLIGHT
+                        examples:
+                          - FLIGHT
                       allowFreesale:
                         type: boolean
                         description:
@@ -23129,6 +23344,7 @@ paths:
                   reference: A46-TR-00014
                   locale: en
                   timeZone: Europe/Madrid
+                  serviceType: FLIGHT
                   allowFreesale: false
                   instantConfirmation: true
                   instantDelivery: true
@@ -23585,6 +23801,7 @@ components:
           reference: AMZN
           locale: en-GB
           timeZone: Europe/Madrid
+          serviceType: FLIGHT
           allowFreesale: true
           instantConfirmation: true
           instantDelivery: true
@@ -23655,6 +23872,29 @@ components:
           type: string
           example: Europe/Madrid
           description: The IANA TimeZone name this product is located in.
+        serviceType:
+          type: string
+          title: ServiceType
+          enum:
+            - FLIGHT
+            - RAIL
+            - CRUISE
+            - JOURNEY
+            - EVENTS
+            - ATTRACTIONS
+            - TOURS
+          description: |-
+            Classifies the type of ground transportation service by its connection point or travel context. Possible values are:
+            `FLIGHT` Transfer to or from an airport. A vehicle picks up or drops off passengers at the airport.
+            `RAIL` Transfer to or from a train station.
+            `CRUISE` Transfer to or from a cruise port or terminal.
+            `JOURNEY` Point-to-point ground transportation with no specific transport hub (chauffeur service, city transfer).
+            `EVENTS` Service associated with an event venue.
+            `ATTRACTIONS` Service to or from an attraction or venue.
+            `TOURS` Guided tour or excursion service.
+          example: FLIGHT
+          examples:
+            - FLIGHT
         allowFreesale:
           type: boolean
           description:
@@ -25903,6 +26143,7 @@ components:
               reference: AMZN
               locale: en-GB
               timeZone: Europe/Madrid
+              serviceType: FLIGHT
               allowFreesale: true
               instantConfirmation: true
               instantDelivery: true
@@ -25973,6 +26214,29 @@ components:
               type: string
               example: Europe/Madrid
               description: The IANA TimeZone name this product is located in.
+            serviceType:
+              type: string
+              title: ServiceType
+              enum:
+                - FLIGHT
+                - RAIL
+                - CRUISE
+                - JOURNEY
+                - EVENTS
+                - ATTRACTIONS
+                - TOURS
+              description: |-
+                Classifies the type of ground transportation service by its connection point or travel context. Possible values are:
+                `FLIGHT` Transfer to or from an airport. A vehicle picks up or drops off passengers at the airport.
+                `RAIL` Transfer to or from a train station.
+                `CRUISE` Transfer to or from a cruise port or terminal.
+                `JOURNEY` Point-to-point ground transportation with no specific transport hub (chauffeur service, city transfer).
+                `EVENTS` Service associated with an event venue.
+                `ATTRACTIONS` Service to or from an attraction or venue.
+                `TOURS` Guided tour or excursion service.
+              example: FLIGHT
+              examples:
+                - FLIGHT
             allowFreesale:
               type: boolean
               description:
