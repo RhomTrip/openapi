@@ -3469,7 +3469,7 @@ paths:
 
         You must pass in one of the following combinations of parameters for this endpoint:
         - `localDate`
-        - `localeDateStart` and `localDateEnd`
+        - `localDateStart` and `localDateEnd`
         - `availabilityIds`
   /bookings:
     post:
