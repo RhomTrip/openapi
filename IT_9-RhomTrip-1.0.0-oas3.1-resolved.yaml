@@ -12,9 +12,9 @@ info:
     when connecting platforms, resellers, OTAs, and other technologies in tours,
     activities, and attractions."
 servers:
-  - url: https://api.rhomtrip.com/octo
+  - url: https://api.rhomtrip.com
     description: Production
-  - url: https://beta-api.rhomtrip.com/octo
+  - url: https://beta-api.rhomtrip.com
     description: Testing
 paths:
   /products:
@@ -5748,6 +5748,27 @@ paths:
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
+                  transportConnection:
+                    type: object
+                    nullable: true
+                    description: |-
+                      Carrier connection associated with the booking.
+                      Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
+                      Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
+                    properties:
+                      value:
+                        type: string
+                        description: |-
+                          Carrier identifier. Format depends on the `product.serviceType`:
+                          `FLIGHT` IATA/ICAO flight number (e.g. AA1234, LH 456, BA12A).
+                          `RAIL` Train or route reference (max 100 chars).
+                          `CRUISE` Vessel or cruise reference (max 100 chars).
+                        example: AA1234
+                      utcScheduledAt:
+                        type: string
+                        format: date-time
+                        description: Scheduled departure or embarkation time in UTC ISO 8601 format.
+                        example: "2026-08-15T14:30:00.000Z"
                   dropoffLocation:
                     type: object
                     nullable: true
@@ -6207,6 +6228,9 @@ paths:
                 localPickupDateTimeEnd: "2026-05-04T22:49:48.000Z"
 
                 dropoffNotes: null
+                transportConnection:
+                  value: AA1234
+                  utcScheduledAt: "2026-08-15T14:30:00.000Z"
 
                 dropoffLocation:
                   name: Alexandra Barcelona Hotel, Curio Collection by Hilton
@@ -6548,6 +6572,26 @@ paths:
                     instructions, preferred entrance, or any other relevant
                     delivery details.
                   example: "Ring the doorbell at the main entrance. Reference booking #12345."
+                transportConnection:
+                  type: object
+                  description: |-
+                    Carrier connection associated with the booking.
+                    Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
+                    Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
+                  properties:
+                    value:
+                      type: string
+                      description: |-
+                        Carrier identifier. Format depends on the `product.serviceType`:
+                        `FLIGHT` IATA/ICAO flight number (e.g. AA1234, LH 456, BA12A).
+                        `RAIL` Train or route reference (max 100 chars).
+                        `CRUISE` Vessel or cruise reference (max 100 chars).
+                      example: AA1234
+                    utcScheduledAt:
+                      type: string
+                      format: date-time
+                      description: Scheduled departure or embarkation time in UTC ISO 8601 format.
+                      example: "2026-08-15T14:30:00.000Z"
               required:
                 - productId
                 - optionId
@@ -6574,6 +6618,9 @@ paths:
                 region: null
                 state: null
                 country: ES
+              transportConnection:
+                value: AA1234
+                utcScheduledAt: "2026-08-15T14:30:00.000Z"
     get:
       summary: Get Bookings
       tags:
@@ -8875,6 +8922,27 @@ paths:
                         Optional notes or special instructions for the dropoff provided at
                         the time of booking.
                       example: "Ring the doorbell at the main entrance. Reference booking #12345."
+                    transportConnection:
+                      type: object
+                      nullable: true
+                      description: |-
+                        Carrier connection associated with the booking.
+                        Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
+                        Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
+                      properties:
+                        value:
+                          type: string
+                          description: |-
+                            Carrier identifier. Format depends on the `product.serviceType`:
+                            `FLIGHT` IATA/ICAO flight number (e.g. AA1234, LH 456, BA12A).
+                            `RAIL` Train or route reference (max 100 chars).
+                            `CRUISE` Vessel or cruise reference (max 100 chars).
+                          example: AA1234
+                        utcScheduledAt:
+                          type: string
+                          format: date-time
+                          description: Scheduled departure or embarkation time in UTC ISO 8601 format.
+                          example: "2026-08-15T14:30:00.000Z"
                     dropoffLocation:
                       type: object
                       nullable: true
@@ -9356,6 +9424,9 @@ paths:
                     localPickupDateTimeEnd: "2026-05-04T22:49:48.000Z"
 
                     dropoffNotes: null
+                    transportConnection:
+                      value: AA1234
+                      utcScheduledAt: "2026-08-15T14:30:00.000Z"
 
                     dropoffLocation:
                       name: Alexandra Barcelona Hotel, Curio Collection by Hilton
@@ -11646,6 +11717,27 @@ paths:
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
+                  transportConnection:
+                    type: object
+                    nullable: true
+                    description: |-
+                      Carrier connection associated with the booking.
+                      Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
+                      Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
+                    properties:
+                      value:
+                        type: string
+                        description: |-
+                          Carrier identifier. Format depends on the `product.serviceType`:
+                          `FLIGHT` IATA/ICAO flight number (e.g. AA1234, LH 456, BA12A).
+                          `RAIL` Train or route reference (max 100 chars).
+                          `CRUISE` Vessel or cruise reference (max 100 chars).
+                        example: AA1234
+                      utcScheduledAt:
+                        type: string
+                        format: date-time
+                        description: Scheduled departure or embarkation time in UTC ISO 8601 format.
+                        example: "2026-08-15T14:30:00.000Z"
                   dropoffLocation:
                     type: object
                     nullable: true
@@ -12125,6 +12217,9 @@ paths:
                 localPickupDateTimeEnd: "2026-05-04T22:49:48.000Z"
 
                 dropoffNotes: null
+                transportConnection:
+                  value: AA1234
+                  utcScheduledAt: "2026-08-15T14:30:00.000Z"
 
                 dropoffLocation:
                   name: Alexandra Barcelona Hotel, Curio Collection by Hilton
@@ -14520,6 +14615,27 @@ paths:
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
+                  transportConnection:
+                    type: object
+                    nullable: true
+                    description: |-
+                      Carrier connection associated with the booking.
+                      Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
+                      Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
+                    properties:
+                      value:
+                        type: string
+                        description: |-
+                          Carrier identifier. Format depends on the `product.serviceType`:
+                          `FLIGHT` IATA/ICAO flight number (e.g. AA1234, LH 456, BA12A).
+                          `RAIL` Train or route reference (max 100 chars).
+                          `CRUISE` Vessel or cruise reference (max 100 chars).
+                        example: AA1234
+                      utcScheduledAt:
+                        type: string
+                        format: date-time
+                        description: Scheduled departure or embarkation time in UTC ISO 8601 format.
+                        example: "2026-08-15T14:30:00.000Z"
                   dropoffLocation:
                     type: object
                     nullable: true
@@ -14949,6 +15065,9 @@ paths:
                 localPickupDateTimeStart: "2026-09-20T08:00:00+02:00"
                 localPickupDateTimeEnd: "2026-09-20T09:00:00+02:00"
                 dropoffNotes: "Main entrance on Carrer de Mallorca. Reference booking #BCN7891."
+                transportConnection:
+                  value: AA1234
+                  utcScheduledAt: "2026-08-15T14:30:00.000Z"
                 dropoffLocation:
                   name: Hotel Alexandra Barcelona
                   directions:
@@ -17298,6 +17417,27 @@ paths:
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
+                  transportConnection:
+                    type: object
+                    nullable: true
+                    description: |-
+                      Carrier connection associated with the booking.
+                      Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
+                      Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
+                    properties:
+                      value:
+                        type: string
+                        description: |-
+                          Carrier identifier. Format depends on the `product.serviceType`:
+                          `FLIGHT` IATA/ICAO flight number (e.g. AA1234, LH 456, BA12A).
+                          `RAIL` Train or route reference (max 100 chars).
+                          `CRUISE` Vessel or cruise reference (max 100 chars).
+                        example: AA1234
+                      utcScheduledAt:
+                        type: string
+                        format: date-time
+                        description: Scheduled departure or embarkation time in UTC ISO 8601 format.
+                        example: "2026-08-15T14:30:00.000Z"
                   dropoffLocation:
                     type: object
                     nullable: true
@@ -17777,6 +17917,9 @@ paths:
                 localPickupDateTimeEnd: "2026-05-04T22:49:48.000Z"
 
                 dropoffNotes: null
+                transportConnection:
+                  value: AA1234
+                  utcScheduledAt: "2026-08-15T14:30:00.000Z"
 
                 dropoffLocation:
                   name: Alexandra Barcelona Hotel, Curio Collection by Hilton
@@ -20091,6 +20234,27 @@ paths:
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
+                  transportConnection:
+                    type: object
+                    nullable: true
+                    description: |-
+                      Carrier connection associated with the booking.
+                      Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
+                      Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
+                    properties:
+                      value:
+                        type: string
+                        description: |-
+                          Carrier identifier. Format depends on the `product.serviceType`:
+                          `FLIGHT` IATA/ICAO flight number (e.g. AA1234, LH 456, BA12A).
+                          `RAIL` Train or route reference (max 100 chars).
+                          `CRUISE` Vessel or cruise reference (max 100 chars).
+                        example: AA1234
+                      utcScheduledAt:
+                        type: string
+                        format: date-time
+                        description: Scheduled departure or embarkation time in UTC ISO 8601 format.
+                        example: "2026-08-15T14:30:00.000Z"
                   dropoffLocation:
                     type: object
                     nullable: true
@@ -20570,6 +20734,9 @@ paths:
                 localPickupDateTimeEnd: "2026-05-04T22:49:48.000Z"
 
                 dropoffNotes: null
+                transportConnection:
+                  value: AA1234
+                  utcScheduledAt: "2026-08-15T14:30:00.000Z"
 
                 dropoffLocation:
                   name: Alexandra Barcelona Hotel, Curio Collection by Hilton
@@ -20957,6 +21124,27 @@ paths:
                     instructions, preferred entrance, or any other relevant
                     delivery details.
                   example: "Ring the doorbell at the main entrance. Reference booking #12345."
+                transportConnection:
+                  type: object
+                  nullable: true
+                  description: |-
+                    Carrier connection associated with the booking.
+                    Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
+                    Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
+                  properties:
+                    value:
+                      type: string
+                      description: |-
+                        Carrier identifier. Format depends on the `product.serviceType`:
+                        `FLIGHT` IATA/ICAO flight number (e.g. AA1234, LH 456, BA12A).
+                        `RAIL` Train or route reference (max 100 chars).
+                        `CRUISE` Vessel or cruise reference (max 100 chars).
+                      example: AA1234
+                    utcScheduledAt:
+                      type: string
+                      format: date-time
+                      description: Scheduled departure or embarkation time in UTC ISO 8601 format.
+                      example: "2026-08-15T14:30:00.000Z"
             example:
               productId: faf86a98-7194-4f13-973a-70bccb3ef12c
               availabilityId: 263b78e1-f22d-475e-aab4-55df76eb5581
@@ -20978,6 +21166,9 @@ paths:
                 region: null
                 state: null
                 country: ES
+              transportConnection:
+                value: AA1234
+                utcScheduledAt: "2026-08-15T14:30:00.000Z"
       description:
         "Updates a booking before and after it has been confirmed as long
         as it hasn''t been redeemed or within the cancellation cutoff window. To
@@ -23220,6 +23411,27 @@ paths:
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
+                  transportConnection:
+                    type: object
+                    nullable: true
+                    description: |-
+                      Carrier connection associated with the booking.
+                      Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
+                      Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
+                    properties:
+                      value:
+                        type: string
+                        description: |-
+                          Carrier identifier. Format depends on the `product.serviceType`:
+                          `FLIGHT` IATA/ICAO flight number (e.g. AA1234, LH 456, BA12A).
+                          `RAIL` Train or route reference (max 100 chars).
+                          `CRUISE` Vessel or cruise reference (max 100 chars).
+                        example: AA1234
+                      utcScheduledAt:
+                        type: string
+                        format: date-time
+                        description: Scheduled departure or embarkation time in UTC ISO 8601 format.
+                        example: "2026-08-15T14:30:00.000Z"
                   dropoffLocation:
                     type: object
                     nullable: true
@@ -23679,6 +23891,9 @@ paths:
                 localPickupDateTimeEnd: "2026-05-04T22:49:48.000Z"
 
                 dropoffNotes: null
+                transportConnection:
+                  value: AA1234
+                  utcScheduledAt: "2026-08-15T14:30:00.000Z"
 
                 dropoffLocation:
                   name: Alexandra Barcelona Hotel, Curio Collection by Hilton
