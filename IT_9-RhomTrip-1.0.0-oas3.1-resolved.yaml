@@ -113,6 +113,40 @@ paths:
                         email: operations@rhomtrip.com
                         telephone: "+13125440151"
                         address: Tartu mnt 84a, 10112 Tallinn, Estonia
+        "400":
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    enum:
+                      - UNAUTHORIZED
+                      - FORBIDDEN
+                      - INTERNAL_SERVER_ERROR
+                    example: UNAUTHORIZED
+                  errorMessage:
+                    type: string
+                    example: You didn't send the API Key in the Authorization header to an endpoint that requires authentication.
+                required:
+                  - error
+                  - errorMessage
+              examples:
+                UNAUTHORIZED:
+                  value:
+                    error: UNAUTHORIZED
+                    errorMessage: You didn't send the API Key in the Authorization header to an endpoint that requires authentication.
+                INTERNAL_SERVER_ERROR:
+                  value:
+                    error: INTERNAL_SERVER_ERROR
+                    errorMessage: There was an un-recoverable error, please try again.
+                FORBIDDEN:
+                  value:
+                    error: BAD_REQUEST
+                    errorMessage: PAYMENT_DECLINED
   /products:
     get:
       summary: Get Products
