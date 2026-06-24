@@ -2609,6 +2609,9 @@ paths:
                     required:
                       - id
                       - quantity
+                currency:
+                  type: string
+                  description: Can be used only when pricing capability is used.
               required:
                 - productId
                 - optionId
@@ -3282,6 +3285,9 @@ paths:
                     required:
                       - id
                       - quantity
+                currency:
+                  type: string
+                  description: Can be used only when pricing capability is used.
               required:
                 - productId
                 - optionId
