@@ -613,8 +613,8 @@ paths:
                             type: string
                             example: DEFAULT
                             description:
-                              "The id that identifies this option, it is only unique within the
-                              product."
+                              The id that identifies this option, it is only unique within the
+                              product.
                           default:
                             type: boolean
                             description:
@@ -1373,8 +1373,8 @@ paths:
                           type: string
                           example: DEFAULT
                           description:
-                            "The id that identifies this option, it is only unique within the
-                            product."
+                            The id that identifies this option, it is only unique within the
+                            product.
                         default:
                           type: boolean
                           description:
@@ -2855,8 +2855,8 @@ paths:
                       type: string
                       example: 2022-05-23T00:00:00+01:00
                       description:
-                        "The availability id, you''ll need this when booking. MUST be a
-                        unique identifier within the scope of an option."
+                        The availability id, you'll need this when booking. MUST be a
+                        unique identifier within the scope of an option.
                     localDateTimeStart:
                       type: string
                       example: 2022-05-23T00:00:00+01:00
@@ -2929,7 +2929,7 @@ paths:
                     utcCutoffAt:
                       type: string
                       example: 2022-05-22T23:00:00Z
-                      description: "The time by which the booking must be confirmed at "
+                      description: The time by which the booking must be confirmed at.
                     openingHours:
                       type: array
                       items:
@@ -3962,8 +3962,8 @@ paths:
                               type: string
                               example: DEFAULT
                               description:
-                                "The id that identifies this option, it is only unique within the
-                                product."
+                                The id that identifies this option, it is only unique within the
+                                product.
                             default:
                               type: boolean
                               description:
@@ -4458,8 +4458,8 @@ paths:
                         type: string
                         example: DEFAULT
                         description:
-                          "The id that identifies this option, it is only unique within the
-                          product."
+                          The id that identifies this option, it is only unique within the
+                          product.
                       default:
                         type: boolean
                         description:
@@ -5414,7 +5414,7 @@ paths:
                         uuid:
                           type: string
                           example: 3b1bc2ee-3155-4738-9471-f49842a07327
-                          description: "The id of the unit, this will be unique to the option."
+                          description: The id of the unit, this will be unique to the option.
                         resellerReference:
                           type: string
                           nullable: true
@@ -5800,6 +5800,7 @@ paths:
                     type: string
                     nullable: true
                     description:
+                      Is on the object when Pickups capability is requested.
                       Optional notes or special instructions for the pickup provided at
                       the time of booking.
                     example: "Flight number: IB3456. Arriving at Terminal 1."
@@ -5889,6 +5890,7 @@ paths:
                     type: string
                     nullable: true
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
@@ -6566,9 +6568,9 @@ paths:
                   type: object
                   description:
                     Is on the object when Pickups capability is requested.
-                    "The pickup location for this booking. Must be provided when
+                    The pickup location for this booking. Must be provided when
                     `option[x].pickupRequired` is `true`. Specifies where the
-                    customer will be collected to begin the service."
+                    customer will be collected to begin the service.
                   properties:
                     name:
                       type: string
@@ -6635,6 +6637,7 @@ paths:
                   type: string
                   nullable: true
                   description:
+                    Is on the object when Pickups capability is requested.
                     Optional notes or special instructions for the pickup. Use this
                     field to provide additional context such as flight details,
                     terminal information, or specific meeting point
@@ -6644,10 +6647,10 @@ paths:
                   type: object
                   description:
                     Is on the object when Dropoffs capability is requested.
-                    "The dropoff location for this booking. Must be provided when
+                    The dropoff location for this booking. Must be provided when
                     `option[x].dropoffRequired` is `true`. Specifies the
                     destination where the customer will be dropped off at the
-                    end of the service."
+                    end of the service.
                   properties:
                     name:
                       type: string
@@ -6714,6 +6717,7 @@ paths:
                   type: string
                   nullable: true
                   description:
+                    Is on the object when Dropoffs capability is requested.
                     Optional notes or special instructions for the dropoff. Use this
                     field to provide additional context such as access
                     instructions, preferred entrance, or any other relevant
@@ -7149,8 +7153,8 @@ paths:
                                 type: string
                                 example: DEFAULT
                                 description:
-                                  "The id that identifies this option, it is only unique within the
-                                  product."
+                                  The id that identifies this option, it is only unique within the
+                                  product.
                               default:
                                 type: boolean
                                 description:
@@ -7646,8 +7650,8 @@ paths:
                           type: string
                           example: DEFAULT
                           description:
-                            "The id that identifies this option, it is only unique within the
-                            product."
+                            The id that identifies this option, it is only unique within the
+                            product.
                         default:
                           type: boolean
                           description:
@@ -8604,7 +8608,7 @@ paths:
                           uuid:
                             type: string
                             example: 3b1bc2ee-3155-4738-9471-f49842a07327
-                            description: "The id of the unit, this will be unique to the option."
+                            description: The id of the unit, this will be unique to the option.
                           resellerReference:
                             type: string
                             nullable: true
@@ -8990,6 +8994,7 @@ paths:
                       type: string
                       nullable: true
                       description:
+                        Is on the object when Pickups capability is requested.
                         Optional notes or special instructions for the pickup provided at
                         the time of booking.
                       example: "Flight number: IB3456. Arriving at Terminal 1."
@@ -9080,6 +9085,7 @@ paths:
                       type: string
                       nullable: true
                       description:
+                        Is on the object when Dropoffs capability is requested.
                         Optional notes or special instructions for the dropoff provided at
                         the time of booking.
                       example: "Ring the doorbell at the main entrance. Reference booking #12345."
@@ -9963,8 +9969,8 @@ paths:
                               type: string
                               example: DEFAULT
                               description:
-                                "The id that identifies this option, it is only unique within the
-                                product."
+                                The id that identifies this option, it is only unique within the
+                                product.
                             default:
                               type: boolean
                               description:
@@ -10459,8 +10465,8 @@ paths:
                         type: string
                         example: DEFAULT
                         description:
-                          "The id that identifies this option, it is only unique within the
-                          product."
+                          The id that identifies this option, it is only unique within the
+                          product.
                       default:
                         type: boolean
                         description:
@@ -11415,7 +11421,7 @@ paths:
                         uuid:
                           type: string
                           example: 3b1bc2ee-3155-4738-9471-f49842a07327
-                          description: "The id of the unit, this will be unique to the option."
+                          description: The id of the unit, this will be unique to the option.
                         resellerReference:
                           type: string
                           nullable: true
@@ -11801,6 +11807,7 @@ paths:
                     type: string
                     nullable: true
                     description:
+                      Is on the object when Pickups capability is requested.
                       Optional notes or special instructions for the pickup provided at
                       the time of booking.
                     example: "Flight number: IB3456. Arriving at Terminal 1."
@@ -11890,6 +11897,7 @@ paths:
                     type: string
                     nullable: true
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
@@ -12876,8 +12884,8 @@ paths:
                               type: string
                               example: DEFAULT
                               description:
-                                "The id that identifies this option, it is only unique within the
-                                product."
+                                The id that identifies this option, it is only unique within the
+                                product.
                             default:
                               type: boolean
                               description:
@@ -13372,8 +13380,8 @@ paths:
                         type: string
                         example: DEFAULT
                         description:
-                          "The id that identifies this option, it is only unique within the
-                          product."
+                          The id that identifies this option, it is only unique within the
+                          product.
                       default:
                         type: boolean
                         description:
@@ -14328,7 +14336,7 @@ paths:
                         uuid:
                           type: string
                           example: 3b1bc2ee-3155-4738-9471-f49842a07327
-                          description: "The id of the unit, this will be unique to the option."
+                          description: The id of the unit, this will be unique to the option.
                         resellerReference:
                           type: string
                           nullable: true
@@ -14714,6 +14722,7 @@ paths:
                     type: string
                     nullable: true
                     description:
+                      Is on the object when Pickups capability is requested.
                       Optional notes or special instructions for the pickup provided at
                       the time of booking.
                     example: "Flight number: IB3456. Arriving at Terminal 1."
@@ -14803,6 +14812,7 @@ paths:
                     type: string
                     nullable: true
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
@@ -15693,8 +15703,8 @@ paths:
                               type: string
                               example: DEFAULT
                               description:
-                                "The id that identifies this option, it is only unique within the
-                                product."
+                                The id that identifies this option, it is only unique within the
+                                product.
                             default:
                               type: boolean
                               description:
@@ -16189,8 +16199,8 @@ paths:
                         type: string
                         example: DEFAULT
                         description:
-                          "The id that identifies this option, it is only unique within the
-                          product."
+                          The id that identifies this option, it is only unique within the
+                          product.
                       default:
                         type: boolean
                         description:
@@ -17145,7 +17155,7 @@ paths:
                         uuid:
                           type: string
                           example: 3b1bc2ee-3155-4738-9471-f49842a07327
-                          description: "The id of the unit, this will be unique to the option."
+                          description: The id of the unit, this will be unique to the option.
                         resellerReference:
                           type: string
                           nullable: true
@@ -17531,6 +17541,7 @@ paths:
                     type: string
                     nullable: true
                     description:
+                      Is on the object when Pickups capability is requested.
                       Optional notes or special instructions for the pickup provided at
                       the time of booking.
                     example: "Flight number: IB3456. Arriving at Terminal 1."
@@ -17620,6 +17631,7 @@ paths:
                     type: string
                     nullable: true
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
@@ -18525,8 +18537,8 @@ paths:
                               type: string
                               example: DEFAULT
                               description:
-                                "The id that identifies this option, it is only unique within the
-                                product."
+                                The id that identifies this option, it is only unique within the
+                                product.
                             default:
                               type: boolean
                               description:
@@ -19021,8 +19033,8 @@ paths:
                         type: string
                         example: DEFAULT
                         description:
-                          "The id that identifies this option, it is only unique within the
-                          product."
+                          The id that identifies this option, it is only unique within the
+                          product.
                       default:
                         type: boolean
                         description:
@@ -19977,7 +19989,7 @@ paths:
                         uuid:
                           type: string
                           example: 3b1bc2ee-3155-4738-9471-f49842a07327
-                          description: "The id of the unit, this will be unique to the option."
+                          description: The id of the unit, this will be unique to the option.
                         resellerReference:
                           type: string
                           nullable: true
@@ -20363,6 +20375,7 @@ paths:
                     type: string
                     nullable: true
                     description:
+                      Is on the object when Pickups capability is requested.
                       Optional notes or special instructions for the pickup provided at
                       the time of booking.
                     example: "Flight number: IB3456. Arriving at Terminal 1."
@@ -20452,6 +20465,7 @@ paths:
                     type: string
                     nullable: true
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
@@ -21195,9 +21209,9 @@ paths:
                   type: object
                   description:
                     Is on the object when Pickups capability is requested.
-                    "The pickup location for this booking. Must be provided when
+                    The pickup location for this booking. Must be provided when
                     `option[x].pickupRequired` is `true`. Specifies where the
-                    customer will be collected to begin the service."
+                    customer will be collected to begin the service.
                   properties:
                     name:
                       type: string
@@ -21264,6 +21278,7 @@ paths:
                   type: string
                   nullable: true
                   description:
+                    Is on the object when Pickups capability is requested.
                     Optional notes or special instructions for the pickup. Use this
                     field to provide additional context such as flight details,
                     terminal information, or specific meeting point
@@ -21273,10 +21288,10 @@ paths:
                   type: object
                   description:
                     Is on the object when Dropoffs capability is requested.
-                    "The dropoff location for this booking. Must be provided when
+                    The dropoff location for this booking. Must be provided when
                     `option[x].dropoffRequired` is `true`. Specifies the
                     destination where the customer will be dropped off at the
-                    end of the service."
+                    end of the service.
                   properties:
                     name:
                       type: string
@@ -21343,6 +21358,7 @@ paths:
                   type: string
                   nullable: true
                   description:
+                    Is on the object when Dropoffs capability is requested.
                     Optional notes or special instructions for the dropoff. Use this
                     field to provide additional context such as access
                     instructions, preferred entrance, or any other relevant
@@ -21719,8 +21735,8 @@ paths:
                               type: string
                               example: DEFAULT
                               description:
-                                "The id that identifies this option, it is only unique within the
-                                product."
+                                The id that identifies this option, it is only unique within the
+                                product.
                             default:
                               type: boolean
                               description:
@@ -22215,8 +22231,8 @@ paths:
                         type: string
                         example: DEFAULT
                         description:
-                          "The id that identifies this option, it is only unique within the
-                          product."
+                          The id that identifies this option, it is only unique within the
+                          product.
                       default:
                         type: boolean
                         description:
@@ -23171,7 +23187,7 @@ paths:
                         uuid:
                           type: string
                           example: 3b1bc2ee-3155-4738-9471-f49842a07327
-                          description: "The id of the unit, this will be unique to the option."
+                          description: The id of the unit, this will be unique to the option.
                         resellerReference:
                           type: string
                           nullable: true
@@ -23557,6 +23573,7 @@ paths:
                     type: string
                     nullable: true
                     description:
+                      Is on the object when Pickups capability is requested.
                       Optional notes or special instructions for the pickup provided at
                       the time of booking.
                     example: "Flight number: IB3456. Arriving at Terminal 1."
@@ -23646,6 +23663,7 @@ paths:
                     type: string
                     nullable: true
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
@@ -24494,8 +24512,8 @@ components:
                 type: string
                 example: DEFAULT
                 description:
-                  "The id that identifies this option, it is only unique within the
-                  product."
+                  The id that identifies this option, it is only unique within the
+                  product.
               default:
                 type: boolean
                 description:
@@ -25087,8 +25105,8 @@ components:
           type: string
           example: DEFAULT
           description:
-            "The id that identifies this option, it is only unique within the
-            product."
+            The id that identifies this option, it is only unique within the
+            product.
         default:
           type: boolean
           description:
@@ -25395,15 +25413,13 @@ components:
           description: Is on the object when Pickups capability is requested. Whether pickup service is available for this option.
         pickupRequired:
           type: boolean
-          description:
-            Is on the object when Pickups capability is requested.
+          description: Is on the object when Pickups capability is requested.
             Whether the customer must provide a pickup location to complete the
             booking.
         pickupLocation:
           type: object
           nullable: true
-          description:
-            Is on the object when Pickups capability is requested.
+          description: Is on the object when Pickups capability is requested.
             The departure point where the customer will be picked up. Null when
             the customer must provide their own pickup address.
           properties:
@@ -25473,15 +25489,13 @@ components:
           description: Is on the object when Dropoffs capability is requested. Whether dropoff service is available for this option.
         dropoffRequired:
           type: boolean
-          description:
-            Is on the object when Dropoffs capability is requested.
+          description: Is on the object when Dropoffs capability is requested.
             Whether the customer must provide a dropoff location to complete
             the booking.
         dropoffLocation:
           type: object
           nullable: true
-          description:
-            Is on the object when Dropoffs capability is requested.
+          description: Is on the object when Dropoffs capability is requested.
             The destination point where the customer will be dropped off. Null
             when the customer must provide their own dropoff address.
           properties:
@@ -25735,8 +25749,8 @@ components:
           type: string
           example: 2022-05-23T00:00:00+01:00
           description:
-            "The availability id, you''ll need this when booking. MUST be a
-            unique identifier within the scope of an option."
+            The availability id, you'll need this when booking. MUST be a
+            unique identifier within the scope of an option.
         localDateTimeStart:
           type: string
           example: 2022-05-23T00:00:00+01:00
@@ -25806,7 +25820,7 @@ components:
         utcCutoffAt:
           type: string
           example: 2022-05-22T23:00:00Z
-          description: "The time by which the booking must be confirmed at "
+          description: The time by which the booking must be confirmed at.
         openingHours:
           type: array
           items:
@@ -25993,7 +26007,7 @@ components:
         uuid:
           type: string
           example: 3b1bc2ee-3155-4738-9471-f49842a07327
-          description: "The id of the unit, this will be unique to the option."
+          description: The id of the unit, this will be unique to the option.
         resellerReference:
           type: string
           nullable: true
@@ -26835,8 +26849,8 @@ components:
                     type: string
                     example: DEFAULT
                     description:
-                      "The id that identifies this option, it is only unique within the
-                      product."
+                      The id that identifies this option, it is only unique within the
+                      product.
                   default:
                     type: boolean
                     description:
@@ -27163,8 +27177,8 @@ components:
               type: string
               example: DEFAULT
               description:
-                "The id that identifies this option, it is only unique within the
-                product."
+                The id that identifies this option, it is only unique within the
+                product.
             default:
               type: boolean
               description:
@@ -27678,7 +27692,7 @@ components:
               uuid:
                 type: string
                 example: 3b1bc2ee-3155-4738-9471-f49842a07327
-                description: "The id of the unit, this will be unique to the option."
+                description: The id of the unit, this will be unique to the option.
               resellerReference:
                 type: string
                 nullable: true
