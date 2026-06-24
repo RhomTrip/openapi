@@ -6374,6 +6374,9 @@ paths:
                       format: date-time
                       description: Scheduled departure or embarkation time in UTC ISO 8601 format.
                       example: "2026-08-15T14:30:00.000Z"
+                currency:
+                  type: string
+                  description: Can be used only when pricing capability is used.
               required:
                 - productId
                 - optionId
