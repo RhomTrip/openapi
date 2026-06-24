@@ -3109,6 +3109,7 @@ paths:
                       format: date-time
                       example: "2026-09-20T08:00:00+02:00"
                       description:
+                        Is on the object when Pickups capability is requested.
                         Start of the pickup time window in the local time zone of the
                         pickup location. Indicates the earliest time the
                         customer can be collected.
@@ -3117,6 +3118,7 @@ paths:
                       format: date-time
                       example: "2026-09-20T09:00:00+02:00"
                       description:
+                        Is on the object when Pickups capability is requested.
                         End of the pickup time window in the local time zone of the pickup
                         location. Indicates the latest time the customer can be
                         collected.
@@ -3125,6 +3127,7 @@ paths:
                       format: date-time
                       example: "2026-09-20T10:00:00+02:00"
                       description:
+                        Is on the object when Dropoffs capability is requested.
                         Start of the dropoff time window in the local time zone of the
                         dropoff location. Indicates the earliest time the
                         customer can be collected.
@@ -3133,6 +3136,7 @@ paths:
                       format: date-time
                       example: "2026-09-20T11:00:00+02:00"
                       description:
+                        Is on the object when Dropoffs capability is requested.
                         End of the dropoff time window in the local time zone of the
                         dropoff location. Indicates the latest time the customer
                         can be collected.
@@ -5218,6 +5222,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T08:00:00+02:00"
                         description:
+                          Is on the object when Pickups capability is requested.
                           Start of the pickup time window in the local time zone of the
                           pickup location. Indicates the earliest time the
                           customer can be collected.
@@ -5227,6 +5232,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T09:00:00+02:00"
                         description:
+                          Is on the object when Pickups capability is requested.
                           End of the pickup time window in the local time zone of the pickup
                           location. Indicates the latest time the customer can
                           be collected.
@@ -5236,6 +5242,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T10:00:00+02:00"
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Start of the dropoff time window in the local time zone of the
                           dropoff location. Indicates the earliest time the
                           customer will be dropped off.
@@ -5245,6 +5252,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T11:00:00+02:00"
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           End of the dropoff time window in the local time zone of the
                           dropoff location. Indicates the latest time the
                           customer will be dropped off.
@@ -5874,6 +5882,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T08:00:00+02:00"
                     description:
+                      Is on the object when Pickups capability is requested.
                       Start of the pickup time window in the local time zone of the
                       pickup location. Indicates the earliest time the customer
                       can be collected.
@@ -5883,6 +5892,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T09:00:00+02:00"
                     description:
+                      Is on the object when Pickups capability is requested.
                       End of the pickup time window in the local time zone of the pickup
                       location. Indicates the latest time the customer can be
                       collected.
@@ -5986,6 +5996,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T10:00:00+02:00"
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Start of the dropoff time window in the local time zone of the
                       dropoff location. Indicates the earliest time the customer
                       can be collected.
@@ -5995,6 +6006,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T11:00:00+02:00"
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       End of the dropoff time window in the local time zone of the
                       dropoff location. Indicates the latest time the customer
                       can be collected.
@@ -8414,6 +8426,7 @@ paths:
                           nullable: true
                           example: "2026-09-20T08:00:00+02:00"
                           description:
+                            Is on the object when Pickups capability is requested.
                             Start of the pickup time window in the local time zone of the
                             pickup location. Indicates the earliest time the
                             customer can be collected.
@@ -8423,6 +8436,7 @@ paths:
                           nullable: true
                           example: "2026-09-20T09:00:00+02:00"
                           description:
+                            Is on the object when Pickups capability is requested.
                             End of the pickup time window in the local time zone of the pickup
                             location. Indicates the latest time the customer can
                             be collected.
@@ -8432,6 +8446,7 @@ paths:
                           nullable: true
                           example: "2026-09-20T10:00:00+02:00"
                           description:
+                            Is on the object when Dropoffs capability is requested.
                             Start of the dropoff time window in the local time zone of the
                             dropoff location. Indicates the earliest time the
                             customer will be dropped off.
@@ -8441,6 +8456,7 @@ paths:
                           nullable: true
                           example: "2026-09-20T11:00:00+02:00"
                           description:
+                            Is on the object when Dropoffs capability is requested.
                             End of the dropoff time window in the local time zone of the
                             dropoff location. Indicates the latest time the
                             customer will be dropped off.
@@ -9071,6 +9087,7 @@ paths:
                       nullable: true
                       example: "2026-09-20T08:00:00+02:00"
                       description:
+                        Is on the object when Pickups capability is requested.
                         Start of the pickup time window in the local time zone of the
                         pickup location. Indicates the earliest time the
                         customer can be collected.
@@ -9080,6 +9097,7 @@ paths:
                       nullable: true
                       example: "2026-09-20T09:00:00+02:00"
                       description:
+                        Is on the object when Pickups capability is requested.
                         End of the pickup time window in the local time zone of the pickup
                         location. Indicates the latest time the customer can be
                         collected.
@@ -9184,6 +9202,7 @@ paths:
                       nullable: true
                       example: "2026-09-20T10:00:00+02:00"
                       description:
+                        Is on the object when Dropoffs capability is requested.
                         Start of the dropoff time window in the local time zone of the
                         dropoff location. Indicates the earliest time the
                         customer can be collected.
@@ -9193,6 +9212,7 @@ paths:
                       nullable: true
                       example: "2026-09-20T11:00:00+02:00"
                       description:
+                        Is on the object when Dropoffs capability is requested.
                         End of the dropoff time window in the local time zone of the
                         dropoff location. Indicates the latest time the customer
                         can be collected.
@@ -11228,6 +11248,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T08:00:00+02:00"
                         description:
+                          Is on the object when Pickups capability is requested.
                           Start of the pickup time window in the local time zone of the
                           pickup location. Indicates the earliest time the
                           customer can be collected.
@@ -11237,6 +11258,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T09:00:00+02:00"
                         description:
+                          Is on the object when Pickups capability is requested.
                           End of the pickup time window in the local time zone of the pickup
                           location. Indicates the latest time the customer can
                           be collected.
@@ -11246,6 +11268,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T10:00:00+02:00"
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Start of the dropoff time window in the local time zone of the
                           dropoff location. Indicates the earliest time the
                           customer will be dropped off.
@@ -11255,6 +11278,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T11:00:00+02:00"
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           End of the dropoff time window in the local time zone of the
                           dropoff location. Indicates the latest time the
                           customer will be dropped off.
@@ -11884,6 +11908,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T08:00:00+02:00"
                     description:
+                      Is on the object when Pickups capability is requested.
                       Start of the pickup time window in the local time zone of the
                       pickup location. Indicates the earliest time the customer
                       can be collected.
@@ -11893,6 +11918,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T09:00:00+02:00"
                     description:
+                      Is on the object when Pickups capability is requested.
                       End of the pickup time window in the local time zone of the pickup
                       location. Indicates the latest time the customer can be
                       collected.
@@ -11996,6 +12022,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T10:00:00+02:00"
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Start of the dropoff time window in the local time zone of the
                       dropoff location. Indicates the earliest time the customer
                       can be collected.
@@ -12005,6 +12032,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T11:00:00+02:00"
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       End of the dropoff time window in the local time zone of the
                       dropoff location. Indicates the latest time the customer
                       can be collected.
@@ -14144,6 +14172,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T08:00:00+02:00"
                         description:
+                          Is on the object when Pickups capability is requested.
                           Start of the pickup time window in the local time zone of the
                           pickup location. Indicates the earliest time the
                           customer can be collected.
@@ -14153,6 +14182,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T09:00:00+02:00"
                         description:
+                          Is on the object when Pickups capability is requested.
                           End of the pickup time window in the local time zone of the pickup
                           location. Indicates the latest time the customer can
                           be collected.
@@ -14162,6 +14192,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T10:00:00+02:00"
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Start of the dropoff time window in the local time zone of the
                           dropoff location. Indicates the earliest time the
                           customer will be dropped off.
@@ -14171,6 +14202,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T11:00:00+02:00"
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           End of the dropoff time window in the local time zone of the
                           dropoff location. Indicates the latest time the
                           customer will be dropped off.
@@ -14800,6 +14832,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T08:00:00+02:00"
                     description:
+                      Is on the object when Pickups capability is requested.
                       Start of the pickup time window in the local time zone of the
                       pickup location. Indicates the earliest time the customer
                       can be collected.
@@ -14809,6 +14842,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T09:00:00+02:00"
                     description:
+                      Is on the object when Pickups capability is requested.
                       End of the pickup time window in the local time zone of the pickup
                       location. Indicates the latest time the customer can be
                       collected.
@@ -14912,6 +14946,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T10:00:00+02:00"
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Start of the dropoff time window in the local time zone of the
                       dropoff location. Indicates the earliest time the customer
                       can be collected.
@@ -14921,6 +14956,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T11:00:00+02:00"
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       End of the dropoff time window in the local time zone of the
                       dropoff location. Indicates the latest time the customer
                       can be collected.
@@ -16964,6 +17000,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T08:00:00+02:00"
                         description:
+                          Is on the object when Pickups capability is requested.
                           Start of the pickup time window in the local time zone of the
                           pickup location. Indicates the earliest time the
                           customer can be collected.
@@ -16973,6 +17010,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T09:00:00+02:00"
                         description:
+                          Is on the object when Pickups capability is requested.
                           End of the pickup time window in the local time zone of the pickup
                           location. Indicates the latest time the customer can
                           be collected.
@@ -16982,6 +17020,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T10:00:00+02:00"
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Start of the dropoff time window in the local time zone of the
                           dropoff location. Indicates the earliest time the
                           customer will be dropped off.
@@ -16991,6 +17030,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T11:00:00+02:00"
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           End of the dropoff time window in the local time zone of the
                           dropoff location. Indicates the latest time the
                           customer will be dropped off.
@@ -17620,6 +17660,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T08:00:00+02:00"
                     description:
+                      Is on the object when Pickups capability is requested.
                       Start of the pickup time window in the local time zone of the
                       pickup location. Indicates the earliest time the customer
                       can be collected.
@@ -17629,6 +17670,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T09:00:00+02:00"
                     description:
+                      Is on the object when Pickups capability is requested.
                       End of the pickup time window in the local time zone of the pickup
                       location. Indicates the latest time the customer can be
                       collected.
@@ -17732,6 +17774,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T10:00:00+02:00"
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Start of the dropoff time window in the local time zone of the
                       dropoff location. Indicates the earliest time the customer
                       can be collected.
@@ -17741,6 +17784,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T11:00:00+02:00"
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       End of the dropoff time window in the local time zone of the
                       dropoff location. Indicates the latest time the customer
                       can be collected.
@@ -19799,6 +19843,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T08:00:00+02:00"
                         description:
+                          Is on the object when Pickups capability is requested.
                           Start of the pickup time window in the local time zone of the
                           pickup location. Indicates the earliest time the
                           customer can be collected.
@@ -19808,6 +19853,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T09:00:00+02:00"
                         description:
+                          Is on the object when Pickups capability is requested.
                           End of the pickup time window in the local time zone of the pickup
                           location. Indicates the latest time the customer can
                           be collected.
@@ -19817,6 +19863,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T10:00:00+02:00"
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Start of the dropoff time window in the local time zone of the
                           dropoff location. Indicates the earliest time the
                           customer will be dropped off.
@@ -19826,6 +19873,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T11:00:00+02:00"
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           End of the dropoff time window in the local time zone of the
                           dropoff location. Indicates the latest time the
                           customer will be dropped off.
@@ -20455,6 +20503,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T08:00:00+02:00"
                     description:
+                      Is on the object when Pickups capability is requested.
                       Start of the pickup time window in the local time zone of the
                       pickup location. Indicates the earliest time the customer
                       can be collected.
@@ -20464,6 +20513,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T09:00:00+02:00"
                     description:
+                      Is on the object when Pickups capability is requested.
                       End of the pickup time window in the local time zone of the pickup
                       location. Indicates the latest time the customer can be
                       collected.
@@ -20567,6 +20617,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T10:00:00+02:00"
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Start of the dropoff time window in the local time zone of the
                       dropoff location. Indicates the earliest time the customer
                       can be collected.
@@ -20576,6 +20627,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T11:00:00+02:00"
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       End of the dropoff time window in the local time zone of the
                       dropoff location. Indicates the latest time the customer
                       can be collected.
@@ -22999,6 +23051,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T08:00:00+02:00"
                         description:
+                          Is on the object when Pickups capability is requested.
                           Start of the pickup time window in the local time zone of the
                           pickup location. Indicates the earliest time the
                           customer can be collected.
@@ -23008,6 +23061,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T09:00:00+02:00"
                         description:
+                          Is on the object when Pickups capability is requested.
                           End of the pickup time window in the local time zone of the pickup
                           location. Indicates the latest time the customer can
                           be collected.
@@ -23017,6 +23071,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T10:00:00+02:00"
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Start of the dropoff time window in the local time zone of the
                           dropoff location. Indicates the earliest time the
                           customer will be dropped off.
@@ -23026,6 +23081,7 @@ paths:
                         nullable: true
                         example: "2026-09-20T11:00:00+02:00"
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           End of the dropoff time window in the local time zone of the
                           dropoff location. Indicates the latest time the
                           customer will be dropped off.
@@ -23655,6 +23711,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T08:00:00+02:00"
                     description:
+                      Is on the object when Pickups capability is requested.
                       Start of the pickup time window in the local time zone of the
                       pickup location. Indicates the earliest time the customer
                       can be collected.
@@ -23664,6 +23721,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T09:00:00+02:00"
                     description:
+                      Is on the object when Pickups capability is requested.
                       End of the pickup time window in the local time zone of the pickup
                       location. Indicates the latest time the customer can be
                       collected.
@@ -23767,6 +23825,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T10:00:00+02:00"
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Start of the dropoff time window in the local time zone of the
                       dropoff location. Indicates the earliest time the customer
                       can be collected.
@@ -23776,6 +23835,7 @@ paths:
                     nullable: true
                     example: "2026-09-20T11:00:00+02:00"
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       End of the dropoff time window in the local time zone of the
                       dropoff location. Indicates the latest time the customer
                       can be collected.
