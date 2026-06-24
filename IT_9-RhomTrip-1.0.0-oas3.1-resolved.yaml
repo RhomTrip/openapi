@@ -6197,7 +6197,7 @@ paths:
                 pickupLocation:
                   type: object
                   description:
-                    Is on the object when Pickups capability is requested.
+                    Can be used only when Pickups capability is used.
                     The pickup location for this booking. Must be provided when
                     `option[x].pickupRequired` is `true`. Specifies where the
                     customer will be collected to begin the service.
@@ -6267,7 +6267,7 @@ paths:
                   type: string
                   nullable: true
                   description:
-                    Is on the object when Pickups capability is requested.
+                    Can be used only when Pickups capability is used.
                     Optional notes or special instructions for the pickup. Use this
                     field to provide additional context such as flight details,
                     terminal information, or specific meeting point
@@ -6276,7 +6276,7 @@ paths:
                 dropoffLocation:
                   type: object
                   description:
-                    Is on the object when Dropoffs capability is requested.
+                    Can be used only when Dropoffs capability is used.
                     The dropoff location for this booking. Must be provided when
                     `option[x].dropoffRequired` is `true`. Specifies the
                     destination where the customer will be dropped off at the
@@ -6347,7 +6347,7 @@ paths:
                   type: string
                   nullable: true
                   description:
-                    Is on the object when Dropoffs capability is requested.
+                    Can be used only when Dropoffs capability is used.
                     Optional notes or special instructions for the dropoff. Use this
                     field to provide additional context such as access
                     instructions, preferred entrance, or any other relevant
@@ -6356,7 +6356,7 @@ paths:
                 transportDetails:
                   type: object
                   description: |-
-                    Is on the object when Transport Details capability is requested.
+                    Can be used only when Transport Details capability is used.
                     Carrier connection associated with the booking.
                     Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
                     Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
@@ -20887,7 +20887,7 @@ paths:
                 pickupLocation:
                   type: object
                   description:
-                    Is on the object when Pickups capability is requested.
+                    Can be used only when Pickups capability is used.
                     The pickup location for this booking. Must be provided when
                     `option[x].pickupRequired` is `true`. Specifies where the
                     customer will be collected to begin the service.
@@ -20957,7 +20957,7 @@ paths:
                   type: string
                   nullable: true
                   description:
-                    Is on the object when Pickups capability is requested.
+                    Can be used only when Pickups capability is used.
                     Optional notes or special instructions for the pickup. Use this
                     field to provide additional context such as flight details,
                     terminal information, or specific meeting point
@@ -20966,7 +20966,7 @@ paths:
                 dropoffLocation:
                   type: object
                   description:
-                    Is on the object when Dropoffs capability is requested.
+                    Can be used only when Dropoffs capability is used.
                     The dropoff location for this booking. Must be provided when
                     `option[x].dropoffRequired` is `true`. Specifies the
                     destination where the customer will be dropped off at the
@@ -21037,7 +21037,7 @@ paths:
                   type: string
                   nullable: true
                   description:
-                    Is on the object when Dropoffs capability is requested.
+                    Can be used only when Dropoffs capability is used.
                     Optional notes or special instructions for the dropoff. Use this
                     field to provide additional context such as access
                     instructions, preferred entrance, or any other relevant
@@ -21047,7 +21047,7 @@ paths:
                   type: object
                   nullable: true
                   description: |-
-                    Is on the object when Transport Details capability is requested.
+                    Can be used only when Transport Details capability is used.
                     Carrier connection associated with the booking.
                     Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
                     Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
