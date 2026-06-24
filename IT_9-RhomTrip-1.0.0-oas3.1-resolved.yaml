@@ -2945,42 +2945,6 @@ paths:
                         - latitude
                         - longitude
                         - country
-                    localPickupDateTimeStart:
-                      type: string
-                      format: date-time
-                      example: "2026-09-20T08:00:00+02:00"
-                      description:
-                        Is on the object when Pickups capability is requested.
-                        Start of the pickup time window in the local time zone of the
-                        pickup location. Indicates the earliest time the
-                        customer can be collected.
-                    localPickupDateTimeEnd:
-                      type: string
-                      format: date-time
-                      example: "2026-09-20T09:00:00+02:00"
-                      description:
-                        Is on the object when Pickups capability is requested.
-                        End of the pickup time window in the local time zone of the pickup
-                        location. Indicates the latest time the customer can be
-                        collected.
-                    localDropoffDateTimeStart:
-                      type: string
-                      format: date-time
-                      example: "2026-09-20T10:00:00+02:00"
-                      description:
-                        Is on the object when Dropoffs capability is requested.
-                        Start of the dropoff time window in the local time zone of the
-                        dropoff location. Indicates the earliest time the
-                        customer can be collected.
-                    localDropoffDateTimeEnd:
-                      type: string
-                      format: date-time
-                      example: "2026-09-20T11:00:00+02:00"
-                      description:
-                        Is on the object when Dropoffs capability is requested.
-                        End of the dropoff time window in the local time zone of the
-                        dropoff location. Indicates the latest time the customer
-                        can be collected.
                   required:
                     - id
                     - localDateTimeStart
@@ -3022,8 +2986,6 @@ paths:
                         region: null
                         state: null
                         country: ES
-                      localPickupDateTimeStart: "2026-05-05T00:00:00.000+02:00"
-                      localPickupDateTimeEnd: "2026-05-05T00:49:48+02:00"
                       dropoffAvailable: false
                       dropoffRequired: true
                       dropoffLocation:
@@ -3039,8 +3001,6 @@ paths:
                         region: null
                         state: null
                         country: ES
-                      localDropoffDateTimeStart: "2026-05-05T00:24:49+02:00"
-                      localDropoffDateTimeEnd: "2026-05-05T00:35:01+02:00"
                     - id: 49a38bd3-3ca7-44f2-bac3-6dff2675d638
                       localDateTimeStart: "2026-05-05T00:15:00.000+02:00"
                       localDateTimeEnd: "2026-05-05T00:39:49+02:00"
@@ -3067,8 +3027,6 @@ paths:
                         region: null
                         state: null
                         country: ES
-                      localPickupDateTimeStart: "2026-05-05T00:15:00.000+02:00"
-                      localPickupDateTimeEnd: "2026-05-05T01:04:48+02:00"
                       dropoffAvailable: false
                       dropoffRequired: true
                       dropoffLocation:
@@ -3084,8 +3042,6 @@ paths:
                         region: null
                         state: null
                         country: ES
-                      localDropoffDateTimeStart: "2026-05-05T00:39:49+02:00"
-                      localDropoffDateTimeEnd: "2026-05-05T00:50:01+02:00"
                 START_TIMES:
                   value:
                     - id: 263b78e1-f22d-475e-aab4-55df76eb5581
@@ -3114,8 +3070,6 @@ paths:
                         region: null
                         state: null
                         country: ES
-                      localPickupDateTimeStart: "2026-05-05T00:00:00.000+02:00"
-                      localPickupDateTimeEnd: "2026-05-05T00:49:48+02:00"
                       dropoffAvailable: false
                       dropoffRequired: true
                       dropoffLocation:
@@ -3131,8 +3085,6 @@ paths:
                         region: null
                         state: null
                         country: ES
-                      localDropoffDateTimeStart: "2026-05-05T00:24:49+02:00"
-                      localDropoffDateTimeEnd: "2026-05-05T00:35:01+02:00"
                     - id: 49a38bd3-3ca7-44f2-bac3-6dff2675d638
                       localDateTimeStart: "2026-05-05T00:15:00.000+02:00"
                       localDateTimeEnd: "2026-05-05T00:39:49+02:00"
@@ -3159,8 +3111,6 @@ paths:
                         region: null
                         state: null
                         country: ES
-                      localPickupDateTimeStart: "2026-05-05T00:15:00.000+02:00"
-                      localPickupDateTimeEnd: "2026-05-05T01:04:48+02:00"
                       dropoffAvailable: false
                       dropoffRequired: true
                       dropoffLocation:
@@ -3176,8 +3126,6 @@ paths:
                         region: null
                         state: null
                         country: ES
-                      localDropoffDateTimeStart: "2026-05-05T00:39:49+02:00"
-                      localDropoffDateTimeEnd: "2026-05-05T00:50:01+02:00"
         "400":
           description: The server could not understand the request due to invalid syntax.
           content:
