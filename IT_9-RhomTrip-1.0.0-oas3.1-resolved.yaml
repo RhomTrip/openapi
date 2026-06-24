@@ -5894,15 +5894,16 @@ paths:
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
-                  transportConnection:
+                  transportDetails:
                     type: object
                     nullable: true
                     description: |-
+                      Is on the object when Transport Details capability is requested.
                       Carrier connection associated with the booking.
                       Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
                       Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
                     properties:
-                      value:
+                      identifier:
                         type: string
                         description: |-
                           Carrier identifier. Format depends on the `product.serviceType`:
@@ -6375,8 +6376,8 @@ paths:
                 localPickupDateTimeEnd: "2026-05-04T22:49:48.000Z"
 
                 dropoffNotes: null
-                transportConnection:
-                  value: AA1234
+                transportDetails:
+                  identifier: AA1234
                   utcScheduledAt: "2026-08-15T14:30:00.000Z"
 
                 dropoffLocation:
@@ -6723,14 +6724,15 @@ paths:
                     instructions, preferred entrance, or any other relevant
                     delivery details.
                   example: "Ring the doorbell at the main entrance. Reference booking #12345."
-                transportConnection:
+                transportDetails:
                   type: object
                   description: |-
+                    Is on the object when Transport Details capability is requested.
                     Carrier connection associated with the booking.
                     Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
                     Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
                   properties:
-                    value:
+                    identifier:
                       type: string
                       description: |-
                         Carrier identifier. Format depends on the `product.serviceType`:
@@ -6769,8 +6771,8 @@ paths:
                 region: null
                 state: null
                 country: ES
-              transportConnection:
-                value: AA1234
+              transportDetails:
+                identifier: AA1234
                 utcScheduledAt: "2026-08-15T14:30:00.000Z"
     get:
       summary: Get Bookings
@@ -9089,15 +9091,16 @@ paths:
                         Optional notes or special instructions for the dropoff provided at
                         the time of booking.
                       example: "Ring the doorbell at the main entrance. Reference booking #12345."
-                    transportConnection:
+                    transportDetails:
                       type: object
                       nullable: true
                       description: |-
+                        Is on the object when Transport Details capability is requested.
                         Carrier connection associated with the booking.
                         Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
                         Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
                       properties:
-                        value:
+                        identifier:
                           type: string
                           description: |-
                             Carrier identifier. Format depends on the `product.serviceType`:
@@ -9592,8 +9595,8 @@ paths:
                     localPickupDateTimeEnd: "2026-05-04T22:49:48.000Z"
 
                     dropoffNotes: null
-                    transportConnection:
-                      value: AA1234
+                    transportDetails:
+                      identifier: AA1234
                       utcScheduledAt: "2026-08-15T14:30:00.000Z"
 
                     dropoffLocation:
@@ -11901,15 +11904,16 @@ paths:
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
-                  transportConnection:
+                  transportDetails:
                     type: object
                     nullable: true
                     description: |-
+                      Is on the object when Transport Details capability is requested.
                       Carrier connection associated with the booking.
                       Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
                       Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
                     properties:
-                      value:
+                      identifier:
                         type: string
                         description: |-
                           Carrier identifier. Format depends on the `product.serviceType`:
@@ -12402,8 +12406,8 @@ paths:
                 localPickupDateTimeEnd: "2026-05-04T22:49:48.000Z"
 
                 dropoffNotes: null
-                transportConnection:
-                  value: AA1234
+                transportDetails:
+                  identifier: AA1234
                   utcScheduledAt: "2026-08-15T14:30:00.000Z"
 
                 dropoffLocation:
@@ -14816,15 +14820,16 @@ paths:
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
-                  transportConnection:
+                  transportDetails:
                     type: object
                     nullable: true
                     description: |-
+                      Is on the object when Transport Details capability is requested.
                       Carrier connection associated with the booking.
                       Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
                       Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
                     properties:
-                      value:
+                      identifier:
                         type: string
                         description: |-
                           Carrier identifier. Format depends on the `product.serviceType`:
@@ -15267,8 +15272,8 @@ paths:
                 localPickupDateTimeStart: "2026-09-20T08:00:00+02:00"
                 localPickupDateTimeEnd: "2026-09-20T09:00:00+02:00"
                 dropoffNotes: "Main entrance on Carrer de Mallorca. Reference booking #BCN7891."
-                transportConnection:
-                  value: AA1234
+                transportDetails:
+                  identifier: AA1234
                   utcScheduledAt: "2026-08-15T14:30:00.000Z"
                 dropoffLocation:
                   name: Hotel Alexandra Barcelona
@@ -17635,15 +17640,16 @@ paths:
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
-                  transportConnection:
+                  transportDetails:
                     type: object
                     nullable: true
                     description: |-
+                      Is on the object when Transport Details capability is requested.
                       Carrier connection associated with the booking.
                       Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
                       Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
                     properties:
-                      value:
+                      identifier:
                         type: string
                         description: |-
                           Carrier identifier. Format depends on the `product.serviceType`:
@@ -18136,8 +18142,8 @@ paths:
                 localPickupDateTimeEnd: "2026-05-04T22:49:48.000Z"
 
                 dropoffNotes: null
-                transportConnection:
-                  value: AA1234
+                transportDetails:
+                  identifier: AA1234
                   utcScheduledAt: "2026-08-15T14:30:00.000Z"
 
                 dropoffLocation:
@@ -20469,15 +20475,16 @@ paths:
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
-                  transportConnection:
+                  transportDetails:
                     type: object
                     nullable: true
                     description: |-
+                      Is on the object when Transport Details capability is requested.
                       Carrier connection associated with the booking.
                       Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
                       Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
                     properties:
-                      value:
+                      identifier:
                         type: string
                         description: |-
                           Carrier identifier. Format depends on the `product.serviceType`:
@@ -20970,8 +20977,8 @@ paths:
                 localPickupDateTimeEnd: "2026-05-04T22:49:48.000Z"
 
                 dropoffNotes: null
-                transportConnection:
-                  value: AA1234
+                transportDetails:
+                  identifier: AA1234
                   utcScheduledAt: "2026-08-15T14:30:00.000Z"
 
                 dropoffLocation:
@@ -21364,15 +21371,16 @@ paths:
                     instructions, preferred entrance, or any other relevant
                     delivery details.
                   example: "Ring the doorbell at the main entrance. Reference booking #12345."
-                transportConnection:
+                transportDetails:
                   type: object
                   nullable: true
                   description: |-
+                    Is on the object when Transport Details capability is requested.
                     Carrier connection associated with the booking.
                     Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
                     Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
                   properties:
-                    value:
+                    identifier:
                       type: string
                       description: |-
                         Carrier identifier. Format depends on the `product.serviceType`:
@@ -21406,8 +21414,8 @@ paths:
                 region: null
                 state: null
                 country: ES
-              transportConnection:
-                value: AA1234
+              transportDetails:
+                identifier: AA1234
                 utcScheduledAt: "2026-08-15T14:30:00.000Z"
       description:
         "Updates a booking before and after it has been confirmed as long
@@ -23667,15 +23675,16 @@ paths:
                       Optional notes or special instructions for the dropoff provided at
                       the time of booking.
                     example: "Ring the doorbell at the main entrance. Reference booking #12345."
-                  transportConnection:
+                  transportDetails:
                     type: object
                     nullable: true
                     description: |-
+                      Is on the object when Transport Details capability is requested.
                       Carrier connection associated with the booking.
                       Required when `product.serviceType` is `FLIGHT`, `RAIL`, or `CRUISE`.
                       Optional for `JOURNEY`, `EVENTS`, `ATTRACTIONS`, and `TOURS`.
                     properties:
-                      value:
+                      identifier:
                         type: string
                         description: |-
                           Carrier identifier. Format depends on the `product.serviceType`:
@@ -24148,8 +24157,8 @@ paths:
                 localPickupDateTimeEnd: "2026-05-04T22:49:48.000Z"
 
                 dropoffNotes: null
-                transportConnection:
-                  value: AA1234
+                transportDetails:
+                  identifier: AA1234
                   utcScheduledAt: "2026-08-15T14:30:00.000Z"
 
                 dropoffLocation:
