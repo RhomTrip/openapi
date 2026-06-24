@@ -872,6 +872,7 @@ paths:
                             type: object
                             nullable: true
                             description: >-
+                              Is on the object when Pickups or Pickups capability is requested.
                               Defines the geographic polygon that validates both pickupLocation and
                               dropoffLocation. If present, both pickup and dropoff coordinates must
                               fall within the defined boundary. null if no area restriction applies.
@@ -919,16 +920,18 @@ paths:
                               - coordinates
                           pickupAvailable:
                             type: boolean
-                            description: Whether pickup service is available for this option.
+                            description: Is on the object when Pickups capability is requested. Whether pickup service is available for this option.
                           pickupRequired:
                             type: boolean
                             description:
+                              Is on the object when Pickups capability is requested.
                               Whether the customer must provide a pickup location to complete the
                               booking.
                           pickupLocation:
                             type: object
                             nullable: true
                             description:
+                              Is on the object when Pickups capability is requested.
                               The departure point where the customer will be picked up. Null when
                               the customer must provide their own pickup
                               address.
@@ -996,16 +999,18 @@ paths:
                               - country
                           dropoffAvailable:
                             type: boolean
-                            description: Whether dropoff service is available for this option.
+                            description: Is on the object when Dropoffs capability is requested. Whether dropoff service is available for this option.
                           dropoffRequired:
                             type: boolean
                             description:
+                              Is on the object when Dropoffs capability is requested.
                               Whether the customer must provide a dropoff location to complete
                               the booking.
                           dropoffLocation:
                             type: object
                             nullable: true
                             description:
+                              Is on the object when Dropoffs capability is requested.
                               The destination point where the customer will be dropped off. Null
                               when the customer must provide their own dropoff
                               address.
@@ -1083,13 +1088,6 @@ paths:
                           - requiredContactFields
                           - restrictions
                           - units
-                          - serviceArea
-                          - pickupAvailable
-                          - pickupRequired
-                          - pickupLocation
-                          - dropoffAvailable
-                          - dropoffRequired
-                          - dropoffLocation
                   required:
                     - id
                     - internalName
@@ -1634,6 +1632,7 @@ paths:
                           type: object
                           nullable: true
                           description: >-
+                            Is on the object when Pickups or Pickups capability is requested.
                             Defines the geographic polygon that validates both pickupLocation and
                             dropoffLocation. If present, both pickup and dropoff coordinates must
                             fall within the defined boundary. null if no area restriction applies.
@@ -1681,16 +1680,18 @@ paths:
                             - coordinates
                         pickupAvailable:
                           type: boolean
-                          description: Whether pickup service is available for this option.
+                          description: Is on the object when Pickups capability is requested. Whether pickup service is available for this option.
                         pickupRequired:
                           type: boolean
                           description:
+                            Is on the object when Pickups capability is requested.
                             Whether the customer must provide a pickup location to complete the
                             booking.
                         pickupLocation:
                           type: object
                           nullable: true
                           description:
+                            Is on the object when Pickups capability is requested.
                             The departure point where the customer will be picked up. Null when
                             the customer must provide their own pickup address.
                           properties:
@@ -1757,16 +1758,18 @@ paths:
                             - country
                         dropoffAvailable:
                           type: boolean
-                          description: Whether dropoff service is available for this option.
+                          description: Is on the object when Dropoffs capability is requested. Whether dropoff service is available for this option.
                         dropoffRequired:
                           type: boolean
                           description:
+                            Is on the object when Dropoffs capability is requested.
                             Whether the customer must provide a dropoff location to complete
                             the booking.
                         dropoffLocation:
                           type: object
                           nullable: true
                           description:
+                            Is on the object when Dropoffs capability is requested.
                             The destination point where the customer will be dropped off. Null
                             when the customer must provide their own dropoff
                             address.
@@ -1844,13 +1847,6 @@ paths:
                         - requiredContactFields
                         - restrictions
                         - units
-                        - serviceArea
-                        - pickupAvailable
-                        - pickupRequired
-                        - pickupLocation
-                        - dropoffAvailable
-                        - dropoffRequired
-                        - dropoffLocation
                 required:
                   - id
                   - internalName
@@ -2214,17 +2210,20 @@ paths:
                     pickupAvailable:
                       type: boolean
                       description:
+                        Is on the object when Pickups capability is requested.
                         Indicates whether a pickup location is available for the selected
                         option.
                     pickupRequired:
                       type: boolean
                       description:
+                        Is on the object when Pickups capability is requested.
                         Indicates whether the reseller is required to provide a pickup
                         location to complete the booking.
                     pickupLocation:
                       type: object
                       nullable: true
                       description:
+                        Is on the object when Pickups capability is requested.
                         Represents the pickup location available for this option, or the
                         location provided by the reseller when `pickupRequired`
                         is `true`.
@@ -2288,17 +2287,20 @@ paths:
                     dropoffAvailable:
                       type: boolean
                       description:
+                        Is on the object when Dropoffs capability is requested.
                         Indicates whether a dropoff location is available for the selected
                         option.
                     dropoffRequired:
                       type: boolean
                       description:
+                        Is on the object when Dropoffs capability is requested.
                         Indicates whether the reseller is required to provide a dropoff
                         location to complete the booking.
                     dropoffLocation:
                       type: object
                       nullable: true
                       description:
+                        Is on the object when Dropoffs capability is requested.
                         Represents the dropoff location available for this option, or the
                         location provided by the reseller when `dropoffRequired`
                         is `true`. address.
@@ -2366,12 +2368,6 @@ paths:
                     - vacancies
                     - capacity
                     - openingHours
-                    - pickupAvailable
-                    - pickupRequired
-                    - pickupLocation
-                    - dropoffAvailable
-                    - dropoffRequired
-                    - dropoffLocation
               examples:
                 START_TIMES:
                   value:
@@ -2616,6 +2612,7 @@ paths:
                 pickupLocation:
                   type: object
                   description:
+                    Is on the object when Pickups capability is requested.
                     "Required when `option[x].pickupRequired` is `true`. The departure
                     point where the reseller will be picked up."
                   properties:
@@ -2683,6 +2680,7 @@ paths:
                 dropoffLocation:
                   type: object
                   description:
+                    Is on the object when Dropoffs capability is requested.
                     "Required when `option[x].dropoffRequired` is `true`. The
                     destination point where the reseller will be dropped off."
                   properties:
@@ -2955,17 +2953,20 @@ paths:
                     pickupAvailable:
                       type: boolean
                       description:
+                        Is on the object when Pickups capability is requested.
                         Indicates whether a pickup location is available for the selected
                         option.
                     pickupRequired:
                       type: boolean
                       description:
+                        Is on the object when Pickups capability is requested.
                         Indicates whether the reseller is required to provide a pickup
                         location to complete the booking.
                     pickupLocation:
                       type: object
                       nullable: true
                       description:
+                        Is on the object when Pickups capability is requested.
                         Represents the pickup location available for this option, or the
                         location provided by the reseller when `pickupRequired`
                         is `true`.
@@ -3029,17 +3030,20 @@ paths:
                     dropoffAvailable:
                       type: boolean
                       description:
+                        Is on the object when Dropoffs capability is requested.
                         Indicates whether a dropoff location is available for the selected
                         option.
                     dropoffRequired:
                       type: boolean
                       description:
+                        Is on the object when Dropoffs capability is requested.
                         Indicates whether the reseller is required to provide a dropoff
                         location to complete the booking.
                     dropoffLocation:
                       type: object
                       nullable: true
                       description:
+                        Is on the object when Dropoffs capability is requested.
                         Represents the dropoff location available for this option, or the
                         location provided by the reseller when `dropoffRequired`
                         is `true`.
@@ -3144,12 +3148,6 @@ paths:
                     - maxUnits
                     - utcCutoffAt
                     - openingHours
-                    - pickupAvailable
-                    - pickupRequired
-                    - pickupLocation
-                    - dropoffAvailable
-                    - dropoffRequired
-                    - dropoffLocation
               examples:
                 OPENING_HOURS:
                   value:
@@ -3445,6 +3443,7 @@ paths:
                 pickupLocation:
                   type: object
                   description:
+                    Is on the object when Pickups capability is requested.
                     "Required when `option[x].pickupRequired` is `true`. The departure
                     point where the reseller will be picked up."
                   properties:
@@ -3512,6 +3511,7 @@ paths:
                 dropoffLocation:
                   type: object
                   description:
+                    Is on the object when Dropoffs capability is requested.
                     "Required when `option[x].dropoffRequired` is `true`. The
                     destination point where the reseller will be dropped off."
                   properties:
@@ -4221,6 +4221,7 @@ paths:
                               type: object
                               nullable: true
                               description: >-
+                                Is on the object when Pickups or Pickups capability is requested.
                                 Defines the geographic polygon that validates both pickupLocation and
                                 dropoffLocation. If present, both pickup and dropoff coordinates must
                                 fall within the defined boundary. null if no area restriction applies.
@@ -4268,16 +4269,18 @@ paths:
                                 - coordinates
                             pickupAvailable:
                               type: boolean
-                              description: Indicates whether a pickup service is available for this option.
+                              description: Is on the object when Pickups capability is requested. Indicates whether a pickup service is available for this option.
                             pickupRequired:
                               type: boolean
                               description:
+                                Is on the object when Pickups capability is requested.
                                 Indicates whether the reseller is required to provide a pickup
                                 address for this option.
                             pickupLocation:
                               type: object
                               nullable: true
                               description:
+                                Is on the object when Pickups capability is requested.
                                 Represents the pickup location available for this option, or the
                                 location provided by the reseller when
                                 `pickupRequired` is `true`.
@@ -4340,16 +4343,18 @@ paths:
                                 - country
                             dropoffAvailable:
                               type: boolean
-                              description: Indicates whether a dropoff service is available for this option.
+                              description: Is on the object when Dropoffs capability is requested. Indicates whether a dropoff service is available for this option.
                             dropoffRequired:
                               type: boolean
                               description:
+                                Is on the object when Dropoffs capability is requested.
                                 Indicates whether the reseller is required to provide a dropoff
                                 address for this option.
                             dropoffLocation:
                               type: object
                               nullable: true
                               description:
+                                Is on the object when Dropoffs capability is requested.
                                 Represents the dropoff location available for this option, or the
                                 location provided by the reseller when
                                 `dropoffRequired` is `true`.
@@ -4711,6 +4716,7 @@ paths:
                         type: object
                         nullable: true
                         description: >-
+                          Is on the object when Pickups or Pickups capability is requested.
                           Defines the geographic polygon that validates both pickupLocation and
                           dropoffLocation. If present, both pickup and dropoff coordinates must
                           fall within the defined boundary. null if no area restriction applies.
@@ -4758,16 +4764,18 @@ paths:
                           - coordinates
                       pickupAvailable:
                         type: boolean
-                        description: Indicates whether a pickup service is available for this option.
+                        description: Is on the object when Pickups capability is requested. Indicates whether a pickup service is available for this option.
                       pickupRequired:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether the reseller is required to provide a pickup
                           address for this option.
                       pickupLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Pickups capability is requested.
                           Represents the pickup location available for this option, or the
                           location provided by the reseller when
                           `pickupRequired` is `true`.
@@ -4830,16 +4838,18 @@ paths:
                           - country
                       dropoffAvailable:
                         type: boolean
-                        description: Indicates whether a dropoff service is available for this option.
+                        description: Is on the object when Dropoffs capability is requested. Indicates whether a dropoff service is available for this option.
                       dropoffRequired:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether the reseller is required to provide a dropoff
                           address for this option.
                       dropoffLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Represents the dropoff location available for this option, or the
                           location provided by the reseller when
                           `dropoffRequired` is `true`.
@@ -4961,9 +4971,6 @@ paths:
                       - openingHours
                       - available
                       - status
-                      - serviceArea
-                      - pickupAvailable
-                      - pickupRequired
                     properties:
                       id:
                         type: string
@@ -5054,17 +5061,20 @@ paths:
                       pickupAvailable:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether a pickup service is available for this
                           availability slot.
                       pickupRequired:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether the reseller is required to provide a pickup
                           address for this slot.
                       pickupLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Pickups capability is requested.
                           Represents the pickup location available for this slot, or the
                           location provided by the reseller when
                           `pickupRequired` is `true`.
@@ -5128,17 +5138,20 @@ paths:
                       dropoffAvailable:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether a dropoff service is available for this
                           availability slot.
                       dropoffRequired:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether the reseller is required to provide a dropoff
                           address for this slot.
                       dropoffLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Represents the dropoff location available for this slot, or the
                           location provided by the reseller when
                           `dropoffRequired` is `true`.
@@ -5794,6 +5807,7 @@ paths:
                     type: object
                     nullable: true
                     description:
+                      Is on the object when Pickups capability is requested.
                       Represents the pickup location for this booking, or the location
                       provided by the reseller when `pickupRequired` is `true`.
                     properties:
@@ -5903,6 +5917,7 @@ paths:
                     type: object
                     nullable: true
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Represents the dropoff location for this booking, or the location
                       provided by the reseller when `dropoffRequired` is `true`.
                     properties:
@@ -6550,6 +6565,7 @@ paths:
                 pickupLocation:
                   type: object
                   description:
+                    Is on the object when Pickups capability is requested.
                     "The pickup location for this booking. Must be provided when
                     `option[x].pickupRequired` is `true`. Specifies where the
                     customer will be collected to begin the service."
@@ -6627,6 +6643,7 @@ paths:
                 dropoffLocation:
                   type: object
                   description:
+                    Is on the object when Dropoffs capability is requested.
                     "The dropoff location for this booking. Must be provided when
                     `option[x].dropoffRequired` is `true`. Specifies the
                     destination where the customer will be dropped off at the
@@ -7392,6 +7409,7 @@ paths:
                                 type: object
                                 nullable: true
                                 description: >-
+                                  Is on the object when Pickups or Pickups capability is requested.
                                   Defines the geographic polygon that validates both pickupLocation and
                                   dropoffLocation. If present, both pickup and dropoff coordinates must
                                   fall within the defined boundary. null if no area restriction applies.
@@ -7439,16 +7457,18 @@ paths:
                                   - coordinates
                               pickupAvailable:
                                 type: boolean
-                                description: Indicates whether a pickup service is available for this option.
+                                description: Is on the object when Pickups capability is requested. Indicates whether a pickup service is available for this option.
                               pickupRequired:
                                 type: boolean
                                 description:
+                                  Is on the object when Pickups capability is requested.
                                   Indicates whether the reseller is required to provide a pickup
                                   address for this option.
                               pickupLocation:
                                 type: object
                                 nullable: true
                                 description:
+                                  Is on the object when Pickups capability is requested.
                                   Represents the pickup location available for this option, or the
                                   location provided by the reseller when
                                   `pickupRequired` is `true`.
@@ -7511,16 +7531,18 @@ paths:
                                   - country
                               dropoffAvailable:
                                 type: boolean
-                                description: Indicates whether a dropoff service is available for this option.
+                                description: Is on the object when Dropoffs capability is requested. Indicates whether a dropoff service is available for this option.
                               dropoffRequired:
                                 type: boolean
                                 description:
+                                  Is on the object when Dropoffs capability is requested.
                                   Indicates whether the reseller is required to provide a dropoff
                                   address for this option.
                               dropoffLocation:
                                 type: object
                                 nullable: true
                                 description:
+                                  Is on the object when Dropoffs capability is requested.
                                   Represents the dropoff location available for this option, or the
                                   location provided by the reseller when
                                   `dropoffRequired` is `true`.
@@ -7883,6 +7905,7 @@ paths:
                           type: object
                           nullable: true
                           description: >-
+                            Is on the object when Pickups or Pickups capability is requested.
                             Defines the geographic polygon that validates both pickupLocation and
                             dropoffLocation. If present, both pickup and dropoff coordinates must
                             fall within the defined boundary. null if no area restriction applies.
@@ -7930,16 +7953,18 @@ paths:
                             - coordinates
                         pickupAvailable:
                           type: boolean
-                          description: Indicates whether a pickup service is available for this option.
+                          description: Is on the object when Pickups capability is requested. Indicates whether a pickup service is available for this option.
                         pickupRequired:
                           type: boolean
                           description:
+                            Is on the object when Pickups capability is requested.
                             Indicates whether the reseller is required to provide a pickup
                             address for this option.
                         pickupLocation:
                           type: object
                           nullable: true
                           description:
+                            Is on the object when Pickups capability is requested.
                             Represents the pickup location available for this option, or the
                             location provided by the reseller when
                             `pickupRequired` is `true`.
@@ -8002,16 +8027,18 @@ paths:
                             - country
                         dropoffAvailable:
                           type: boolean
-                          description: Indicates whether a dropoff service is available for this option.
+                          description: Is on the object when Dropoffs capability is requested. Indicates whether a dropoff service is available for this option.
                         dropoffRequired:
                           type: boolean
                           description:
+                            Is on the object when Dropoffs capability is requested.
                             Indicates whether the reseller is required to provide a dropoff
                             address for this option.
                         dropoffLocation:
                           type: object
                           nullable: true
                           description:
+                            Is on the object when Dropoffs capability is requested.
                             Represents the dropoff location available for this option, or the
                             location provided by the reseller when
                             `dropoffRequired` is `true`.
@@ -8134,9 +8161,6 @@ paths:
                         - openingHours
                         - available
                         - status
-                        - serviceArea
-                        - pickupAvailable
-                        - pickupRequired
                       properties:
                         id:
                           type: string
@@ -8227,17 +8251,20 @@ paths:
                         pickupAvailable:
                           type: boolean
                           description:
+                            Is on the object when Pickups capability is requested.
                             Indicates whether a pickup service is available for this
                             availability slot.
                         pickupRequired:
                           type: boolean
                           description:
+                            Is on the object when Pickups capability is requested.
                             Indicates whether the reseller is required to provide a pickup
                             address for this slot.
                         pickupLocation:
                           type: object
                           nullable: true
                           description:
+                            Is on the object when Pickups capability is requested.
                             Represents the pickup location available for this slot, or the
                             location provided by the reseller when
                             `pickupRequired` is `true`.
@@ -8301,17 +8328,20 @@ paths:
                         dropoffAvailable:
                           type: boolean
                           description:
+                            Is on the object when Dropoffs capability is requested.
                             Indicates whether a dropoff service is available for this
                             availability slot.
                         dropoffRequired:
                           type: boolean
                           description:
+                            Is on the object when Dropoffs capability is requested.
                             Indicates whether the reseller is required to provide a dropoff
                             address for this slot.
                         dropoffLocation:
                           type: object
                           nullable: true
                           description:
+                            Is on the object when Dropoffs capability is requested.
                             Represents the dropoff location available for this slot, or the
                             location provided by the reseller when
                             `dropoffRequired` is `true`.
@@ -8967,6 +8997,7 @@ paths:
                       type: object
                       nullable: true
                       description:
+                        Is on the object when Pickups capability is requested.
                         Represents the pickup location for this booking, or the location
                         provided by the reseller when `pickupRequired` is
                         `true`.
@@ -9077,6 +9108,7 @@ paths:
                       type: object
                       nullable: true
                       description:
+                        Is on the object when Dropoffs capability is requested.
                         Represents the dropoff location for this booking, or the location
                         provided by the reseller when `dropoffRequired` is
                         `true`.
@@ -10190,6 +10222,7 @@ paths:
                               type: object
                               nullable: true
                               description: >-
+                                Is on the object when Pickups or Pickups capability is requested.
                                 Defines the geographic polygon that validates both pickupLocation and
                                 dropoffLocation. If present, both pickup and dropoff coordinates must
                                 fall within the defined boundary. null if no area restriction applies.
@@ -10237,16 +10270,18 @@ paths:
                                 - coordinates
                             pickupAvailable:
                               type: boolean
-                              description: Indicates whether a pickup service is available for this option.
+                              description: Is on the object when Pickups capability is requested. Indicates whether a pickup service is available for this option.
                             pickupRequired:
                               type: boolean
                               description:
+                                Is on the object when Pickups capability is requested.
                                 Indicates whether the reseller is required to provide a pickup
                                 address for this option.
                             pickupLocation:
                               type: object
                               nullable: true
                               description:
+                                Is on the object when Pickups capability is requested.
                                 Represents the pickup location available for this option, or the
                                 location provided by the reseller when
                                 `pickupRequired` is `true`.
@@ -10309,16 +10344,18 @@ paths:
                                 - country
                             dropoffAvailable:
                               type: boolean
-                              description: Indicates whether a dropoff service is available for this option.
+                              description: Is on the object when Dropoffs capability is requested. Indicates whether a dropoff service is available for this option.
                             dropoffRequired:
                               type: boolean
                               description:
+                                Is on the object when Dropoffs capability is requested.
                                 Indicates whether the reseller is required to provide a dropoff
                                 address for this option.
                             dropoffLocation:
                               type: object
                               nullable: true
                               description:
+                                Is on the object when Dropoffs capability is requested.
                                 Represents the dropoff location available for this option, or the
                                 location provided by the reseller when
                                 `dropoffRequired` is `true`.
@@ -10680,6 +10717,7 @@ paths:
                         type: object
                         nullable: true
                         description: >-
+                          Is on the object when Pickups or Pickups capability is requested.
                           Defines the geographic polygon that validates both pickupLocation and
                           dropoffLocation. If present, both pickup and dropoff coordinates must
                           fall within the defined boundary. null if no area restriction applies.
@@ -10727,16 +10765,18 @@ paths:
                           - coordinates
                       pickupAvailable:
                         type: boolean
-                        description: Indicates whether a pickup service is available for this option.
+                        description: Is on the object when Pickups capability is requested. Indicates whether a pickup service is available for this option.
                       pickupRequired:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether the reseller is required to provide a pickup
                           address for this option.
                       pickupLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Pickups capability is requested.
                           Represents the pickup location available for this option, or the
                           location provided by the reseller when
                           `pickupRequired` is `true`.
@@ -10799,16 +10839,18 @@ paths:
                           - country
                       dropoffAvailable:
                         type: boolean
-                        description: Indicates whether a dropoff service is available for this option.
+                        description: Is on the object when Dropoffs capability is requested. Indicates whether a dropoff service is available for this option.
                       dropoffRequired:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether the reseller is required to provide a dropoff
                           address for this option.
                       dropoffLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Represents the dropoff location available for this option, or the
                           location provided by the reseller when
                           `dropoffRequired` is `true`.
@@ -10930,9 +10972,6 @@ paths:
                       - openingHours
                       - available
                       - status
-                      - serviceArea
-                      - pickupAvailable
-                      - pickupRequired
                     properties:
                       id:
                         type: string
@@ -11023,17 +11062,20 @@ paths:
                       pickupAvailable:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether a pickup service is available for this
                           availability slot.
                       pickupRequired:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether the reseller is required to provide a pickup
                           address for this slot.
                       pickupLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Pickups capability is requested.
                           Represents the pickup location available for this slot, or the
                           location provided by the reseller when
                           `pickupRequired` is `true`.
@@ -11097,17 +11139,20 @@ paths:
                       dropoffAvailable:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether a dropoff service is available for this
                           availability slot.
                       dropoffRequired:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether the reseller is required to provide a dropoff
                           address for this slot.
                       dropoffLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Represents the dropoff location available for this slot, or the
                           location provided by the reseller when
                           `dropoffRequired` is `true`.
@@ -11763,6 +11808,7 @@ paths:
                     type: object
                     nullable: true
                     description:
+                      Is on the object when Pickups capability is requested.
                       Represents the pickup location for this booking, or the location
                       provided by the reseller when `pickupRequired` is `true`.
                     properties:
@@ -11872,6 +11918,7 @@ paths:
                     type: object
                     nullable: true
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Represents the dropoff location for this booking, or the location
                       provided by the reseller when `dropoffRequired` is `true`.
                     properties:
@@ -13088,6 +13135,7 @@ paths:
                               type: object
                               nullable: true
                               description: >-
+                                Is on the object when Pickups or Pickups capability is requested.
                                 Defines the geographic polygon that validates both pickupLocation and
                                 dropoffLocation. If present, both pickup and dropoff coordinates must
                                 fall within the defined boundary. null if no area restriction applies.
@@ -13135,16 +13183,18 @@ paths:
                                 - coordinates
                             pickupAvailable:
                               type: boolean
-                              description: Indicates whether a pickup service is available for this option.
+                              description: Is on the object when Pickups capability is requested. Indicates whether a pickup service is available for this option.
                             pickupRequired:
                               type: boolean
                               description:
+                                Is on the object when Pickups capability is requested.
                                 Indicates whether the reseller is required to provide a pickup
                                 address for this option.
                             pickupLocation:
                               type: object
                               nullable: true
                               description:
+                                Is on the object when Pickups capability is requested.
                                 Represents the pickup location available for this option, or the
                                 location provided by the reseller when
                                 `pickupRequired` is `true`.
@@ -13207,16 +13257,18 @@ paths:
                                 - country
                             dropoffAvailable:
                               type: boolean
-                              description: Indicates whether a dropoff service is available for this option.
+                              description: Is on the object when Dropoffs capability is requested. Indicates whether a dropoff service is available for this option.
                             dropoffRequired:
                               type: boolean
                               description:
+                                Is on the object when Dropoffs capability is requested.
                                 Indicates whether the reseller is required to provide a dropoff
                                 address for this option.
                             dropoffLocation:
                               type: object
                               nullable: true
                               description:
+                                Is on the object when Dropoffs capability is requested.
                                 Represents the dropoff location available for this option, or the
                                 location provided by the reseller when
                                 `dropoffRequired` is `true`.
@@ -13578,6 +13630,7 @@ paths:
                         type: object
                         nullable: true
                         description: >-
+                          Is on the object when Pickups or Pickups capability is requested.
                           Defines the geographic polygon that validates both pickupLocation and
                           dropoffLocation. If present, both pickup and dropoff coordinates must
                           fall within the defined boundary. null if no area restriction applies.
@@ -13625,16 +13678,18 @@ paths:
                           - coordinates
                       pickupAvailable:
                         type: boolean
-                        description: Indicates whether a pickup service is available for this option.
+                        description: Is on the object when Pickups capability is requested. Indicates whether a pickup service is available for this option.
                       pickupRequired:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether the reseller is required to provide a pickup
                           address for this option.
                       pickupLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Pickups capability is requested.
                           Represents the pickup location available for this option, or the
                           location provided by the reseller when
                           `pickupRequired` is `true`.
@@ -13697,16 +13752,18 @@ paths:
                           - country
                       dropoffAvailable:
                         type: boolean
-                        description: Indicates whether a dropoff service is available for this option.
+                        description: Is on the object when Dropoffs capability is requested. Indicates whether a dropoff service is available for this option.
                       dropoffRequired:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether the reseller is required to provide a dropoff
                           address for this option.
                       dropoffLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Represents the dropoff location available for this option, or the
                           location provided by the reseller when
                           `dropoffRequired` is `true`.
@@ -13828,9 +13885,6 @@ paths:
                       - openingHours
                       - available
                       - status
-                      - serviceArea
-                      - pickupAvailable
-                      - pickupRequired
                     properties:
                       id:
                         type: string
@@ -13921,17 +13975,20 @@ paths:
                       pickupAvailable:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether a pickup service is available for this
                           availability slot.
                       pickupRequired:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether the reseller is required to provide a pickup
                           address for this slot.
                       pickupLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Pickups capability is requested.
                           Represents the pickup location available for this slot, or the
                           location provided by the reseller when
                           `pickupRequired` is `true`.
@@ -13995,17 +14052,20 @@ paths:
                       dropoffAvailable:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether a dropoff service is available for this
                           availability slot.
                       dropoffRequired:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether the reseller is required to provide a dropoff
                           address for this slot.
                       dropoffLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Represents the dropoff location available for this slot, or the
                           location provided by the reseller when
                           `dropoffRequired` is `true`.
@@ -14661,6 +14721,7 @@ paths:
                     type: object
                     nullable: true
                     description:
+                      Is on the object when Pickups capability is requested.
                       Represents the pickup location for this booking, or the location
                       provided by the reseller when `pickupRequired` is `true`.
                     properties:
@@ -14770,6 +14831,7 @@ paths:
                     type: object
                     nullable: true
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Represents the dropoff location for this booking, or the location
                       provided by the reseller when `dropoffRequired` is `true`.
                     properties:
@@ -15890,6 +15952,7 @@ paths:
                               type: object
                               nullable: true
                               description: >-
+                                Is on the object when Pickups or Pickups capability is requested.
                                 Defines the geographic polygon that validates both pickupLocation and
                                 dropoffLocation. If present, both pickup and dropoff coordinates must
                                 fall within the defined boundary. null if no area restriction applies.
@@ -15937,16 +16000,18 @@ paths:
                                 - coordinates
                             pickupAvailable:
                               type: boolean
-                              description: Indicates whether a pickup service is available for this option.
+                              description: Is on the object when Pickups capability is requested. Indicates whether a pickup service is available for this option.
                             pickupRequired:
                               type: boolean
                               description:
+                                Is on the object when Pickups capability is requested.
                                 Indicates whether the reseller is required to provide a pickup
                                 address for this option.
                             pickupLocation:
                               type: object
                               nullable: true
                               description:
+                                Is on the object when Pickups capability is requested.
                                 Represents the pickup location available for this option, or the
                                 location provided by the reseller when
                                 `pickupRequired` is `true`.
@@ -16009,16 +16074,18 @@ paths:
                                 - country
                             dropoffAvailable:
                               type: boolean
-                              description: Indicates whether a dropoff service is available for this option.
+                              description: Is on the object when Dropoffs capability is requested. Indicates whether a dropoff service is available for this option.
                             dropoffRequired:
                               type: boolean
                               description:
+                                Is on the object when Dropoffs capability is requested.
                                 Indicates whether the reseller is required to provide a dropoff
                                 address for this option.
                             dropoffLocation:
                               type: object
                               nullable: true
                               description:
+                                Is on the object when Dropoffs capability is requested.
                                 Represents the dropoff location available for this option, or the
                                 location provided by the reseller when
                                 `dropoffRequired` is `true`.
@@ -16380,6 +16447,7 @@ paths:
                         type: object
                         nullable: true
                         description: >-
+                          Is on the object when Pickups or Pickups capability is requested.
                           Defines the geographic polygon that validates both pickupLocation and
                           dropoffLocation. If present, both pickup and dropoff coordinates must
                           fall within the defined boundary. null if no area restriction applies.
@@ -16427,16 +16495,18 @@ paths:
                           - coordinates
                       pickupAvailable:
                         type: boolean
-                        description: Indicates whether a pickup service is available for this option.
+                        description: Is on the object when Pickups capability is requested. Indicates whether a pickup service is available for this option.
                       pickupRequired:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether the reseller is required to provide a pickup
                           address for this option.
                       pickupLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Pickups capability is requested.
                           Represents the pickup location available for this option, or the
                           location provided by the reseller when
                           `pickupRequired` is `true`.
@@ -16499,16 +16569,18 @@ paths:
                           - country
                       dropoffAvailable:
                         type: boolean
-                        description: Indicates whether a dropoff service is available for this option.
+                        description: Is on the object when Dropoffs capability is requested. Indicates whether a dropoff service is available for this option.
                       dropoffRequired:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether the reseller is required to provide a dropoff
                           address for this option.
                       dropoffLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Represents the dropoff location available for this option, or the
                           location provided by the reseller when
                           `dropoffRequired` is `true`.
@@ -16630,9 +16702,6 @@ paths:
                       - openingHours
                       - available
                       - status
-                      - serviceArea
-                      - pickupAvailable
-                      - pickupRequired
                     properties:
                       id:
                         type: string
@@ -16723,17 +16792,20 @@ paths:
                       pickupAvailable:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether a pickup service is available for this
                           availability slot.
                       pickupRequired:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether the reseller is required to provide a pickup
                           address for this slot.
                       pickupLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Pickups capability is requested.
                           Represents the pickup location available for this slot, or the
                           location provided by the reseller when
                           `pickupRequired` is `true`.
@@ -16797,17 +16869,20 @@ paths:
                       dropoffAvailable:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether a dropoff service is available for this
                           availability slot.
                       dropoffRequired:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether the reseller is required to provide a dropoff
                           address for this slot.
                       dropoffLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Represents the dropoff location available for this slot, or the
                           location provided by the reseller when
                           `dropoffRequired` is `true`.
@@ -17463,6 +17538,7 @@ paths:
                     type: object
                     nullable: true
                     description:
+                      Is on the object when Pickups capability is requested.
                       Represents the pickup location for this booking, or the location
                       provided by the reseller when `pickupRequired` is `true`.
                     properties:
@@ -17572,6 +17648,7 @@ paths:
                     type: object
                     nullable: true
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Represents the dropoff location for this booking, or the location
                       provided by the reseller when `dropoffRequired` is `true`.
                     properties:
@@ -18707,6 +18784,7 @@ paths:
                               type: object
                               nullable: true
                               description: >-
+                                Is on the object when Pickups or Pickups capability is requested.
                                 Defines the geographic polygon that validates both pickupLocation and
                                 dropoffLocation. If present, both pickup and dropoff coordinates must
                                 fall within the defined boundary. null if no area restriction applies.
@@ -18754,16 +18832,18 @@ paths:
                                 - coordinates
                             pickupAvailable:
                               type: boolean
-                              description: Indicates whether a pickup service is available for this option.
+                              description: Is on the object when Pickups capability is requested. Indicates whether a pickup service is available for this option.
                             pickupRequired:
                               type: boolean
                               description:
+                                Is on the object when Pickups capability is requested.
                                 Indicates whether the reseller is required to provide a pickup
                                 address for this option.
                             pickupLocation:
                               type: object
                               nullable: true
                               description:
+                                Is on the object when Pickups capability is requested.
                                 Represents the pickup location available for this option, or the
                                 location provided by the reseller when
                                 `pickupRequired` is `true`.
@@ -18826,16 +18906,18 @@ paths:
                                 - country
                             dropoffAvailable:
                               type: boolean
-                              description: Indicates whether a dropoff service is available for this option.
+                              description: Is on the object when Dropoffs capability is requested. Indicates whether a dropoff service is available for this option.
                             dropoffRequired:
                               type: boolean
                               description:
+                                Is on the object when Dropoffs capability is requested.
                                 Indicates whether the reseller is required to provide a dropoff
                                 address for this option.
                             dropoffLocation:
                               type: object
                               nullable: true
                               description:
+                                Is on the object when Dropoffs capability is requested.
                                 Represents the dropoff location available for this option, or the
                                 location provided by the reseller when
                                 `dropoffRequired` is `true`.
@@ -19197,6 +19279,7 @@ paths:
                         type: object
                         nullable: true
                         description: >-
+                          Is on the object when Pickups or Pickups capability is requested.
                           Defines the geographic polygon that validates both pickupLocation and
                           dropoffLocation. If present, both pickup and dropoff coordinates must
                           fall within the defined boundary. null if no area restriction applies.
@@ -19244,16 +19327,18 @@ paths:
                           - coordinates
                       pickupAvailable:
                         type: boolean
-                        description: Indicates whether a pickup service is available for this option.
+                        description: Is on the object when Pickups capability is requested. Indicates whether a pickup service is available for this option.
                       pickupRequired:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether the reseller is required to provide a pickup
                           address for this option.
                       pickupLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Pickups capability is requested.
                           Represents the pickup location available for this option, or the
                           location provided by the reseller when
                           `pickupRequired` is `true`.
@@ -19316,16 +19401,18 @@ paths:
                           - country
                       dropoffAvailable:
                         type: boolean
-                        description: Indicates whether a dropoff service is available for this option.
+                        description: Is on the object when Dropoffs capability is requested. Indicates whether a dropoff service is available for this option.
                       dropoffRequired:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether the reseller is required to provide a dropoff
                           address for this option.
                       dropoffLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Represents the dropoff location available for this option, or the
                           location provided by the reseller when
                           `dropoffRequired` is `true`.
@@ -19447,9 +19534,6 @@ paths:
                       - openingHours
                       - available
                       - status
-                      - serviceArea
-                      - pickupAvailable
-                      - pickupRequired
                     properties:
                       id:
                         type: string
@@ -19540,17 +19624,20 @@ paths:
                       pickupAvailable:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether a pickup service is available for this
                           availability slot.
                       pickupRequired:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether the reseller is required to provide a pickup
                           address for this slot.
                       pickupLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Pickups capability is requested.
                           Represents the pickup location available for this slot, or the
                           location provided by the reseller when
                           `pickupRequired` is `true`.
@@ -19614,17 +19701,20 @@ paths:
                       dropoffAvailable:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether a dropoff service is available for this
                           availability slot.
                       dropoffRequired:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether the reseller is required to provide a dropoff
                           address for this slot.
                       dropoffLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Represents the dropoff location available for this slot, or the
                           location provided by the reseller when
                           `dropoffRequired` is `true`.
@@ -20280,6 +20370,7 @@ paths:
                     type: object
                     nullable: true
                     description:
+                      Is on the object when Pickups capability is requested.
                       Represents the pickup location for this booking, or the location
                       provided by the reseller when `pickupRequired` is `true`.
                     properties:
@@ -20389,6 +20480,7 @@ paths:
                     type: object
                     nullable: true
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Represents the dropoff location for this booking, or the location
                       provided by the reseller when `dropoffRequired` is `true`.
                     properties:
@@ -21102,6 +21194,7 @@ paths:
                 pickupLocation:
                   type: object
                   description:
+                    Is on the object when Pickups capability is requested.
                     "The pickup location for this booking. Must be provided when
                     `option[x].pickupRequired` is `true`. Specifies where the
                     customer will be collected to begin the service."
@@ -21179,6 +21272,7 @@ paths:
                 dropoffLocation:
                   type: object
                   description:
+                    Is on the object when Dropoffs capability is requested.
                     "The dropoff location for this booking. Must be provided when
                     `option[x].dropoffRequired` is `true`. Specifies the
                     destination where the customer will be dropped off at the
@@ -21884,6 +21978,7 @@ paths:
                               type: object
                               nullable: true
                               description: >-
+                                Is on the object when Pickups or Pickups capability is requested.
                                 Defines the geographic polygon that validates both pickupLocation and
                                 dropoffLocation. If present, both pickup and dropoff coordinates must
                                 fall within the defined boundary. null if no area restriction applies.
@@ -21931,16 +22026,18 @@ paths:
                                 - coordinates
                             pickupAvailable:
                               type: boolean
-                              description: Indicates whether a pickup service is available for this option.
+                              description: Is on the object when Pickups capability is requested. Indicates whether a pickup service is available for this option.
                             pickupRequired:
                               type: boolean
                               description:
+                                Is on the object when Pickups capability is requested.
                                 Indicates whether the reseller is required to provide a pickup
                                 address for this option.
                             pickupLocation:
                               type: object
                               nullable: true
                               description:
+                                Is on the object when Pickups capability is requested.
                                 Represents the pickup location available for this option, or the
                                 location provided by the reseller when
                                 `pickupRequired` is `true`.
@@ -22003,16 +22100,18 @@ paths:
                                 - country
                             dropoffAvailable:
                               type: boolean
-                              description: Indicates whether a dropoff service is available for this option.
+                              description: Is on the object when Dropoffs capability is requested. Indicates whether a dropoff service is available for this option.
                             dropoffRequired:
                               type: boolean
                               description:
+                                Is on the object when Dropoffs capability is requested.
                                 Indicates whether the reseller is required to provide a dropoff
                                 address for this option.
                             dropoffLocation:
                               type: object
                               nullable: true
                               description:
+                                Is on the object when Dropoffs capability is requested.
                                 Represents the dropoff location available for this option, or the
                                 location provided by the reseller when
                                 `dropoffRequired` is `true`.
@@ -22374,6 +22473,7 @@ paths:
                         type: object
                         nullable: true
                         description: >-
+                          Is on the object when Pickups or Pickups capability is requested.
                           Defines the geographic polygon that validates both pickupLocation and
                           dropoffLocation. If present, both pickup and dropoff coordinates must
                           fall within the defined boundary. null if no area restriction applies.
@@ -22421,16 +22521,18 @@ paths:
                           - coordinates
                       pickupAvailable:
                         type: boolean
-                        description: Indicates whether a pickup service is available for this option.
+                        description: Is on the object when Pickups capability is requested. Indicates whether a pickup service is available for this option.
                       pickupRequired:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether the reseller is required to provide a pickup
                           address for this option.
                       pickupLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Pickups capability is requested.
                           Represents the pickup location available for this option, or the
                           location provided by the reseller when
                           `pickupRequired` is `true`.
@@ -22493,16 +22595,18 @@ paths:
                           - country
                       dropoffAvailable:
                         type: boolean
-                        description: Indicates whether a dropoff service is available for this option.
+                        description: Is on the object when Dropoffs capability is requested. Indicates whether a dropoff service is available for this option.
                       dropoffRequired:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether the reseller is required to provide a dropoff
                           address for this option.
                       dropoffLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Represents the dropoff location available for this option, or the
                           location provided by the reseller when
                           `dropoffRequired` is `true`.
@@ -22624,9 +22728,6 @@ paths:
                       - openingHours
                       - available
                       - status
-                      - serviceArea
-                      - pickupAvailable
-                      - pickupRequired
                     properties:
                       id:
                         type: string
@@ -22717,17 +22818,20 @@ paths:
                       pickupAvailable:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether a pickup service is available for this
                           availability slot.
                       pickupRequired:
                         type: boolean
                         description:
+                          Is on the object when Pickups capability is requested.
                           Indicates whether the reseller is required to provide a pickup
                           address for this slot.
                       pickupLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Pickups capability is requested.
                           Represents the pickup location available for this slot, or the
                           location provided by the reseller when
                           `pickupRequired` is `true`.
@@ -22791,17 +22895,20 @@ paths:
                       dropoffAvailable:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether a dropoff service is available for this
                           availability slot.
                       dropoffRequired:
                         type: boolean
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Indicates whether the reseller is required to provide a dropoff
                           address for this slot.
                       dropoffLocation:
                         type: object
                         nullable: true
                         description:
+                          Is on the object when Dropoffs capability is requested.
                           Represents the dropoff location available for this slot, or the
                           location provided by the reseller when
                           `dropoffRequired` is `true`.
@@ -23457,6 +23564,7 @@ paths:
                     type: object
                     nullable: true
                     description:
+                      Is on the object when Pickups capability is requested.
                       Represents the pickup location for this booking, or the location
                       provided by the reseller when `pickupRequired` is `true`.
                     properties:
@@ -23566,6 +23674,7 @@ paths:
                     type: object
                     nullable: true
                     description:
+                      Is on the object when Dropoffs capability is requested.
                       Represents the dropoff location for this booking, or the location
                       provided by the reseller when `dropoffRequired` is `true`.
                     properties:
@@ -25235,6 +25344,7 @@ components:
           type: object
           nullable: true
           description: >-
+            Is on the object when Pickups or Pickups capability is requested.
             Defines the geographic polygon that validates both pickupLocation and
             dropoffLocation. If present, both pickup and dropoff coordinates must
             fall within the defined boundary. null if no area restriction applies.
@@ -25282,16 +25392,18 @@ components:
             - coordinates
         pickupAvailable:
           type: boolean
-          description: Whether pickup service is available for this option.
+          description: Is on the object when Pickups capability is requested. Whether pickup service is available for this option.
         pickupRequired:
           type: boolean
           description:
+            Is on the object when Pickups capability is requested.
             Whether the customer must provide a pickup location to complete the
             booking.
         pickupLocation:
           type: object
           nullable: true
           description:
+            Is on the object when Pickups capability is requested.
             The departure point where the customer will be picked up. Null when
             the customer must provide their own pickup address.
           properties:
@@ -25358,16 +25470,18 @@ components:
             - country
         dropoffAvailable:
           type: boolean
-          description: Whether dropoff service is available for this option.
+          description: Is on the object when Dropoffs capability is requested. Whether dropoff service is available for this option.
         dropoffRequired:
           type: boolean
           description:
+            Is on the object when Dropoffs capability is requested.
             Whether the customer must provide a dropoff location to complete
             the booking.
         dropoffLocation:
           type: object
           nullable: true
           description:
+            Is on the object when Dropoffs capability is requested.
             The destination point where the customer will be dropped off. Null
             when the customer must provide their own dropoff address.
           properties:
@@ -25444,13 +25558,6 @@ components:
         - requiredContactFields
         - restrictions
         - units
-        - serviceArea
-        - pickupAvailable
-        - pickupRequired
-        - pickupLocation
-        - dropoffAvailable
-        - dropoffRequired
-        - dropoffLocation
     LocationPoint:
       type: object
       description: A geographic point representing a service location, including
