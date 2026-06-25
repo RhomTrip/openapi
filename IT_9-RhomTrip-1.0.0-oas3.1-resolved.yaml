@@ -6131,54 +6131,11 @@ paths:
                   type: string
                   description: Optional notes for the booking.
                   example: Optional notes
-                contact:
-                  type: object
-                  description:
-                    Contact details for the main guest who will attend the
-                    tour/attraction.
-                  properties:
-                    fullName:
-                      type: string
-                      description:
-                        The full name of the booking holder. Can also be retrieved as an
-                        alias for the concatenation of firstName and lastName.
-                      example: John Doe
-                    firstName:
-                      type: string
-                      description: The first name of the booking holder.
-                      example: John
-                    lastName:
-                      type: string
-                      description: The last name of the booking holder.
-                      example: Doe
-                    emailAddress:
-                      type: string
-                      description: The email address of the booking holder.
-                      format: email
-                      example: johndoe@email.com
-                    phoneNumber:
-                      type: string
-                      description: The phone number of the booking holder.
-                    locales:
-                      type: array
-                      description:
-                        "An array of locale values, equivalent to `navigator.languages` in
-                        a browsers environment."
-                      items:
-                        type: string
-                        example: '["en"]'
-                    postalCode:
-                      type: string
-                      description: The PO Box of the booking holder.
-                    country:
-                      type: string
-                      description: The country of the booking holder.
-                    notes:
-                      type: string
-                      description: Optional notes for the booking holder.
                 unitItems:
                   type: array
-                  description: An list of unit items that will be included in the booking.
+                  description: >-
+                    An array of unit items that will be included in the booking.
+                    This allows you to provide contact details or a reseller reference for each unit item.
                   items:
                     type: object
                     properties:
@@ -6198,8 +6155,7 @@ paths:
                         example: RES-BOOK-10045
                       contact:
                         type: object
-                        description:
-                          Contact details for the guest attending this unit.
+                        description: Contact details for the guest attending this unit.
                         properties:
                           fullName:
                             type: string
@@ -6244,8 +6200,7 @@ paths:
                       - unitId
                 pickupLocation:
                   type: object
-                  description:
-                    Can be used only when Pickups capability is used.
+                  description: Can be used only when Pickups capability is used.
                     The pickup location for this booking. Must be provided when
                     `option[x].pickupRequired` is `true`. Specifies where the
                     customer will be collected to begin the service.
@@ -6314,8 +6269,7 @@ paths:
                 pickupNotes:
                   type: string
                   nullable: true
-                  description:
-                    Can be used only when Pickups capability is used.
+                  description: Can be used only when Pickups capability is used.
                     Optional notes or special instructions for the pickup. Use this
                     field to provide additional context such as flight details,
                     terminal information, or specific meeting point
@@ -12256,7 +12210,9 @@ paths:
                       description: Optional notes for the booking holder.
                 unitItems:
                   type: array
-                  description: A list of unit items that will be included in the booking.
+                  description: >-
+                    An array of unit items that will be included in the booking.
+                    This allows you to provide contact details or a reseller reference for each unit item.
                   items:
                     type: object
                     properties:
@@ -12276,8 +12232,7 @@ paths:
                         example: RES-BOOK-10045
                       contact:
                         type: object
-                        description:
-                          Contact details for the guest attending this unit.
+                        description: Contact details for the guest attending this unit.
                         properties:
                           fullName:
                             type: string
@@ -14099,7 +14054,7 @@ paths:
                       - type: "null"
                   unitItems:
                     type: array
-                    description: An array of unit items that will be included in the booking.
+                    description: An array of unit items that will be included in the booking. This allows you to provide contact details or a reseller reference for each unit item.
                     items:
                       type: object
                       properties:
@@ -16927,7 +16882,7 @@ paths:
                       - type: "null"
                   unitItems:
                     type: array
-                    description: An array of unit items that will be included in the booking.
+                    description: An array of unit items that will be included in the booking. This allows you to provide contact details or a reseller reference for each unit item.
                     items:
                       type: object
                       properties:
@@ -20890,10 +20845,9 @@ paths:
                     receipt and tickets. (defaults to false).
                 unitItems:
                   type: array
-                  description:
-                    "An array of unit items in the booking. To retain or modify
-                    existing unit items, you must include the unit item with the
-                    associated uuid, otherwise that unit item will be removed."
+                  description: >-
+                    An array of unit items that will be included in the booking.
+                    This allows you to provide contact details or a reseller reference for each unit item.
                   items:
                     type: object
                     properties:
@@ -21000,8 +20954,7 @@ paths:
                       description: Optional notes for the booking holder.
                 pickupLocation:
                   type: object
-                  description:
-                    Can be used only when Pickups capability is used.
+                  description: Can be used only when Pickups capability is used.
                     The pickup location for this booking. Must be provided when
                     `option[x].pickupRequired` is `true`. Specifies where the
                     customer will be collected to begin the service.
@@ -21070,8 +21023,7 @@ paths:
                 pickupNotes:
                   type: string
                   nullable: true
-                  description:
-                    Can be used only when Pickups capability is used.
+                  description: Can be used only when Pickups capability is used.
                     Optional notes or special instructions for the pickup. Use this
                     field to provide additional context such as flight details,
                     terminal information, or specific meeting point
