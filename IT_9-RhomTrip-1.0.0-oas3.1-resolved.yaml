@@ -6192,6 +6192,54 @@ paths:
                         type: string
                         description: The unit item unit ID.
                         example: youth_f6446706-885a-437c-8461-efd6d7080910
+                      resellerReference:
+                        type: string
+                        description: Reseller reference value.
+                        example: RES-BOOK-10045
+                      contact:
+                        type: object
+                        description:
+                          Contact details for the guest attending this unit.
+                        properties:
+                          fullName:
+                            type: string
+                            description:
+                              The full name of the booking holder. Can also be retrieved as an
+                              alias for the concatenation of firstName and lastName.
+                            example: John Doe
+                          firstName:
+                            type: string
+                            description: The first name of the booking holder.
+                            example: John
+                          lastName:
+                            type: string
+                            description: The last name of the booking holder.
+                            example: Doe
+                          emailAddress:
+                            type: string
+                            description: The email address of the booking holder.
+                            format: email
+                            example: johndoe@email.com
+                          phoneNumber:
+                            type: string
+                            description: The phone number of the booking holder.
+                          locales:
+                            type: array
+                            description:
+                              "An array of locale values, equivalent to `navigator.languages` in
+                              a browsers environment."
+                            items:
+                              type: string
+                              example: '["en"]'
+                          postalCode:
+                            type: string
+                            description: The PO Box of the booking holder.
+                          country:
+                            type: string
+                            description: The country of the booking holder.
+                          notes:
+                            type: string
+                            description: Optional notes for the booking holder.
                     required:
                       - unitId
                 pickupLocation:
@@ -12222,6 +12270,54 @@ paths:
                         type: string
                         description: The unit item unit ID.
                         example: youth_f6446706-885a-437c-8461-efd6d7080910
+                      resellerReference:
+                        type: string
+                        description: Reseller reference value.
+                        example: RES-BOOK-10045
+                      contact:
+                        type: object
+                        description:
+                          Contact details for the guest attending this unit.
+                        properties:
+                          fullName:
+                            type: string
+                            description:
+                              The full name of the booking holder. Can also be retrieved as an
+                              alias for the concatenation of firstName and lastName.
+                            example: John Doe
+                          firstName:
+                            type: string
+                            description: The first name of the booking holder.
+                            example: John
+                          lastName:
+                            type: string
+                            description: The last name of the booking holder.
+                            example: Doe
+                          emailAddress:
+                            type: string
+                            description: The email address of the booking holder.
+                            format: email
+                            example: johndoe@email.com
+                          phoneNumber:
+                            type: string
+                            description: The phone number of the booking holder.
+                          locales:
+                            type: array
+                            description:
+                              "An array of locale values, equivalent to `navigator.languages` in
+                              a browsers environment."
+                            items:
+                              type: string
+                              example: '["en"]'
+                          postalCode:
+                            type: string
+                            description: The PO Box of the booking holder.
+                          country:
+                            type: string
+                            description: The country of the booking holder.
+                          notes:
+                            type: string
+                            description: Optional notes for the booking holder.
                     required:
                       - unitId
               required:
