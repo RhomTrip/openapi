@@ -12206,6 +12206,24 @@ paths:
                     notes:
                       type: string
                       description: Optional notes for the booking holder.
+                unitItems:
+                  type: array
+                  description: A list of unit items that will be included in the booking.
+                  items:
+                    type: object
+                    properties:
+                      uuid:
+                        type: string
+                        description:
+                          "A unique UUID to identify the unit, same as the booking uuid
+                          except per unit."
+                        example: 3b1bc2ee-3155-4738-9471-f49842a07327
+                      unitId:
+                        type: string
+                        description: The unit item unit ID.
+                        example: youth_f6446706-885a-437c-8461-efd6d7080910
+                    required:
+                      - unitId
               required:
                 - contact
             examples:
