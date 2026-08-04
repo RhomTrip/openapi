@@ -12,9 +12,9 @@ info:
     when connecting platforms, resellers, OTAs, and other technologies in tours,
     activities, and attractions."
 servers:
-  - url: https://api.rhomtrip.com
+  - url: https://api.rhomtrip.com/octo
     description: Production
-  - url: https://beta-api.rhomtrip.com
+  - url: https://beta-api.rhomtrip.com/octo
     description: Testing
 paths:
   /supplier:
