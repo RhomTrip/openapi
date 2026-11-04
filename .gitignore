@@ -1,0 +1,12 @@
+# Claude Code
+CLAUDE.md
+.claude/
+.remember/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Node (redocly / spectral)
+node_modules/
