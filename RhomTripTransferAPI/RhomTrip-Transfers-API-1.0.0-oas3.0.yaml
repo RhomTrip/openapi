@@ -12,7 +12,7 @@ info:
 
     1. **Quote** the trip (`POST /quotes`): one leg (`ONE_WAY`, `HOURLY`) or two (`ROUND_TRIP`). Each option is a vehicle with its price, cutoff and cancellation policy per leg.
     2. **Hold** an option (`POST /bookings`): the booking is `ON_HOLD` for 15–45 minutes.
-    3. **Confirm** it (`POST /bookings/{uuid}/confirm`) with the lead contact and, optionally, the flight, train or ship details, pickup sign and notes. Vouchers are issued and the service is sent to the operator.
+    3. **Confirm** it (`POST /bookings/{uuid}/confirm`) with the lead contact and, optionally, the flight, train or ship details, pickup sign and notes. The booking is confirmed and its vouchers are available.
     4. **Manage** it: update the booking or one transfer (data or a new option), cancel one transfer or the whole booking, and receive `BOOKING_UPDATE` notifications (e.g. when the driver is assigned).
 
     Every operation on a booking returns the full, updated booking.
@@ -1938,7 +1938,7 @@ paths:
         - The hold can't end after the booking cutoff: the earliest `utcCutoffAt` of the transfers.
         - `contact` and `transfers[]` are optional here and can be completed later; their rules apply only when they are sent.
         - Send your own `uuid` to identify the booking (and each transfer) with your ids; otherwise they are generated.
-        - No vouchers are issued and nothing is sent to the operator while the booking is `ON_HOLD`.
+        - Vouchers are available once the booking is confirmed.
       security:
       - BearerAuth: []
       parameters:
@@ -2404,8 +2404,8 @@ paths:
                   voucher:
                     type: object
                     description: Voucher of the whole booking, with every transfer. Voucher (PDF, in English, without prices).
-                      Null until the booking is confirmed. Re-issued on every change and cancellation at the same URL (with
-                      a CANCELLED watermark once cancelled).
+                      Null until the booking is confirmed. Its URL doesn't change and always shows the current data (marked as
+                      CANCELLED once cancelled); a copy already downloaded is not updated.
                     nullable: true
                     required:
                     - redemptionMethod
@@ -2549,8 +2549,7 @@ paths:
                           example: OUTBOUND
                         status:
                           type: string
-                          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the operator marks it
-                            served; otherwise the status of the booking.'
+                          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the service is done; otherwise the status of the booking.'
                           enum:
                           - ON_HOLD
                           - CONFIRMED
@@ -2560,8 +2559,8 @@ paths:
                           example: CONFIRMED
                         supplierReference:
                           type: string
-                          description: Reservation number of the transfer in the operator system, set when the booking is
-                            confirmed.
+                          description: Reservation number of the transfer. Null until the booking is confirmed; if it is not
+                            available yet, a `BOOKING_UPDATE` is sent when it is.
                           nullable: true
                           example: RSV-482913
                         optionId:
@@ -3080,7 +3079,7 @@ paths:
                                       time)
                         driver:
                           type: object
-                          description: Driver assigned by the operator; null until one is assigned. Drivers are assigned before
+                          description: Driver of the transfer; null until one is assigned. Drivers are assigned before
                             the last 24 hours before pickup, and every assignment or change is notified with a `BOOKING_UPDATE`.
                           nullable: true
                           required:
@@ -3119,8 +3118,8 @@ paths:
                         voucher:
                           type: object
                           description: Voucher of this transfer, for the driver. Voucher (PDF, in English, without prices).
-                            Null until the booking is confirmed. Re-issued on every change and cancellation at the same URL
-                            (with a CANCELLED watermark once cancelled).
+                            Null until the booking is confirmed. Its URL doesn't change and always shows the current data
+                            (marked as CANCELLED once cancelled); a copy already downloaded is not updated.
                           nullable: true
                           required:
                           - redemptionMethod
@@ -3917,8 +3916,8 @@ paths:
                     voucher:
                       type: object
                       description: Voucher of the whole booking, with every transfer. Voucher (PDF, in English, without prices).
-                        Null until the booking is confirmed. Re-issued on every change and cancellation at the same URL (with
-                        a CANCELLED watermark once cancelled).
+                        Null until the booking is confirmed. Its URL doesn't change and always shows the current data (marked
+                        as CANCELLED once cancelled); a copy already downloaded is not updated.
                       nullable: true
                       required:
                       - redemptionMethod
@@ -4062,8 +4061,7 @@ paths:
                             example: OUTBOUND
                           status:
                             type: string
-                            description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the operator marks
-                              it served; otherwise the status of the booking.'
+                            description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the service is done; otherwise the status of the booking.'
                             enum:
                             - ON_HOLD
                             - CONFIRMED
@@ -4073,8 +4071,8 @@ paths:
                             example: CONFIRMED
                           supplierReference:
                             type: string
-                            description: Reservation number of the transfer in the operator system, set when the booking is
-                              confirmed.
+                            description: Reservation number of the transfer. Null until the booking is confirmed; if it is not
+                              available yet, a `BOOKING_UPDATE` is sent when it is.
                             nullable: true
                             example: RSV-482913
                           optionId:
@@ -4594,7 +4592,7 @@ paths:
                                         time)
                           driver:
                             type: object
-                            description: Driver assigned by the operator; null until one is assigned. Drivers are assigned
+                            description: Driver of the transfer; null until one is assigned. Drivers are assigned
                               before the last 24 hours before pickup, and every assignment or change is notified with a `BOOKING_UPDATE`.
                             nullable: true
                             required:
@@ -4633,8 +4631,8 @@ paths:
                           voucher:
                             type: object
                             description: Voucher of this transfer, for the driver. Voucher (PDF, in English, without prices).
-                              Null until the booking is confirmed. Re-issued on every change and cancellation at the same
-                              URL (with a CANCELLED watermark once cancelled).
+                              Null until the booking is confirmed. Its URL doesn't change and always shows the current data
+                              (marked as CANCELLED once cancelled); a copy already downloaded is not updated.
                             nullable: true
                             required:
                             - redemptionMethod
@@ -5304,8 +5302,8 @@ paths:
                   voucher:
                     type: object
                     description: Voucher of the whole booking, with every transfer. Voucher (PDF, in English, without prices).
-                      Null until the booking is confirmed. Re-issued on every change and cancellation at the same URL (with
-                      a CANCELLED watermark once cancelled).
+                      Null until the booking is confirmed. Its URL doesn't change and always shows the current data (marked as
+                      CANCELLED once cancelled); a copy already downloaded is not updated.
                     nullable: true
                     required:
                     - redemptionMethod
@@ -5449,8 +5447,7 @@ paths:
                           example: OUTBOUND
                         status:
                           type: string
-                          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the operator marks it
-                            served; otherwise the status of the booking.'
+                          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the service is done; otherwise the status of the booking.'
                           enum:
                           - ON_HOLD
                           - CONFIRMED
@@ -5460,8 +5457,8 @@ paths:
                           example: CONFIRMED
                         supplierReference:
                           type: string
-                          description: Reservation number of the transfer in the operator system, set when the booking is
-                            confirmed.
+                          description: Reservation number of the transfer. Null until the booking is confirmed; if it is not
+                            available yet, a `BOOKING_UPDATE` is sent when it is.
                           nullable: true
                           example: RSV-482913
                         optionId:
@@ -5980,7 +5977,7 @@ paths:
                                       time)
                         driver:
                           type: object
-                          description: Driver assigned by the operator; null until one is assigned. Drivers are assigned before
+                          description: Driver of the transfer; null until one is assigned. Drivers are assigned before
                             the last 24 hours before pickup, and every assignment or change is notified with a `BOOKING_UPDATE`.
                           nullable: true
                           required:
@@ -6019,8 +6016,8 @@ paths:
                         voucher:
                           type: object
                           description: Voucher of this transfer, for the driver. Voucher (PDF, in English, without prices).
-                            Null until the booking is confirmed. Re-issued on every change and cancellation at the same URL
-                            (with a CANCELLED watermark once cancelled).
+                            Null until the booking is confirmed. Its URL doesn't change and always shows the current data
+                            (marked as CANCELLED once cancelled); a copy already downloaded is not updated.
                           nullable: true
                           required:
                           - redemptionMethod
@@ -6773,7 +6770,7 @@ paths:
         Changes booking-wide data: `resellerReference`, `notes`, `contact` (merged: only the fields sent change) and, while `ON_HOLD`, `expirationMinutes` (added to the current end of the hold, as on Extend Booking).
 
         - Allowed while the booking is `ON_HOLD` (before the hold ends) or `CONFIRMED` with a transfer still to be served.
-        - A change to a `CONFIRMED` booking re-issues the vouchers and is sent to the operator.
+        - The vouchers of a `CONFIRMED` booking show the change at the same URL.
       security:
       - BearerAuth: []
       parameters:
@@ -7085,8 +7082,8 @@ paths:
                   voucher:
                     type: object
                     description: Voucher of the whole booking, with every transfer. Voucher (PDF, in English, without prices).
-                      Null until the booking is confirmed. Re-issued on every change and cancellation at the same URL (with
-                      a CANCELLED watermark once cancelled).
+                      Null until the booking is confirmed. Its URL doesn't change and always shows the current data (marked as
+                      CANCELLED once cancelled); a copy already downloaded is not updated.
                     nullable: true
                     required:
                     - redemptionMethod
@@ -7230,8 +7227,7 @@ paths:
                           example: OUTBOUND
                         status:
                           type: string
-                          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the operator marks it
-                            served; otherwise the status of the booking.'
+                          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the service is done; otherwise the status of the booking.'
                           enum:
                           - ON_HOLD
                           - CONFIRMED
@@ -7241,8 +7237,8 @@ paths:
                           example: CONFIRMED
                         supplierReference:
                           type: string
-                          description: Reservation number of the transfer in the operator system, set when the booking is
-                            confirmed.
+                          description: Reservation number of the transfer. Null until the booking is confirmed; if it is not
+                            available yet, a `BOOKING_UPDATE` is sent when it is.
                           nullable: true
                           example: RSV-482913
                         optionId:
@@ -7761,7 +7757,7 @@ paths:
                                       time)
                         driver:
                           type: object
-                          description: Driver assigned by the operator; null until one is assigned. Drivers are assigned before
+                          description: Driver of the transfer; null until one is assigned. Drivers are assigned before
                             the last 24 hours before pickup, and every assignment or change is notified with a `BOOKING_UPDATE`.
                           nullable: true
                           required:
@@ -7800,8 +7796,8 @@ paths:
                         voucher:
                           type: object
                           description: Voucher of this transfer, for the driver. Voucher (PDF, in English, without prices).
-                            Null until the booking is confirmed. Re-issued on every change and cancellation at the same URL
-                            (with a CANCELLED watermark once cancelled).
+                            Null until the booking is confirmed. Its URL doesn't change and always shows the current data
+                            (marked as CANCELLED once cancelled); a copy already downloaded is not updated.
                           nullable: true
                           required:
                           - redemptionMethod
@@ -8122,10 +8118,6 @@ paths:
                     errorMessage: The hold cannot end after the booking cutoff (utcCutoffAt), when the booking can no longer
                       be confirmed.
                     utcCutoffAt: '2027-01-10T07:30:00Z'
-                BOOKING_STATE_CHANGED:
-                  value:
-                    error: UNPROCESSABLE_ENTITY
-                    errorMessage: The booking changed while the request was processed. Retrieve it and try again.
                 INVALID_CAPABILITY:
                   value:
                     error: INVALID_CAPABILITY
@@ -8231,6 +8223,32 @@ paths:
                     error: INVALID_BOOKING_UUID
                     errorMessage: The booking uuid was already used, missing or invalid
                     uuid: 0f5d1c8e-5b8a-4d55-9d3a-2c1b7e6a9f10
+        '409':
+          description: The booking changed while the request was processed, so nothing was stored. Retrieve it and try again.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    enum:
+                    - BOOKING_STATE_CHANGED
+                    example: BOOKING_STATE_CHANGED
+                    description: Error code.
+                  errorMessage:
+                    type: string
+                    example: The booking changed while the request was processed. Retrieve it and try again.
+                    description: Human-readable description of the error.
+                required:
+                - error
+                - errorMessage
+              examples:
+                BOOKING_STATE_CHANGED:
+                  value:
+                    error: BOOKING_STATE_CHANGED
+                    errorMessage: The booking changed while the request was processed. Retrieve it and try again.
         '429':
           description: Too many requests in the current window.
           content:
@@ -8311,7 +8329,7 @@ paths:
         - `contact` is required, with `fullName`, `firstName`, `lastName`, `emailAddress` and `phoneNumber`.
         - `transfers[]` completes the transfer data in the same request (transport, sign, notes), each transfer identified by its `uuid`.
         - An `ARRIVAL` without a pickup sign gets a `TEXT` sign with the lead passenger's name, unless `pickupSign: null` is sent for it.
-        - Vouchers are issued and each transfer is sent to the operator, which sets its `supplierReference`.
+        - The vouchers are available. A transfer's `supplierReference` can be `null` at first; a `BOOKING_UPDATE` is sent when it is available.
       security:
       - BearerAuth: []
       parameters:
@@ -8751,8 +8769,8 @@ paths:
                   voucher:
                     type: object
                     description: Voucher of the whole booking, with every transfer. Voucher (PDF, in English, without prices).
-                      Null until the booking is confirmed. Re-issued on every change and cancellation at the same URL (with
-                      a CANCELLED watermark once cancelled).
+                      Null until the booking is confirmed. Its URL doesn't change and always shows the current data (marked as
+                      CANCELLED once cancelled); a copy already downloaded is not updated.
                     nullable: true
                     required:
                     - redemptionMethod
@@ -8896,8 +8914,7 @@ paths:
                           example: OUTBOUND
                         status:
                           type: string
-                          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the operator marks it
-                            served; otherwise the status of the booking.'
+                          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the service is done; otherwise the status of the booking.'
                           enum:
                           - ON_HOLD
                           - CONFIRMED
@@ -8907,8 +8924,8 @@ paths:
                           example: CONFIRMED
                         supplierReference:
                           type: string
-                          description: Reservation number of the transfer in the operator system, set when the booking is
-                            confirmed.
+                          description: Reservation number of the transfer. Null until the booking is confirmed; if it is not
+                            available yet, a `BOOKING_UPDATE` is sent when it is.
                           nullable: true
                           example: RSV-482913
                         optionId:
@@ -9427,7 +9444,7 @@ paths:
                                       time)
                         driver:
                           type: object
-                          description: Driver assigned by the operator; null until one is assigned. Drivers are assigned before
+                          description: Driver of the transfer; null until one is assigned. Drivers are assigned before
                             the last 24 hours before pickup, and every assignment or change is notified with a `BOOKING_UPDATE`.
                           nullable: true
                           required:
@@ -9466,8 +9483,8 @@ paths:
                         voucher:
                           type: object
                           description: Voucher of this transfer, for the driver. Voucher (PDF, in English, without prices).
-                            Null until the booking is confirmed. Re-issued on every change and cancellation at the same URL
-                            (with a CANCELLED watermark once cancelled).
+                            Null until the booking is confirmed. Its URL doesn't change and always shows the current data
+                            (marked as CANCELLED once cancelled); a copy already downloaded is not updated.
                           nullable: true
                           required:
                           - redemptionMethod
@@ -9809,10 +9826,6 @@ paths:
                     error: BAD_REQUEST
                     errorMessage: 'transportDetails.type must match the transfer type: FLIGHT for AIRPORT, TRAIN for STATION,
                       SHIP for PORT'
-                BOOKING_STATE_CHANGED:
-                  value:
-                    error: UNPROCESSABLE_ENTITY
-                    errorMessage: The booking changed while the request was processed. Retrieve it and try again.
                 INVALID_CAPABILITY:
                   value:
                     error: INVALID_CAPABILITY
@@ -9918,6 +9931,32 @@ paths:
                     error: INVALID_BOOKING_UUID
                     errorMessage: The booking uuid was already used, missing or invalid
                     uuid: 0f5d1c8e-5b8a-4d55-9d3a-2c1b7e6a9f10
+        '409':
+          description: The booking changed while the request was processed, so nothing was stored. Retrieve it and try again.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    enum:
+                    - BOOKING_STATE_CHANGED
+                    example: BOOKING_STATE_CHANGED
+                    description: Error code.
+                  errorMessage:
+                    type: string
+                    example: The booking changed while the request was processed. Retrieve it and try again.
+                    description: Human-readable description of the error.
+                required:
+                - error
+                - errorMessage
+              examples:
+                BOOKING_STATE_CHANGED:
+                  value:
+                    error: BOOKING_STATE_CHANGED
+                    errorMessage: The booking changed while the request was processed. Retrieve it and try again.
         '429':
           description: Too many requests in the current window.
           content:
@@ -10225,8 +10264,8 @@ paths:
                   voucher:
                     type: object
                     description: Voucher of the whole booking, with every transfer. Voucher (PDF, in English, without prices).
-                      Null until the booking is confirmed. Re-issued on every change and cancellation at the same URL (with
-                      a CANCELLED watermark once cancelled).
+                      Null until the booking is confirmed. Its URL doesn't change and always shows the current data (marked as
+                      CANCELLED once cancelled); a copy already downloaded is not updated.
                     nullable: true
                     required:
                     - redemptionMethod
@@ -10370,8 +10409,7 @@ paths:
                           example: OUTBOUND
                         status:
                           type: string
-                          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the operator marks it
-                            served; otherwise the status of the booking.'
+                          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the service is done; otherwise the status of the booking.'
                           enum:
                           - ON_HOLD
                           - CONFIRMED
@@ -10381,8 +10419,8 @@ paths:
                           example: CONFIRMED
                         supplierReference:
                           type: string
-                          description: Reservation number of the transfer in the operator system, set when the booking is
-                            confirmed.
+                          description: Reservation number of the transfer. Null until the booking is confirmed; if it is not
+                            available yet, a `BOOKING_UPDATE` is sent when it is.
                           nullable: true
                           example: RSV-482913
                         optionId:
@@ -10901,7 +10939,7 @@ paths:
                                       time)
                         driver:
                           type: object
-                          description: Driver assigned by the operator; null until one is assigned. Drivers are assigned before
+                          description: Driver of the transfer; null until one is assigned. Drivers are assigned before
                             the last 24 hours before pickup, and every assignment or change is notified with a `BOOKING_UPDATE`.
                           nullable: true
                           required:
@@ -10940,8 +10978,8 @@ paths:
                         voucher:
                           type: object
                           description: Voucher of this transfer, for the driver. Voucher (PDF, in English, without prices).
-                            Null until the booking is confirmed. Re-issued on every change and cancellation at the same URL
-                            (with a CANCELLED watermark once cancelled).
+                            Null until the booking is confirmed. Its URL doesn't change and always shows the current data
+                            (marked as CANCELLED once cancelled); a copy already downloaded is not updated.
                           nullable: true
                           required:
                           - redemptionMethod
@@ -11256,10 +11294,6 @@ paths:
                     errorMessage: The hold cannot end after the booking cutoff (utcCutoffAt), when the booking can no longer
                       be confirmed.
                     utcCutoffAt: '2027-01-10T07:30:00Z'
-                BOOKING_STATE_CHANGED:
-                  value:
-                    error: UNPROCESSABLE_ENTITY
-                    errorMessage: The booking changed while the request was processed. Retrieve it and try again.
                 INVALID_CAPABILITY:
                   value:
                     error: INVALID_CAPABILITY
@@ -11365,6 +11399,32 @@ paths:
                     error: INVALID_BOOKING_UUID
                     errorMessage: The booking uuid was already used, missing or invalid
                     uuid: 0f5d1c8e-5b8a-4d55-9d3a-2c1b7e6a9f10
+        '409':
+          description: The booking changed while the request was processed, so nothing was stored. Retrieve it and try again.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    enum:
+                    - BOOKING_STATE_CHANGED
+                    example: BOOKING_STATE_CHANGED
+                    description: Error code.
+                  errorMessage:
+                    type: string
+                    example: The booking changed while the request was processed. Retrieve it and try again.
+                    description: Human-readable description of the error.
+                required:
+                - error
+                - errorMessage
+              examples:
+                BOOKING_STATE_CHANGED:
+                  value:
+                    error: BOOKING_STATE_CHANGED
+                    errorMessage: The booking changed while the request was processed. Retrieve it and try again.
         '429':
           description: Too many requests in the current window.
           content:
@@ -11445,7 +11505,7 @@ paths:
         - An `ON_HOLD` booking is released whole.
         - A `CONFIRMED` booking cancels every transfer that can still be cancelled (until its pickup). Each one gets the refund of the rule of its cancellation policy in force: `FULL`, `PARTIAL` or `NONE`, with its percentage. The booking becomes `CANCELLED` once every transfer is.
         - Prices stay as booked; the refund is each cancelled transfer's `refundPercentage`.
-        - The vouchers are re-issued with a CANCELLED watermark and the cancellation is sent to the operator.
+        - The vouchers are marked as CANCELLED, at the same URL.
       security:
       - BearerAuth: []
       parameters:
@@ -11675,8 +11735,8 @@ paths:
                   voucher:
                     type: object
                     description: Voucher of the whole booking, with every transfer. Voucher (PDF, in English, without prices).
-                      Null until the booking is confirmed. Re-issued on every change and cancellation at the same URL (with
-                      a CANCELLED watermark once cancelled).
+                      Null until the booking is confirmed. Its URL doesn't change and always shows the current data (marked as
+                      CANCELLED once cancelled); a copy already downloaded is not updated.
                     nullable: true
                     required:
                     - redemptionMethod
@@ -11820,8 +11880,7 @@ paths:
                           example: OUTBOUND
                         status:
                           type: string
-                          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the operator marks it
-                            served; otherwise the status of the booking.'
+                          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the service is done; otherwise the status of the booking.'
                           enum:
                           - ON_HOLD
                           - CONFIRMED
@@ -11831,8 +11890,8 @@ paths:
                           example: CONFIRMED
                         supplierReference:
                           type: string
-                          description: Reservation number of the transfer in the operator system, set when the booking is
-                            confirmed.
+                          description: Reservation number of the transfer. Null until the booking is confirmed; if it is not
+                            available yet, a `BOOKING_UPDATE` is sent when it is.
                           nullable: true
                           example: RSV-482913
                         optionId:
@@ -12351,7 +12410,7 @@ paths:
                                       time)
                         driver:
                           type: object
-                          description: Driver assigned by the operator; null until one is assigned. Drivers are assigned before
+                          description: Driver of the transfer; null until one is assigned. Drivers are assigned before
                             the last 24 hours before pickup, and every assignment or change is notified with a `BOOKING_UPDATE`.
                           nullable: true
                           required:
@@ -12390,8 +12449,8 @@ paths:
                         voucher:
                           type: object
                           description: Voucher of this transfer, for the driver. Voucher (PDF, in English, without prices).
-                            Null until the booking is confirmed. Re-issued on every change and cancellation at the same URL
-                            (with a CANCELLED watermark once cancelled).
+                            Null until the booking is confirmed. Its URL doesn't change and always shows the current data
+                            (marked as CANCELLED once cancelled); a copy already downloaded is not updated.
                           nullable: true
                           required:
                           - redemptionMethod
@@ -12682,7 +12741,6 @@ paths:
                     - BOOKING_ALREADY_CANCELLED
                     - BOOKING_EXPIRED
                     - NO_CANCELLABLE_TRANSFERS
-                    - UNPROCESSABLE_ENTITY
                     - INVALID_CAPABILITY
                     - CAPABILITIES_REQUIRED
                     example: BAD_REQUEST
@@ -12720,10 +12778,6 @@ paths:
                     error: NO_CANCELLABLE_TRANSFERS
                     errorMessage: 'No transfer of the booking can be cancelled: each one is cancelled, completed or its pickup
                       time has been reached'
-                BOOKING_STATE_CHANGED:
-                  value:
-                    error: UNPROCESSABLE_ENTITY
-                    errorMessage: The booking changed while the request was processed. Retrieve it and try again.
                 INVALID_CAPABILITY:
                   value:
                     error: INVALID_CAPABILITY
@@ -12829,6 +12883,32 @@ paths:
                     error: INVALID_BOOKING_UUID
                     errorMessage: The booking uuid was already used, missing or invalid
                     uuid: 0f5d1c8e-5b8a-4d55-9d3a-2c1b7e6a9f10
+        '409':
+          description: The booking changed while the request was processed, so nothing was stored. Retrieve it and try again.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    enum:
+                    - BOOKING_STATE_CHANGED
+                    example: BOOKING_STATE_CHANGED
+                    description: Error code.
+                  errorMessage:
+                    type: string
+                    example: The booking changed while the request was processed. Retrieve it and try again.
+                    description: Human-readable description of the error.
+                required:
+                - error
+                - errorMessage
+              examples:
+                BOOKING_STATE_CHANGED:
+                  value:
+                    error: BOOKING_STATE_CHANGED
+                    errorMessage: The booking changed while the request was processed. Retrieve it and try again.
         '429':
           description: Too many requests in the current window.
           content:
@@ -12909,7 +12989,7 @@ paths:
         - Allowed while the booking is `ON_HOLD` (before the hold ends) or `CONFIRMED`, the transfer is neither cancelled nor completed, and before its pickup; also after its refund period (e.g. a flight change).
         - Only the fields sent change; objects are replaced whole and null (or "" for notes) clears a field. `transportDetails` is only for `AIRPORT`, `STATION` and `PORT` transfers.
         - Option change: quote the new date, route, passengers, child seats or vehicle as a `ONE_WAY` trip and send its option `id`. The transfer takes everything from the new option and keeps its `uuid`, `journeyType`, sign, notes and transport details; the booking total is summed again. It is rejected when the option isn't `ONE_WAY` or bookable, a round trip transfer would become `HOURLY`, the outbound would no longer be before the return, a hold would end past the new cutoff, or a confirmed transfer past its refund period would get a lower price.
-        - Only this transfer is changed at the operator; its voucher and the booking voucher are re-issued.
+        - The other transfer is not changed. The vouchers show the change at the same URL.
       security:
       - BearerAuth: []
       parameters:
@@ -13259,8 +13339,8 @@ paths:
                   voucher:
                     type: object
                     description: Voucher of the whole booking, with every transfer. Voucher (PDF, in English, without prices).
-                      Null until the booking is confirmed. Re-issued on every change and cancellation at the same URL (with
-                      a CANCELLED watermark once cancelled).
+                      Null until the booking is confirmed. Its URL doesn't change and always shows the current data (marked as
+                      CANCELLED once cancelled); a copy already downloaded is not updated.
                     nullable: true
                     required:
                     - redemptionMethod
@@ -13404,8 +13484,7 @@ paths:
                           example: OUTBOUND
                         status:
                           type: string
-                          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the operator marks it
-                            served; otherwise the status of the booking.'
+                          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the service is done; otherwise the status of the booking.'
                           enum:
                           - ON_HOLD
                           - CONFIRMED
@@ -13415,8 +13494,8 @@ paths:
                           example: CONFIRMED
                         supplierReference:
                           type: string
-                          description: Reservation number of the transfer in the operator system, set when the booking is
-                            confirmed.
+                          description: Reservation number of the transfer. Null until the booking is confirmed; if it is not
+                            available yet, a `BOOKING_UPDATE` is sent when it is.
                           nullable: true
                           example: RSV-482913
                         optionId:
@@ -13935,7 +14014,7 @@ paths:
                                       time)
                         driver:
                           type: object
-                          description: Driver assigned by the operator; null until one is assigned. Drivers are assigned before
+                          description: Driver of the transfer; null until one is assigned. Drivers are assigned before
                             the last 24 hours before pickup, and every assignment or change is notified with a `BOOKING_UPDATE`.
                           nullable: true
                           required:
@@ -13974,8 +14053,8 @@ paths:
                         voucher:
                           type: object
                           description: Voucher of this transfer, for the driver. Voucher (PDF, in English, without prices).
-                            Null until the booking is confirmed. Re-issued on every change and cancellation at the same URL
-                            (with a CANCELLED watermark once cancelled).
+                            Null until the booking is confirmed. Its URL doesn't change and always shows the current data
+                            (marked as CANCELLED once cancelled); a copy already downloaded is not updated.
                           nullable: true
                           required:
                           - redemptionMethod
@@ -14352,10 +14431,6 @@ paths:
                     error: BAD_REQUEST
                     errorMessage: 'transportDetails.type must match the transfer type: FLIGHT for AIRPORT, TRAIN for STATION,
                       SHIP for PORT'
-                BOOKING_STATE_CHANGED:
-                  value:
-                    error: UNPROCESSABLE_ENTITY
-                    errorMessage: The booking changed while the request was processed. Retrieve it and try again.
                 INVALID_CAPABILITY:
                   value:
                     error: INVALID_CAPABILITY
@@ -14467,6 +14542,32 @@ paths:
                     error: INVALID_TRANSFER_UUID
                     errorMessage: The booking has no transfer with this uuid
                     uuid: 4b8f2e3a-7c1d-4e5f-9a2b-3c4d5e6f7a8b
+        '409':
+          description: The booking changed while the request was processed, so nothing was stored. Retrieve it and try again.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    enum:
+                    - BOOKING_STATE_CHANGED
+                    example: BOOKING_STATE_CHANGED
+                    description: Error code.
+                  errorMessage:
+                    type: string
+                    example: The booking changed while the request was processed. Retrieve it and try again.
+                    description: Human-readable description of the error.
+                required:
+                - error
+                - errorMessage
+              examples:
+                BOOKING_STATE_CHANGED:
+                  value:
+                    error: BOOKING_STATE_CHANGED
+                    errorMessage: The booking changed while the request was processed. Retrieve it and try again.
         '429':
           description: Too many requests in the current window.
           content:
@@ -14547,7 +14648,7 @@ paths:
         - The refund comes from the rule of the transfer's cancellation policy in force: `FULL`, `PARTIAL` or `NONE`, with its percentage.
         - The booking stays `CONFIRMED` while another transfer is active, and becomes `CANCELLED` once every transfer is.
         - A transfer of an `ON_HOLD` booking can't be cancelled on its own: cancel the booking to release the hold.
-        - Only this transfer is cancelled at the operator; the vouchers are re-issued.
+        - The other transfer is not cancelled. The vouchers show the cancellation at the same URL.
       security:
       - BearerAuth: []
       parameters:
@@ -14785,8 +14886,8 @@ paths:
                   voucher:
                     type: object
                     description: Voucher of the whole booking, with every transfer. Voucher (PDF, in English, without prices).
-                      Null until the booking is confirmed. Re-issued on every change and cancellation at the same URL (with
-                      a CANCELLED watermark once cancelled).
+                      Null until the booking is confirmed. Its URL doesn't change and always shows the current data (marked as
+                      CANCELLED once cancelled); a copy already downloaded is not updated.
                     nullable: true
                     required:
                     - redemptionMethod
@@ -14930,8 +15031,7 @@ paths:
                           example: OUTBOUND
                         status:
                           type: string
-                          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the operator marks it
-                            served; otherwise the status of the booking.'
+                          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the service is done; otherwise the status of the booking.'
                           enum:
                           - ON_HOLD
                           - CONFIRMED
@@ -14941,8 +15041,8 @@ paths:
                           example: CONFIRMED
                         supplierReference:
                           type: string
-                          description: Reservation number of the transfer in the operator system, set when the booking is
-                            confirmed.
+                          description: Reservation number of the transfer. Null until the booking is confirmed; if it is not
+                            available yet, a `BOOKING_UPDATE` is sent when it is.
                           nullable: true
                           example: RSV-482913
                         optionId:
@@ -15461,7 +15561,7 @@ paths:
                                       time)
                         driver:
                           type: object
-                          description: Driver assigned by the operator; null until one is assigned. Drivers are assigned before
+                          description: Driver of the transfer; null until one is assigned. Drivers are assigned before
                             the last 24 hours before pickup, and every assignment or change is notified with a `BOOKING_UPDATE`.
                           nullable: true
                           required:
@@ -15500,8 +15600,8 @@ paths:
                         voucher:
                           type: object
                           description: Voucher of this transfer, for the driver. Voucher (PDF, in English, without prices).
-                            Null until the booking is confirmed. Re-issued on every change and cancellation at the same URL
-                            (with a CANCELLED watermark once cancelled).
+                            Null until the booking is confirmed. Its URL doesn't change and always shows the current data
+                            (marked as CANCELLED once cancelled); a copy already downloaded is not updated.
                           nullable: true
                           required:
                           - redemptionMethod
@@ -15902,7 +16002,6 @@ paths:
                     - BOOKING_ALREADY_CANCELLED
                     - BOOKING_EXPIRED
                     - TRANSFER_NOT_CANCELLABLE
-                    - UNPROCESSABLE_ENTITY
                     - INVALID_CAPABILITY
                     - CAPABILITIES_REQUIRED
                     example: BAD_REQUEST
@@ -15950,10 +16049,6 @@ paths:
                     error: TRANSFER_NOT_CANCELLABLE
                     errorMessage: 'The transfer cannot be cancelled: it is cancelled, completed or its pickup time has been
                       reached'
-                BOOKING_STATE_CHANGED:
-                  value:
-                    error: UNPROCESSABLE_ENTITY
-                    errorMessage: The booking changed while the request was processed. Retrieve it and try again.
                 INVALID_CAPABILITY:
                   value:
                     error: INVALID_CAPABILITY
@@ -16065,6 +16160,32 @@ paths:
                     error: INVALID_TRANSFER_UUID
                     errorMessage: The booking has no transfer with this uuid
                     uuid: 4b8f2e3a-7c1d-4e5f-9a2b-3c4d5e6f7a8b
+        '409':
+          description: The booking changed while the request was processed, so nothing was stored. Retrieve it and try again.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    enum:
+                    - BOOKING_STATE_CHANGED
+                    example: BOOKING_STATE_CHANGED
+                    description: Error code.
+                  errorMessage:
+                    type: string
+                    example: The booking changed while the request was processed. Retrieve it and try again.
+                    description: Human-readable description of the error.
+                required:
+                - error
+                - errorMessage
+              examples:
+                BOOKING_STATE_CHANGED:
+                  value:
+                    error: BOOKING_STATE_CHANGED
+                    errorMessage: The booking changed while the request was processed. Retrieve it and try again.
         '429':
           description: Too many requests in the current window.
           content:
@@ -16140,7 +16261,7 @@ paths:
       tags:
       - Notifications
       description: |-
-        Subscribes a URL to booking notifications. Every change to one of your bookings (create, update, extend, confirm, cancel, transfer update or cancel, and changes made by the operator such as a driver assignment or a cancellation) sends a `BOOKING_UPDATE` to each of your subscriptions.
+        Subscribes a URL to booking notifications. Every change to one of your bookings (create, update, extend, confirm, cancel, transfer update or cancel, and changes made by RhomTrip such as a driver assignment or a cancellation) sends a `BOOKING_UPDATE` to each of your subscriptions.
 
         **Receiving notifications**
 
@@ -19038,8 +19159,8 @@ components:
         voucher:
           type: object
           description: Voucher of the whole booking, with every transfer. Voucher (PDF, in English, without prices). Null
-            until the booking is confirmed. Re-issued on every change and cancellation at the same URL (with a CANCELLED watermark
-            once cancelled).
+            until the booking is confirmed. Its URL doesn't change and always shows the current data (marked as CANCELLED once
+            cancelled); a copy already downloaded is not updated.
           nullable: true
           required:
           - redemptionMethod
@@ -19183,7 +19304,7 @@ components:
                 example: OUTBOUND
               status:
                 type: string
-                description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the operator marks it served; otherwise
+                description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the service is done; otherwise
                   the status of the booking.'
                 enum:
                 - ON_HOLD
@@ -19194,7 +19315,8 @@ components:
                 example: CONFIRMED
               supplierReference:
                 type: string
-                description: Reservation number of the transfer in the operator system, set when the booking is confirmed.
+                description: Reservation number of the transfer. Null until the booking is confirmed; if it is not available
+                  yet, a `BOOKING_UPDATE` is sent when it is.
                 nullable: true
                 example: RSV-482913
               optionId:
@@ -19708,7 +19830,7 @@ components:
                           example: Free cancellation with a full refund until Jan 9, 2027, 2:30 PM (Los Angeles time)
               driver:
                 type: object
-                description: Driver assigned by the operator; null until one is assigned. Drivers are assigned before the
+                description: Driver of the transfer; null until one is assigned. Drivers are assigned before the
                   last 24 hours before pickup, and every assignment or change is notified with a `BOOKING_UPDATE`.
                 nullable: true
                 required:
@@ -19747,8 +19869,8 @@ components:
               voucher:
                 type: object
                 description: Voucher of this transfer, for the driver. Voucher (PDF, in English, without prices). Null until
-                  the booking is confirmed. Re-issued on every change and cancellation at the same URL (with a CANCELLED watermark
-                  once cancelled).
+                  the booking is confirmed. Its URL doesn't change and always shows the current data (marked as CANCELLED once
+                  cancelled); a copy already downloaded is not updated.
                 nullable: true
                 required:
                 - redemptionMethod
@@ -19926,7 +20048,7 @@ components:
           example: OUTBOUND
         status:
           type: string
-          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the operator marks it served; otherwise
+          description: '`CANCELLED` once the transfer is cancelled; `COMPLETED` once the service is done; otherwise
             the status of the booking.'
           enum:
           - ON_HOLD
@@ -19937,7 +20059,8 @@ components:
           example: CONFIRMED
         supplierReference:
           type: string
-          description: Reservation number of the transfer in the operator system, set when the booking is confirmed.
+          description: Reservation number of the transfer. Null until the booking is confirmed; if it is not available yet, a
+            `BOOKING_UPDATE` is sent when it is.
           nullable: true
           example: RSV-482913
         optionId:
@@ -20446,7 +20569,7 @@ components:
                     example: Free cancellation with a full refund until Jan 9, 2027, 2:30 PM (Los Angeles time)
         driver:
           type: object
-          description: Driver assigned by the operator; null until one is assigned. Drivers are assigned before the last 24
+          description: Driver of the transfer; null until one is assigned. Drivers are assigned before the last 24
             hours before pickup, and every assignment or change is notified with a `BOOKING_UPDATE`.
           nullable: true
           required:
@@ -20485,8 +20608,8 @@ components:
         voucher:
           type: object
           description: Voucher of this transfer, for the driver. Voucher (PDF, in English, without prices). Null until the
-            booking is confirmed. Re-issued on every change and cancellation at the same URL (with a CANCELLED watermark once
-            cancelled).
+            booking is confirmed. Its URL doesn't change and always shows the current data (marked as CANCELLED once
+            cancelled); a copy already downloaded is not updated.
           nullable: true
           required:
           - redemptionMethod
@@ -21014,7 +21137,7 @@ components:
           format: uri
     Driver:
       type: object
-      description: Driver assigned by the operator; null until one is assigned. Drivers are assigned before the last 24 hours
+      description: Driver of the transfer; null until one is assigned. Drivers are assigned before the last 24 hours
         before pickup, and every assignment or change is notified with a `BOOKING_UPDATE`.
       nullable: true
       required:
@@ -21047,8 +21170,8 @@ components:
           example: https://assets.rhomtrip.com/drivers/john-carter.jpg
     Voucher:
       type: object
-      description: Voucher (PDF, in English, without prices). Null until the booking is confirmed. Re-issued on every change
-        and cancellation at the same URL (with a CANCELLED watermark once cancelled).
+      description: Voucher (PDF, in English, without prices). Null until the booking is confirmed. Its URL doesn't change and
+        always shows the current data (marked as CANCELLED once cancelled); a copy already downloaded is not updated.
       nullable: true
       required:
       - redemptionMethod
