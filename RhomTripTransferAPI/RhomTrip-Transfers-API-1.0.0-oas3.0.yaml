@@ -48,6 +48,8 @@ info:
 
     Errors return `{ "error": "CODE", "errorMessage": "…" }`, plus the id the error refers to when there is one (`uuid`, `optionId`, `optionTransferId`). Validation returns the first error only.
 
+    Responses carry an `X-Request-Id` header, a different id for each request (a `429` doesn't). Log it and send it to RhomTrip support when you report a problem.
+
     ## Rate limit
 
     Requests are limited per IP and time window. Every response carries `RateLimit-Limit` and `RateLimit-Remaining`; a `429` also carries `RateLimit-RetryAfter` (seconds).
@@ -643,6 +645,12 @@ paths:
           description: 'The options for the trip: `AVAILABLE` options first, each group cheapest first. Empty when none is
             available.'
           headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
             RhomTrip-Capabilities:
               description: The capabilities applied to the request, comma-separated.
               schema:
@@ -1740,6 +1748,13 @@ paths:
                   value: []
         '400':
           description: The request is invalid or can't be processed in the current state of the resource.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -1792,6 +1807,13 @@ paths:
                       header: rhomtrip/pricing'
         '401':
           description: The API key is missing.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -1823,6 +1845,13 @@ paths:
         '403':
           description: The API key is invalid, inactive, issued for another RhomTrip API, or the resource belongs to another
             reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -1900,6 +1929,13 @@ paths:
                 example: 120
         '500':
           description: Unexpected server error. Retry later.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -1938,6 +1974,7 @@ paths:
         - The hold can't end after the booking cutoff: the earliest `utcCutoffAt` of the transfers.
         - `contact` and `transfers[]` are optional here and can be completed later; their rules apply only when they are sent.
         - Send your own `uuid` to identify the booking (and each transfer) with your ids; otherwise they are generated.
+        - The booking `uuid` acts as an idempotency key that prevents double bookings: if you get no response, repeat the request with the same `uuid`. It returns the booking already created, as it is now, and nothing else sent is applied. Use a new `uuid` for each new booking.
         - Vouchers are available once the booking is confirmed.
       security:
       - BearerAuth: []
@@ -1966,6 +2003,7 @@ paths:
                 uuid:
                   type: string
                   description: Your own uuid for the booking. Generated when omitted; must be unique across all bookings.
+                    Setting it acts as an idempotency key that prevents double bookings.
                   format: uuid
                   example: 0f5d1c8e-5b8a-4d55-9d3a-2c1b7e6a9f10
                 optionId:
@@ -2217,6 +2255,12 @@ paths:
         '200':
           description: The booking, `ON_HOLD`.
           headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
             RhomTrip-Capabilities:
               description: The capabilities applied to the request, comma-separated.
               schema:
@@ -2290,13 +2334,14 @@ paths:
                     nullable: true
                   status:
                     type: string
-                    description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled)
-                      or `EXPIRED` (the hold ended without a confirmation).'
+                    description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled),
+                      `EXPIRED` (the hold ended without a confirmation) or `REDEEMED` (every transfer not cancelled is completed).'
                     enum:
                     - ON_HOLD
                     - CONFIRMED
                     - CANCELLED
                     - EXPIRED
+                    - REDEEMED
                     example: CONFIRMED
                   utcCreatedAt:
                     type: string
@@ -3373,6 +3418,13 @@ paths:
                         includedTaxes: []
         '400':
           description: The request is invalid or can't be processed in the current state of the resource.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -3474,6 +3526,13 @@ paths:
                       header: rhomtrip/pricing'
         '401':
           description: The API key is missing.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -3505,6 +3564,13 @@ paths:
         '403':
           description: The API key is invalid, inactive, issued for another RhomTrip API, or the resource belongs to another
             reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -3582,6 +3648,13 @@ paths:
                 example: 120
         '500':
           description: Unexpected server error. Retry later.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -3668,6 +3741,7 @@ paths:
             - CONFIRMED
             - CANCELLED
             - EXPIRED
+            - REDEEMED
           uniqueItems: true
           example:
           - CONFIRMED
@@ -3721,6 +3795,12 @@ paths:
         '200':
           description: One page of bookings.
           headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
             RhomTrip-Capabilities:
               description: The capabilities applied to the request, comma-separated.
               schema:
@@ -3802,13 +3882,14 @@ paths:
                       nullable: true
                     status:
                       type: string
-                      description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled)
-                        or `EXPIRED` (the hold ended without a confirmation).'
+                      description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled),
+                        `EXPIRED` (the hold ended without a confirmation) or `REDEEMED` (every transfer not cancelled is completed).'
                       enum:
                       - ON_HOLD
                       - CONFIRMED
                       - CANCELLED
                       - EXPIRED
+                      - REDEEMED
                       example: CONFIRMED
                     utcCreatedAt:
                       type: string
@@ -4902,6 +4983,13 @@ paths:
                     includedTaxes: []
         '400':
           description: The request is invalid or can't be processed in the current state of the resource.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -4949,6 +5037,13 @@ paths:
                       header: rhomtrip/pricing'
         '401':
           description: The API key is missing.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -4980,6 +5075,13 @@ paths:
         '403':
           description: The API key is invalid, inactive, issued for another RhomTrip API, or the resource belongs to another
             reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -5057,6 +5159,13 @@ paths:
                 example: 120
         '500':
           description: Unexpected server error. Retry later.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -5115,6 +5224,12 @@ paths:
         '200':
           description: The booking.
           headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
             RhomTrip-Capabilities:
               description: The capabilities applied to the request, comma-separated.
               schema:
@@ -5188,13 +5303,14 @@ paths:
                     nullable: true
                   status:
                     type: string
-                    description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled)
-                      or `EXPIRED` (the hold ended without a confirmation).'
+                    description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled),
+                      `EXPIRED` (the hold ended without a confirmation) or `REDEEMED` (every transfer not cancelled is completed).'
                     enum:
                     - ON_HOLD
                     - CONFIRMED
                     - CANCELLED
                     - EXPIRED
+                    - REDEEMED
                     example: CONFIRMED
                   utcCreatedAt:
                     type: string
@@ -6558,6 +6674,13 @@ paths:
                         includedTaxes: []
         '400':
           description: The request is invalid or can't be processed in the current state of the resource.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -6599,6 +6722,13 @@ paths:
                       header: rhomtrip/pricing'
         '401':
           description: The API key is missing.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -6630,6 +6760,13 @@ paths:
         '403':
           description: The API key is invalid, inactive, issued for another RhomTrip API, or the resource belongs to another
             reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -6665,6 +6802,13 @@ paths:
                     errorMessage: This API key was not issued for the RhomTrip Transfers API. Use a Transfers API key.
         '404':
           description: The resource doesn't exist or belongs to another reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -6737,6 +6881,13 @@ paths:
                 example: 120
         '500':
           description: Unexpected server error. Retry later.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -6895,6 +7046,12 @@ paths:
         '200':
           description: The updated booking.
           headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
             RhomTrip-Capabilities:
               description: The capabilities applied to the request, comma-separated.
               schema:
@@ -6968,13 +7125,14 @@ paths:
                     nullable: true
                   status:
                     type: string
-                    description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled)
-                      or `EXPIRED` (the hold ended without a confirmation).'
+                    description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled),
+                      `EXPIRED` (the hold ended without a confirmation) or `REDEEMED` (every transfer not cancelled is completed).'
                     enum:
                     - ON_HOLD
                     - CONFIRMED
                     - CANCELLED
                     - EXPIRED
+                    - REDEEMED
                     example: CONFIRMED
                   utcCreatedAt:
                     type: string
@@ -8051,6 +8209,13 @@ paths:
                         includedTaxes: []
         '400':
           description: The request is invalid or can't be processed in the current state of the resource.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -8129,6 +8294,13 @@ paths:
                       header: rhomtrip/pricing'
         '401':
           description: The API key is missing.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -8160,6 +8332,13 @@ paths:
         '403':
           description: The API key is invalid, inactive, issued for another RhomTrip API, or the resource belongs to another
             reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -8195,6 +8374,13 @@ paths:
                     errorMessage: This API key was not issued for the RhomTrip Transfers API. Use a Transfers API key.
         '404':
           description: The resource doesn't exist or belongs to another reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -8225,6 +8411,13 @@ paths:
                     uuid: 0f5d1c8e-5b8a-4d55-9d3a-2c1b7e6a9f10
         '409':
           description: The booking changed while the request was processed, so nothing was stored. Retrieve it and try again.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -8293,6 +8486,13 @@ paths:
                 example: 120
         '500':
           description: Unexpected server error. Retry later.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -8582,6 +8782,12 @@ paths:
         '200':
           description: The confirmed booking, with its vouchers.
           headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
             RhomTrip-Capabilities:
               description: The capabilities applied to the request, comma-separated.
               schema:
@@ -8655,13 +8861,14 @@ paths:
                     nullable: true
                   status:
                     type: string
-                    description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled)
-                      or `EXPIRED` (the hold ended without a confirmation).'
+                    description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled),
+                      `EXPIRED` (the hold ended without a confirmation) or `REDEEMED` (every transfer not cancelled is completed).'
                     enum:
                     - ON_HOLD
                     - CONFIRMED
                     - CANCELLED
                     - EXPIRED
+                    - REDEEMED
                     example: CONFIRMED
                   utcCreatedAt:
                     type: string
@@ -9757,6 +9964,13 @@ paths:
                         includedTaxes: []
         '400':
           description: The request is invalid or can't be processed in the current state of the resource.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -9837,6 +10051,13 @@ paths:
                       header: rhomtrip/pricing'
         '401':
           description: The API key is missing.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -9868,6 +10089,13 @@ paths:
         '403':
           description: The API key is invalid, inactive, issued for another RhomTrip API, or the resource belongs to another
             reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -9903,6 +10131,13 @@ paths:
                     errorMessage: This API key was not issued for the RhomTrip Transfers API. Use a Transfers API key.
         '404':
           description: The resource doesn't exist or belongs to another reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -9933,6 +10168,13 @@ paths:
                     uuid: 0f5d1c8e-5b8a-4d55-9d3a-2c1b7e6a9f10
         '409':
           description: The booking changed while the request was processed, so nothing was stored. Retrieve it and try again.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -10001,6 +10243,13 @@ paths:
                 example: 120
         '500':
           description: Unexpected server error. Retry later.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -10077,6 +10326,12 @@ paths:
         '200':
           description: The booking, with its new `utcExpiresAt`.
           headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
             RhomTrip-Capabilities:
               description: The capabilities applied to the request, comma-separated.
               schema:
@@ -10150,13 +10405,14 @@ paths:
                     nullable: true
                   status:
                     type: string
-                    description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled)
-                      or `EXPIRED` (the hold ended without a confirmation).'
+                    description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled),
+                      `EXPIRED` (the hold ended without a confirmation) or `REDEEMED` (every transfer not cancelled is completed).'
                     enum:
                     - ON_HOLD
                     - CONFIRMED
                     - CANCELLED
                     - EXPIRED
+                    - REDEEMED
                     example: CONFIRMED
                   utcCreatedAt:
                     type: string
@@ -11233,6 +11489,13 @@ paths:
                         includedTaxes: []
         '400':
           description: The request is invalid or can't be processed in the current state of the resource.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -11305,6 +11568,13 @@ paths:
                       header: rhomtrip/pricing'
         '401':
           description: The API key is missing.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -11336,6 +11606,13 @@ paths:
         '403':
           description: The API key is invalid, inactive, issued for another RhomTrip API, or the resource belongs to another
             reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -11371,6 +11648,13 @@ paths:
                     errorMessage: This API key was not issued for the RhomTrip Transfers API. Use a Transfers API key.
         '404':
           description: The resource doesn't exist or belongs to another reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -11401,6 +11685,13 @@ paths:
                     uuid: 0f5d1c8e-5b8a-4d55-9d3a-2c1b7e6a9f10
         '409':
           description: The booking changed while the request was processed, so nothing was stored. Retrieve it and try again.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -11469,6 +11760,13 @@ paths:
                 example: 120
         '500':
           description: Unexpected server error. Retry later.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -11548,6 +11846,12 @@ paths:
         '200':
           description: The cancelled booking.
           headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
             RhomTrip-Capabilities:
               description: The capabilities applied to the request, comma-separated.
               schema:
@@ -11621,13 +11925,14 @@ paths:
                     nullable: true
                   status:
                     type: string
-                    description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled)
-                      or `EXPIRED` (the hold ended without a confirmation).'
+                    description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled),
+                      `EXPIRED` (the hold ended without a confirmation) or `REDEEMED` (every transfer not cancelled is completed).'
                     enum:
                     - ON_HOLD
                     - CONFIRMED
                     - CANCELLED
                     - EXPIRED
+                    - REDEEMED
                     example: CONFIRMED
                   utcCreatedAt:
                     type: string
@@ -12727,6 +13032,13 @@ paths:
                         includedTaxes: []
         '400':
           description: The request is invalid or can't be processed in the current state of the resource.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -12789,6 +13101,13 @@ paths:
                       header: rhomtrip/pricing'
         '401':
           description: The API key is missing.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -12820,6 +13139,13 @@ paths:
         '403':
           description: The API key is invalid, inactive, issued for another RhomTrip API, or the resource belongs to another
             reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -12855,6 +13181,13 @@ paths:
                     errorMessage: This API key was not issued for the RhomTrip Transfers API. Use a Transfers API key.
         '404':
           description: The resource doesn't exist or belongs to another reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -12885,6 +13218,13 @@ paths:
                     uuid: 0f5d1c8e-5b8a-4d55-9d3a-2c1b7e6a9f10
         '409':
           description: The booking changed while the request was processed, so nothing was stored. Retrieve it and try again.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -12953,6 +13293,13 @@ paths:
                 example: 120
         '500':
           description: Unexpected server error. Retry later.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -13152,6 +13499,12 @@ paths:
         '200':
           description: The booking, with the updated transfer.
           headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
             RhomTrip-Capabilities:
               description: The capabilities applied to the request, comma-separated.
               schema:
@@ -13225,13 +13578,14 @@ paths:
                     nullable: true
                   status:
                     type: string
-                    description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled)
-                      or `EXPIRED` (the hold ended without a confirmation).'
+                    description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled),
+                      `EXPIRED` (the hold ended without a confirmation) or `REDEEMED` (every transfer not cancelled is completed).'
                     enum:
                     - ON_HOLD
                     - CONFIRMED
                     - CANCELLED
                     - EXPIRED
+                    - REDEEMED
                     example: CONFIRMED
                   utcCreatedAt:
                     type: string
@@ -14316,6 +14670,13 @@ paths:
                         includedTaxes: []
         '400':
           description: The request is invalid or can't be processed in the current state of the resource.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -14442,6 +14803,13 @@ paths:
                       header: rhomtrip/pricing'
         '401':
           description: The API key is missing.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -14473,6 +14841,13 @@ paths:
         '403':
           description: The API key is invalid, inactive, issued for another RhomTrip API, or the resource belongs to another
             reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -14508,6 +14883,13 @@ paths:
                     errorMessage: This API key was not issued for the RhomTrip Transfers API. Use a Transfers API key.
         '404':
           description: The resource doesn't exist or belongs to another reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -14544,6 +14926,13 @@ paths:
                     uuid: 4b8f2e3a-7c1d-4e5f-9a2b-3c4d5e6f7a8b
         '409':
           description: The booking changed while the request was processed, so nothing was stored. Retrieve it and try again.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -14612,6 +15001,13 @@ paths:
                 example: 120
         '500':
           description: Unexpected server error. Retry later.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -14699,6 +15095,12 @@ paths:
         '200':
           description: The booking, with the cancelled transfer.
           headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
             RhomTrip-Capabilities:
               description: The capabilities applied to the request, comma-separated.
               schema:
@@ -14772,13 +15174,14 @@ paths:
                     nullable: true
                   status:
                     type: string
-                    description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled)
-                      or `EXPIRED` (the hold ended without a confirmation).'
+                    description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled),
+                      `EXPIRED` (the hold ended without a confirmation) or `REDEEMED` (every transfer not cancelled is completed).'
                     enum:
                     - ON_HOLD
                     - CONFIRMED
                     - CANCELLED
                     - EXPIRED
+                    - REDEEMED
                     example: CONFIRMED
                   utcCreatedAt:
                     type: string
@@ -15987,6 +16390,13 @@ paths:
                         includedTaxes: []
         '400':
           description: The request is invalid or can't be processed in the current state of the resource.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -16060,6 +16470,13 @@ paths:
                       header: rhomtrip/pricing'
         '401':
           description: The API key is missing.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -16091,6 +16508,13 @@ paths:
         '403':
           description: The API key is invalid, inactive, issued for another RhomTrip API, or the resource belongs to another
             reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -16126,6 +16550,13 @@ paths:
                     errorMessage: This API key was not issued for the RhomTrip Transfers API. Use a Transfers API key.
         '404':
           description: The resource doesn't exist or belongs to another reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -16162,6 +16593,13 @@ paths:
                     uuid: 4b8f2e3a-7c1d-4e5f-9a2b-3c4d5e6f7a8b
         '409':
           description: The booking changed while the request was processed, so nothing was stored. Retrieve it and try again.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -16230,6 +16668,13 @@ paths:
                 example: 120
         '500':
           description: Unexpected server error. Retry later.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -16346,6 +16791,12 @@ paths:
         '201':
           description: The subscription.
           headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
             RhomTrip-Capabilities:
               description: The capabilities applied to the request, comma-separated.
               schema:
@@ -16407,6 +16858,13 @@ paths:
                   X-Webhook-Token: 3f9c2a7e
         '400':
           description: The request is invalid or can't be processed in the current state of the resource.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -16455,6 +16913,13 @@ paths:
                       header: rhomtrip/pricing'
         '401':
           description: The API key is missing.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -16486,6 +16951,13 @@ paths:
         '403':
           description: The API key is invalid, inactive, issued for another RhomTrip API, or the resource belongs to another
             reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -16563,6 +17035,13 @@ paths:
                 example: 120
         '500':
           description: Unexpected server error. Retry later.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -16614,6 +17093,12 @@ paths:
         '200':
           description: Your subscriptions.
           headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
             RhomTrip-Capabilities:
               description: The capabilities applied to the request, comma-separated.
               schema:
@@ -16678,6 +17163,13 @@ paths:
                   X-Webhook-Token: 3f9c2a7e
         '400':
           description: The request is invalid or can't be processed in the current state of the resource.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -16717,6 +17209,13 @@ paths:
                       header: rhomtrip/pricing'
         '401':
           description: The API key is missing.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -16748,6 +17247,13 @@ paths:
         '403':
           description: The API key is invalid, inactive, issued for another RhomTrip API, or the resource belongs to another
             reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -16825,6 +17331,13 @@ paths:
                 example: 120
         '500':
           description: Unexpected server error. Retry later.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -16885,6 +17398,12 @@ paths:
         '200':
           description: The subscription.
           headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
             RhomTrip-Capabilities:
               description: The capabilities applied to the request, comma-separated.
               schema:
@@ -16946,6 +17465,13 @@ paths:
                   X-Webhook-Token: 3f9c2a7e
         '400':
           description: The request is invalid or can't be processed in the current state of the resource.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -16989,6 +17515,13 @@ paths:
                       header: rhomtrip/pricing'
         '401':
           description: The API key is missing.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -17020,6 +17553,13 @@ paths:
         '403':
           description: The API key is invalid, inactive, issued for another RhomTrip API, or the resource belongs to another
             reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -17059,6 +17599,13 @@ paths:
                     errorMessage: You do not have permission to access this resource
         '404':
           description: The resource doesn't exist or belongs to another reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -17127,6 +17674,13 @@ paths:
                 example: 120
         '500':
           description: Unexpected server error. Retry later.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -17226,6 +17780,12 @@ paths:
         '200':
           description: The updated subscription.
           headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
             RhomTrip-Capabilities:
               description: The capabilities applied to the request, comma-separated.
               schema:
@@ -17287,6 +17847,13 @@ paths:
                   X-Webhook-Token: 3f9c2a7e
         '400':
           description: The request is invalid or can't be processed in the current state of the resource.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -17340,6 +17907,13 @@ paths:
                       header: rhomtrip/pricing'
         '401':
           description: The API key is missing.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -17371,6 +17945,13 @@ paths:
         '403':
           description: The API key is invalid, inactive, issued for another RhomTrip API, or the resource belongs to another
             reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -17410,6 +17991,13 @@ paths:
                     errorMessage: You do not have permission to access this resource
         '404':
           description: The resource doesn't exist or belongs to another reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -17478,6 +18066,13 @@ paths:
                 example: 120
         '500':
           description: Unexpected server error. Retry later.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -17537,6 +18132,12 @@ paths:
         '204':
           description: The subscription was deleted.
           headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
             RhomTrip-Capabilities:
               description: The capabilities applied to the request, comma-separated.
               schema:
@@ -17554,6 +18155,13 @@ paths:
                 example: 997
         '400':
           description: The request is invalid or can't be processed in the current state of the resource.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -17597,6 +18205,13 @@ paths:
                       header: rhomtrip/pricing'
         '401':
           description: The API key is missing.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -17628,6 +18243,13 @@ paths:
         '403':
           description: The API key is invalid, inactive, issued for another RhomTrip API, or the resource belongs to another
             reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -17667,6 +18289,13 @@ paths:
                     errorMessage: You do not have permission to access this resource
         '404':
           description: The resource doesn't exist or belongs to another reseller.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -17735,6 +18364,13 @@ paths:
                 example: 120
         '500':
           description: Unexpected server error. Retry later.
+          headers:
+            X-Request-Id:
+              description: Id of the request, to report a problem to RhomTrip support.
+              schema:
+                type: string
+                format: uuid
+                example: 6d1f0a52-3c7e-4b1e-8a34-9f2c5d7e1b60
           content:
             application/json:
               schema:
@@ -19045,13 +19681,14 @@ components:
           nullable: true
         status:
           type: string
-          description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled) or `EXPIRED`
-            (the hold ended without a confirmation).'
+          description: '`ON_HOLD` (held until `utcExpiresAt`), `CONFIRMED`, `CANCELLED` (every transfer cancelled),
+            `EXPIRED` (the hold ended without a confirmation) or `REDEEMED` (every transfer not cancelled is completed).'
           enum:
           - ON_HOLD
           - CONFIRMED
           - CANCELLED
           - EXPIRED
+          - REDEEMED
           example: CONFIRMED
         utcCreatedAt:
           type: string
